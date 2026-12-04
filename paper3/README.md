@@ -100,6 +100,19 @@ The Dutch row of §8.1 (0.0017 over 7,111 items) is read from `data/item_level.t
 computed from the Dutch Lexicon Project's item file, which came with no licence for passing it on,
 so neither the file nor a rerun is included here.
 
+## The advance specification of §5
+
+`prespecification/` holds the two files that fixed the six-language test of §5 before any of its
+rows was computed, exactly as they were committed on 28 July 2026 at 20:17 UTC (commit
+123bf8eaead2fb047ec31d462350ad53d49b1fd4 in the author's project repository, which is private).
+`run_germanic_test_as-committed-2026-07-28.py` states the pass, fail and split criteria in its
+docstring, and `germanic_test_as-committed-2026-07-28.txt` is its output at that moment, before the
+three new languages existed in the table. The files are byte for byte the committed versions
+(git blob a71ded24a7ca57ad103fe2949b5970f58ca42fe6 and 57ce1538528ab1c40a47118ae7de8d39c6e1831e),
+so they still carry the working draft's section numbers and were not edited like the other
+scripts. The author shares the repository history that dates them on request. They are records,
+not part of `run_all.py`.
+
 ## Not included
 
 No figures and no figure scripts. No third-party dataset: the word-frequency lists, CMUdict,

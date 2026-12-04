@@ -1,0 +1,30 @@
+The Germanic prediction
+==========================================================================
+
+Predicted in section 5.17 and pre-registered in this file's docstring
+BEFORE the three languages were computed. Criteria are in the
+docstring; git log on this path shows whether they moved afterwards.
+
+  prediction: Danish, Swedish and Norwegian never use their syllable
+              rung, as English, German and Dutch do not, AND use their
+              morpheme rung instead.
+
+  language      syllable  morpheme   syllable rung
+  -- predicted
+  Danish              --        --   NOT IN TABLE
+  Swedish             --        --   NOT IN TABLE
+  Norwegian           --        --   NOT IN TABLE
+  -- incumbent
+  English           0.0%      3.2%   never used
+  German            0.0%     14.9%   never used
+  Dutch             0.0%     14.9%   never used
+  -- control
+  Finnish           7.4%     11.5%   used
+  French            3.8%      8.0%   used
+  Hungarian         0.2%     18.4%   used
+  Italian           2.2%     15.1%   used
+  Portuguese        7.4%      9.1%   used
+  Spanish           5.1%     13.8%   used
+
+  VERDICT: VOID -- none of the predicted languages is in the table
+
