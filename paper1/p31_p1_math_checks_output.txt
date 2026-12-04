@@ -1,0 +1,41 @@
+[PASS] S1 bounds P(M<Q)<=q<=P(M<=Q), 2000 random discrete F (exact)  | negative control: control fired
+[PASS] S4 counterexample: strict 0, inclusive 3/4  | negative control: control fired
+[PASS] finite-sample bound 1/448+1/1278 rounds to 0.30 pp  | negative control: control fired
+[PASS] floor/ceil within 1/n of q (n<=2000, six q)  | negative control: control fired
+[PASS] same-convention gap max over q=0.001..0.999 is < 1/448  | negative control: control fired
+[PASS] separate-norm rate: mean k/(m+1), variance formula exact  | negative control: control fired
+[PASS] synthetic case: U[0,1] norm, U[0,2] evaluation, rate 1/4 not 1/2  | negative control: control fired
+[PASS] departure 3: 15.9% vs 21.1%, gap 5.3 pp  | negative control: control fired
+[PASS] departure 4: OR rate 5% / 9.75% / 10%  | negative control: control fired
+[PASS] tie count C(31,2)=465  | negative control: control fired
+[PASS] L1 identity <=> unique x-cut and no cross-cut inversion in y (257418 cases, n<=5, 3-letter alphabet)  | negative control: control fired
+    minimal case where identity holds WITH reordering: ((0, 0, 1), (0, 1, 2), 2)
+[PASS] L2 leavers <= min(d,k,n-k), exhaustive n<=7  | negative control: control fired
+[PASS] L2 bound attained for every (n,k,d), n<=7  | negative control: control fired
+[PASS] L3 margin lemma: gap>2eps => no switch; switches<=min(A,B)  | negative control: control fired
+[PASS] L4 expected switches r(t-r)/t; disjoint possible iff 2r<=t (t<=13)  | negative control: control fired
+    control: 'disjoint iff 2r < t' fails at 2r = t, as it should; the paper states 2r <= t
+[PASS] L5 identity at every k <=> same strict order, no ties  | negative control: control fired
+    q=5%, rho=0.5: C(q,q)=0.012189429, share of identified who switch = 0.756211
+    q=5%, rho=0.7: C(q,q)=0.019599301, share of identified who switch = 0.608014
+    q=5%, rho=0.8: C(q,q)=0.024756976, share of identified who switch = 0.50486
+    q=5%, rho=0.9: C(q,q)=0.031867763, share of identified who switch = 0.362645
+    q=5%, rho=0.95: C(q,q)=0.037082431, share of identified who switch = 0.258351
+[PASS] C1 Gaussian-copula C(.05,.05;0.9)=0.03187 vs MC 0.03182  | negative control: control fired
+[PASS] composite AND in [max(0,q1+q2-1),min(q1,q2)], OR in [max,min(1,sum)]  | negative control: control fired
+[PASS] composite AND rate marginal-free: 0.03182 vs 0.03182 after monotone maps  | negative control: control fired
+    q=5% both, rho=0.5: AND=1.219%  OR=8.781%
+    q=5% both, rho=0.7: AND=1.96%  OR=8.04%
+    q=5% both, rho=0.9: AND=3.187%  OR=6.813%
+    reading<16th AND IQ>=16th, rho=0.3: 11.39%
+    reading<16th AND IQ>=16th, rho=0.6: 8.664%
+    toy: tied=13, admissible sets=78, strict=0/20, inclusive=13/20, P(random set = shallow set)=1/78, expected switches between two random tie-breaks=22/13
+[PASS] toy example numbers (20 children, floor at 0, k=2)  | negative control: control fired
+    exact, A's 5th-percentile cutoff: A 5.0%, B 0.4298%, C 0.001849%, D 6.336e-6%, E 1.444e-8%
+    exact, E's 5th-percentile cutoff: A 96.17%, B 82.88%, C 43.27%, D 17.31%, E 5.0%
+[PASS] Figure 1 exact: A's cutoff gives 5.0%, 0.4%, and under 0.01% in C, D, E  | negative control: control fired
+[PASS] Figure 1 exact: E's cutoff gives 96%, 83%, 43%, 17% in A to D  | negative control: control fired
+    simulated sample (3,000 each, seed 31): percentile rule 5.0, 5.0, 5.0, 5.0, 5.0; A's cutoff 5.0, 0.6, 0.0, 0.0, 0.0
+[PASS] Figure 1 sample: percentile rule 5.0% everywhere; A's cutoff 5.0, 0.6, 0.0, 0.0, 0.0  | negative control: control fired
+
+23 checks, 0 failing or non-discriminating

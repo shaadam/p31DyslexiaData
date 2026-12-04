@@ -1,0 +1,7 @@
+C(.05,.05;0.9)=0.03186776290373615257783079564459552197`12.
+control: C at rho=0 equals C at 0.9? False
+r(t-r)/t identity: True
+control r(t-r)/(t+1) disagrees at every 0<r<t<=13: True
+betabin var: True
+control betabin var binomial-only disagrees at every 1<=k<=m<=8, 2<=n<=8: True
+degeneracy note, same control at n = 1 coincides everywhere: True
