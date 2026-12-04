@@ -11,7 +11,7 @@ File paths in the paper are relative to this folder: `model/cost.py` in the pape
     python3 run_all.py
 
 This runs every script listed below from this folder and checks three things: each script
-exits without error, every file it writes is byte for byte the file shipped here, and every
+exits without error, every file it writes is byte for byte the file included here, and every
 number the paper prints from the project's registry comes out of the code (`check_numbers.py`
 against `numbers.tsv`, which lists each such number with its section). It needs no network.
 It took 272 seconds (about four and a half minutes) on a 2026 laptop with Python 3.11.3, numpy 2.4.6, scipy 1.17.1 and sympy
@@ -29,9 +29,11 @@ fit of §6.2, `evidence.py` and `ziegler.py` the published findings the model is
 The measured tables are `data/entropy_table.tsv` (twelve alphabetic orthographies, four grains
 each, §3), `data/lexicon_size_control.tsv` (English on 20,000-word samples, §3),
 `data/japanese_grains.tsv` (§3, §6.1), `data/bpe_frontier.tsv` and `data/morph_sensitivity.tsv`
-(the denser grain sets of §5), and `data/rime_grain.tsv` (§8.1). They are computed from the
-aligned word lists in `data/align_<lang>.txt`; the aligner and the measurement are in the deposit
-of Shavit (2026), the companion paper.
+(the denser grain sets of §5), and `data/rime_grain.tsv` (§8.1). The alphabetic tables are computed
+from the aligned word lists in `data/align_<lang>.txt`. The aligner and the entropy measurement
+of `data/entropy_table.tsv` are in the deposit of Shavit (2026), the companion paper.
+`pipeline/run_morphs.py` and `pipeline/run_rime.py` here recompute the morpheme and rime rows.
+`NOTICES.md` says where the Japanese rows come from.
 
 The first table lists the scripts the paper names, with the sections that name them. The
 second lists scripts that write files the registry or the first table's scripts read, or that
@@ -69,7 +71,7 @@ recompute published comparisons the paper discusses; the paper does not name the
 
 `verification/p31_derive_wave12_2026-09-17.wls` and the `.wls` file in
 `verification/p31_02l_return-verify_2026-12-02/` are Wolfram Language checks of the symbolic
-steps. Their output is shipped beside them (`verification/logs/p31_derive_wave12_wolfram_2026-09-17.txt`
+steps. Their output is included beside them (`verification/logs/p31_derive_wave12_wolfram_2026-09-17.txt`
 and `p31_02l_return_checks_wolfram.out`); `run_all.py` does not run them. Run one with
 `wolframscript -file <file>`.
 
@@ -101,12 +103,13 @@ so neither the file nor a rerun is included here.
 ## Not included
 
 No figures and no figure scripts. No third-party dataset: the word-frequency lists, CMUdict,
-the megastudy files, the furigana dictionary and the German trial data are named in `NOTICES.md`
+the megastudy files, the furigana dictionary, UniDic and the German trial data are named in
+`NOTICES.md`
 with their sources and licences. The aligned word lists in `data/align_<lang>.txt` contain words
 from those lists and carry their licences (`LICENSE-DATA.md`).
 
 Comments and printed text in the scripts were edited to remove references to the project's
-internal notes. No computation changed: the outputs shipped here were written by these copies.
+internal notes. No computation changed: the outputs included here were written by these copies.
 
 ## Licence
 

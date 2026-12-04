@@ -91,6 +91,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 Every language but English is phonemised with espeak-ng, which is GPL v3. No espeak-ng code or data
 is redistributed here; only its output, as transcriptions, which the licence does not cover.
 
+## Japanese sources, not redistributed here
+
+`data/japanese_grains.tsv` holds statistics computed from two sources; neither source is included.
+The kanji rows come from JmdictFurigana (below). The mora row comes from UniDic (National Institute
+for Japanese Language and Linguistics; the `unidic-lite` 1.0.8 build, tri-licensed BSD, LGPL and
+GPL), read with the fugashi tagger over the 2018 Japanese FrequencyWords list (CC BY-SA 4.0
+content). The script that measured the mora row is not included, and no check here reruns that row.
+
 ## Files the optional checks download, not redistributed here
 
 `fetch_sources.py` downloads these into `data/raw/` and checks each one's SHA-256:
