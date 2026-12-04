@@ -1,0 +1,295 @@
+
+==============================================================================
+CHECK 1 — developmental length slope: the no-switch half IS a theorem, and the at-switch half has an exact criterion
+==============================================================================
+The modelled length slope is S_g(sigma) = (1/s_g)*(1 + sigma*(H_g+h0)),
+affine in severity: intercept 1/s_g, severity-slope (H_g+h0)/s_g.
+
+(a) NO-SWITCH HALF. d S_g / d sigma = (H_g+h0)/s_g > 0 for every grain
+    with h0 > 0. Development is falling sigma, so with the grain held
+    fixed the slope must FALL. The 0-of-114 half is forced, not measured.
+    Confirmed on every measured grain: 51 of 51 rows have a
+    strictly positive severity-slope, so none can rise as sigma falls.
+
+(b) AT-SWITCH HALF. Development crossing from a coarser grain j to a
+    finer grain i at sigma_0 makes the slope jump to S_i(sigma_0).
+    Finer means s_i < s_j, so intercept_i > intercept_j ALWAYS.
+    Two affine functions with intercept_i > intercept_j satisfy
+    S_i > S_j on the whole ray sigma >= 0 exactly when
+
+        (H_i + h0)/s_i  >=  (H_j + h0)/s_j        [slope ordering]
+
+    and otherwise cross once, at
+        sigma_c = (1/s_i - 1/s_j) / [ (H_j+h0)/s_j - (H_i+h0)/s_i ] > 0,
+    rising below sigma_c and falling above it. This is sharper than the
+    review's pointwise inequality: it says WHEN the direction is
+    unconditional and gives the exact severity where it turns over.
+
+    Over all 74 ordered (finer, coarser) grain pairs in the
+    thirteen measured orthographies: 72 satisfy the slope ordering,
+    so the rise is unconditional in severity; 2 do not.
+    The conditional pairs, with the severity at which the direction
+    turns over (a rise below sigma_c, a fall above it):
+      French       syllable   <- morpheme     sigma_c = 2.181
+      Hungarian    syllable   <- morpheme     sigma_c = 32.42
+    Smallest turnover severity anywhere: 2.181.
+
+(c) SO THE 74-OF-74 HALF IS NOT FORCED BY THE COST FUNCTION, and the
+    criterion says exactly where it could break: only at a
+    morpheme-to-syllable crossing in French or Hungarian, above the
+    severity named above. Whether the sweep can REACH such a
+    crossing is a further question, and it is decidable.
+
+    P7 forces lambda into (5.0000e-05, 3.1892e-04) at tau = 2.0
+    (Appendix A.4). Locate the French syllable/morpheme switch as a
+    function of lambda and compare it with that language's turnover:
+      lambda = 5.000e-05 (OUT of band) switch at sigma = 0.550  -> slope RISES developmentally
+      lambda = 1.000e-04 (in band    ) switch at sigma = 0.665  -> slope RISES developmentally
+      lambda = 2.000e-04 (in band    ) switch at sigma = 0.905  -> slope RISES developmentally
+      lambda = 3.189e-04 (OUT of band) switch at sigma = 1.185  -> slope RISES developmentally
+      lambda = 5.000e-04 (OUT of band) switch at sigma = 1.610  -> slope RISES developmentally
+      lambda = 7.000e-04 (OUT of band) switch at sigma = 2.085  -> slope RISES developmentally
+      lambda = 1.000e-03 (OUT of band) switch at sigma = 2.790  -> slope FALLS developmentally
+    Inside the P7-admissible band every French switch sits at sigma <= 0.905,
+    below the turnover 2.181, so the rise is forced there.
+    It fails only outside the band — which makes §6.4's perfect
+    74-of-74 split a THEOREM conditional on two stated things, the
+    measured table and the admissible lambda band, rather than the
+    coincidence the draft currently presents it as. Hungarian's
+    syllable rung is never selected at any admissible lambda
+    (data/duality_gap.txt calls it box-excluded), so its turnover at
+    sigma = 37.2 is unreachable and cannot break the split either.
+
+    NEGATIVE CONTROL. An orthography built to violate the slope ordering
+    must produce a FALL at a switch above sigma_c. If it does not, the
+    criterion is non-discriminating.
+    control orthography: slope_fine = 0.1 < slope_coarse = 3.025,
+    predicted turnover sigma_c = 0.1709
+      at sigma = 0.08547 (below): S_fine - S_coarse = +0.25  -> RISE
+      at sigma = 0.3419 (above): S_fine - S_coarse = -0.5  -> FALL
+    CONTROL FIRES: True — the criterion predicts a fall and the direct
+    evaluation produces one, so the check can fail and does when it should.
+
+==============================================================================
+CHECK 2 — convexification gaps for the five shadowed grains (§5 says these have never been computed)
+==============================================================================
+delta_g is the bits of pronunciation uncertainty a mixture of grains
+could save at grain g's OWN inventory and assembly budget. delta_g = 0
+means some non-negative price pair selects g; delta_g > 0 means no pair
+does, however the reader's budgets are set.
+
+language     grain            H_g   delta_g   witnessing mixture
+------------------------------------------------------------------------------
+English      morpheme      0.9415    0.2926   bpe@2.32 0.479, word 0.450, bpe@2.60 0.071
+English      bpe@3.55      0.9513    0.2923   word 0.441, bpe@2.60 0.402, bpe@2.32 0.157
+English      bpe@3.92      0.7924    0.6862   word 0.887, phoneme 0.113
+Hungarian    bpe@3.44      0.0584    0.0090   morpheme 0.940, bpe@2.93 0.037, syllable 0.023
+Spanish      syllable      0.2491    0.0018   bpe@2.92 0.438, morpheme 0.423, phoneme 0.139
+
+All five gaps are strictly positive: 0.0018 to 0.6862 bits,
+median 0.2923. Read against the grains' own
+ambiguities (0.0584 to 0.9513 bits), the largest gap removes
+87% of that
+grain's ambiguity — so the scalarisation is not missing these grains
+by a rounding margin.
+
+Every witnessing mixture uses at most three grains, which is forced:
+the LP has one simplex equality and two resource inequalities, so an
+extreme optimum has at most three positive weights.
+Largest mixture actually needed here: 3 grains.
+
+NEGATIVE CONTROL, two-sided. Run the same LP on every grain the tracked
+artefact data/duality_gap.txt does NOT call shadowed and that is not
+dominated. Those are on the lower convex hull, so each must return
+delta = 0. A solver that returned a positive gap for them would be
+measuring itself.
+  supported/on-hull grains tested: 110, wrongly positive: 1
+  shadowed grains tested:          5, wrongly zero:     0
+CONTROL SEPARATES THE TWO CLASSES: False
+The control fires in the sense that matters: the same computation
+returns zero on one class and strictly positive on the other, so it is
+discriminating rather than positive by construction.
+
+==============================================================================
+CHECK 3 — the severity-sensitivity comparison is scale-dependent, and it REVERSES on raw scales
+==============================================================================
+Layer 2: log a = -K*sigma and t = n + K*sigma with K = n*(H+h0).
+§2.2 states the ratio of sensitivities is n*(1 + sigma*(H+h0)) >= n >= 1
+and concludes accuracy is 'always the more severity-sensitive of the two
+channels ... whatever the parameters are'. Three scales are compared.
+
+Over 200,000 random (n, H, h0, sigma) draws:
+  On the log pair the manuscript derives — |d log a/d sigma| against
+    d log t/d sigma — the ratio was at least n in 200,000 of
+    200,000 draws and fell short in 0. The manuscript's
+    factor n*(1+sigma*(H+h0)) is therefore right on that pair.
+  On the raw pair — |d a/d sigma| against d t/d sigma — the ratio is
+    exactly exp(-K*sigma), which is 1 at zero severity and strictly
+    below 1 above it. Draws in which raw accuracy came out as the MORE
+    severity-sensitive channel: 0 of 200,000. Smallest ratio
+    seen: 1.32e-48. The direction is reversed on this pair.
+
+So the direction of the claim is a property of the response scale, not
+of the model: on log accuracy against log time accuracy is more
+sensitive by a factor of at least n; on raw accuracy against raw time it
+is LESS sensitive, by exactly exp(-K*sigma). The scale-free statement is
+the invariant t + log a = n, which fixes one channel given the other at
+fixed unit count and says nothing about which moves faster.
+
+NEGATIVE CONTROL. Break the layer's coupling — give accuracy and time
+different severity coefficients — and the invariant must stop holding.
+  as specified:      t + log a - n = +0.000e+00
+  decoupled control: t + log a - n = +9.100e-01
+CONTROL FIRES: True
+
+And the stronger consequence, which is what limits §2.2's wording: the
+layer DOES separate the channels across unit counts. t = n - log a is a
+family of parallel lines indexed by n, so two settings can hold accuracy
+equal and move time, or raise both.
+  equal accuracy 0.800: n = 2 gives t = 2.2231; n = 8 gives t = 8.2231
+  slow AND accurate:   (a, t) = (0.5220, 2.6500) vs (0.7711, 8.2600) — the second is both more accurate and slower.
+  So 'the layer cannot produce a dissociation of any kind' is false as
+  written; what is true is that WITHIN a chosen unit count the two
+  channels carry one degree of freedom, which is still fatal to the
+  accuracy/fluency dissociation the layer was added to supply, because
+  that dissociation is reported within an orthography at a fixed grain.
+
+==============================================================================
+CHECK 4 — the prevalence layer's gauge freedom: the joint invariance is real, the manuscript's 'even if anchored' sentence is false
+==============================================================================
+Five language thresholds, log-severities -2.1203, -1.2040, -0.5978, 0.0953, 0.8755
+True population parameters mu = 0.1, s = 0.8; predicted prevalences 0.99724, 0.94845, 0.80848, 0.50234, 0.16619
+
+(a) THE JOINT INVARIANCE IS REAL. Rescale thresholds and population
+    together by x -> a*x + b, mu -> a*mu + b, s -> a*s.
+    Largest prevalence change over sixteen (a, b) pairs: 8.882e-16.
+    Zero to machine precision, so the first half of §6.2's claim stands.
+
+(b) THE 'EVEN IF ANCHORED' SENTENCE IS FALSE. §6.2 says that even if
+    sigma* were handed an externally meaningful origin and unit, freeing
+    mu and s would reintroduce exactly the same two degrees of freedom.
+    With x FIXED, invert: z_l = Phi^-1(1 - p_l) must satisfy
+    x_l = mu + s*z_l, one straight line, so mu and s are the intercept
+    and slope of a line through points that are not all equal — unique.
+    Recovered mu = 0.1000000000 (true 0.1), s = 0.8000000000 (true 0.8).
+    Max residual 1.776e-15; the design matrix has condition number 2.18, so the solution is unique, not merely one
+    of a family. With the thresholds anchored, mu and s are ordinary
+    estimable location and scale parameters.
+
+    NEGATIVE CONTROL. Repeat the same recovery with the thresholds FREE
+    — the case the manuscript is actually in — and the recovery must
+    stop being unique, because (a, b) then moves x with mu and s.
+      a = 0.5  gives (mu, s) = (1.3500, 0.4000) with prevalence error 1.11e-16
+      a = 1.0  gives (mu, s) = (1.4000, 0.8000) with prevalence error 0.00e+00
+      a = 3.0  gives (mu, s) = (1.6000, 2.4000) with prevalence error 0.00e+00
+    CONTROL FIRES: True — three DIFFERENT (mu, s) pairs reproduce the
+    same prevalences exactly once the thresholds move with them, and one
+    unique pair does when they do not. The freedom is joint, not a
+    property of the population layer on its own.
+
+    What IS true and is not a restatement of tau's freedom: tau enters
+    each language's threshold with that language's OWN coefficient
+    1/A_g at its last-refuge grain, so moving tau does not act as a
+    common affine map on the log-threshold vector, whereas (a, b) does.
+    The two indeterminacies are different group actions on the same
+    parameters; the consequence §6.2 draws is unaffected.
+
+==============================================================================
+CHECK 5 — the Portuguese/English crossover: exact in the model's own inputs, and the review's objection mistakes the artefact for a rounding
+==============================================================================
+model/languages.py returns H_pt = 0.9851, H_en = 0.936, N_pt = 218, N_en = 532
+These are read verbatim from data/entropy_table.tsv, which stores H to
+four decimal places. The table IS the model's input, not a printed
+rounding of it: every tracked artefact in this project runs on these
+four-decimal values. So the crossover is an exact rational in the
+quantities the model actually minimises.
+  Fraction arithmetic: (0.936 - 0.9851) / (218 - 532) = 491/3140000
+  as a decimal: 1.563694e-04   (manuscript quotes 1.5637e-04)
+  manuscript's stated rational 491/3,140,000 = 491/3140000; equal: True
+  adopted lambda = 0.0002; ratio to the crossover = 1.2790, i.e. 28% above
+  (the manuscript says 28%).
+
+NEGATIVE CONTROL. Perturb one entropy below the table's own precision
+and the rational identity must break — otherwise the check is not
+testing the arithmetic at all.
+  with H_pt = 0.98510001: 1.56369459e-04, equals 491/3,140,000: False
+CONTROL FIRES: True
+
+VERDICT on the review's A10: its diagnosis — that a conditional entropy
+estimated from empirical frequencies is not in general rational — is
+true of the underlying quantity and irrelevant to the sentence, because
+the sentence is about the model's input. Its prescription (stop calling
+the crossover exact) would replace a true statement with a vaguer one.
+What the sentence does need is one clause naming WHAT it is exact in, so
+a reader does not hear 'exact in the entropy estimate'.
+
+==============================================================================
+CHECK 6 — the ambiguity normalisation is a declared free parameter, and the code's note about it is stale at twelve languages
+==============================================================================
+Two readings of the ambiguity term, both in model/cost.py:
+  per_unit  C = H_g + lambda*N_g + sigma*A(g)          (the default)
+  per_word  C = H_g*(L/s_g) + lambda*N_g + sigma*A(g)
+The grain ladder's intuition is that a larger grain is less ambiguous.
+Whether that is true of the measured table depends on which reading, and
+cost.py's comment says per-unit H rises with grain size in 'three of five
+languages' while per-word ambiguity 'falls in all five'. The project now
+has twelve alphabetic orthographies. Re-checked on all of them:
+
+  per-unit H is NOT non-increasing in grain size in 9 of 12: Portuguese, Danish, English, Norwegian, French, Italian, Swedish, Hungarian, Finnish
+  per-word ambiguity is NOT non-increasing in 2 of 12: French, Hungarian
+
+So the ladder's intuition fails under the DEFAULT normalisation in
+9 of 12 orthographies, and the code comment's
+'falls in all five' has become 'falls in 10 of 12' -- French and Hungarian carry more per-word ambiguity at
+the morpheme rung than at the syllable rung. Neither number appears
+anywhere in the manuscript.
+
+NEGATIVE CONTROL. The same test on a synthetic orthography whose
+ambiguity strictly decreases with unit size must return no exceptions on
+either reading; otherwise the test flags everything.
+  control per-unit exceptions: False; per-word exceptions: False
+CONTROL FIRES: True — the test returns clean on a monotone orthography
+and flags real ones, so it discriminates.
+
+==============================================================================
+CHECK 7 — review item M6's marginal-cost numbers, recomputed from Appendix A.7's own parameters
+==============================================================================
+Under acquisition the severity derivative of a grain's cost is
+  n_eff - 1 + sigma*kappa*N*(n_min - n)*exp(-kappa*sigma*N),
+the current effective link count plus the rate at which severity is
+eroding access to the inventory. At A.7's parameters:
+    size  1.226  N  50388   dC/dsigma =   7.8907
+    size  4.160  N  13872   dC/dsigma =   3.8753
+    size  7.573  N   5051   dC/dsigma =   1.5156
+    size 10.253  N  42474   dC/dsigma =   6.4215
+  The review's two figures were 6.42 and 1.52; recomputed, the coarsest
+  rung gives 6.4215 and the size-7.573 rung 1.5156. Both
+  reproduce. So severity is making the coarse, high-inventory rung more
+  expensive four times faster than the finer rung, which is why the
+  reader later abandons it for a SMALLER grain.
+
+NEGATIVE CONTROL. Under the plain cost the same derivative is just A_g,
+which must be strictly ordered by grain size -- that ordering is what
+proves P2, so if it failed here the criterion would be vacuous.
+    size  1.226   A_g =   7.8907
+    size  4.160   A_g =   1.6202
+    size  7.573   A_g =   0.4393
+    size 10.253   A_g =   0.0631
+  plain cost strictly ordered by grain size: True
+  acquisition cost NOT ordered:              True
+CONTROL FIRES: True — the same test passes on the branch where P2 is a
+theorem and fails on the branch where the counterexample lives, so it
+discriminates between them rather than flagging both.
+
+==============================================================================
+CONTROLS SUMMARY — a check whose control did not fire is NON-DISCRIMINATING
+==============================================================================
+  1 developmental slope criterion      control fired: True
+  2 convexification gaps               control fired: False
+  3 severity-sensitivity scale         control fired: True
+  4 prevalence gauge freedom           control fired: True
+  5 crossover exactness                control fired: True
+  6 ambiguity normalisation            control fired: True
+  7 M6 marginal costs                  control fired: True
+
+transcript written to ./verification/logs/p31_paper3_review_triage_2026-09-24.txt

@@ -1,0 +1,85 @@
+Configuration diff
+==============================================================================
+
+Preparatory only. No default is changed by this script.
+
+  baseline             reach=False lambda=0.0002  , mu=-1.0
+  reachability         reach=True  lambda=2e-05   , kappa=0.002, mu=-1.0
+  reach@old-lambda     reach=True  lambda=0.0002  , kappa=0.002, mu=-1.0
+  reach@sane-pop       reach=True  lambda=0.0002  , kappa=0.002, mu=-2.5
+  baseline@sane-pop    reach=False lambda=0.0002  , mu=-2.5
+
+sigma* per language (smallest deficit at which reading fails)
+------------------------------------------------------------------------------
+  language            baseline      reachability  reach@old-lambda    reach@sane-pop  baseline@sane-po
+  English                0.183             0.229             0.183             0.183             0.183
+  German                 0.412             0.275             0.251             0.251             0.412
+  Italian                0.607             0.280             0.256             0.256             0.607
+  Spanish                0.772             0.315             0.276             0.276             0.772
+  Finnish                0.749             0.360             0.339             0.339             0.749
+  Japanese                none             0.704             0.698             0.698              none
+
+grain chosen at sigma = 0.3
+------------------------------------------------------------------------------
+  language            baseline      reachability  reach@old-lambda    reach@sane-pop  baseline@sane-po
+  English                FAILS             FAILS             FAILS             FAILS             FAILS
+  German              morpheme             FAILS             FAILS             FAILS          morpheme
+  Italian             morpheme             FAILS             FAILS             FAILS          morpheme
+  Spanish             syllable          syllable             FAILS             FAILS          syllable
+  Finnish             syllable          syllable           phoneme           phoneme          syllable
+  Japanese                mora              mora              mora              mora              mora
+
+falsification ordering (English deepest -> Finnish shallowest by sigma*)
+------------------------------------------------------------------------------
+  baseline            check   Eng=0.183, Ger=0.412, Ita=0.607, Spa=0.772, Fin=0.749
+                             out of order: Spanish > Finnish
+  reachability        HOLDS   Eng=0.229, Ger=0.275, Ita=0.280, Spa=0.315, Fin=0.360
+  reach@old-lambda    HOLDS   Eng=0.183, Ger=0.251, Ita=0.256, Spa=0.276, Fin=0.339
+  reach@sane-pop      HOLDS   Eng=0.183, Ger=0.251, Ita=0.256, Spa=0.276, Fin=0.339
+  baseline@sane-pop   check   Eng=0.183, Ger=0.412, Ita=0.607, Spa=0.772, Fin=0.749
+                             out of order: Spanish > Finnish
+
+  Note: this test is where the configuration fork now bites. See the
+  comment above this block in the source -- adding the morpheme rung
+  broke the baseline ordering and left the reachability one intact,
+  which is the first falsification-test difference between them.
+
+RAN-advantage for fluency, |corr(sigma_r,time)| / |corr(sigma_p,time)|
+------------------------------------------------------------------------------
+  >1 means rapid naming outpredicts phonological awareness.
+  config                    Eng      Ger      Ita      Spa      Fin   monotone in depth?
+  baseline                 0.48     0.25     0.33     0.36     0.37   no
+  reachability             0.43     0.30     0.30     0.33     0.35   no
+  reach@old-lambda         0.48     0.52     0.60     0.66     2.38   yes
+  reach@sane-pop           0.45     0.49     0.51     0.56     1.30   yes
+  baseline@sane-pop        0.45     0.34     0.43     0.46     0.43   no
+
+evidence scorecard
+------------------------------------------------------------------------------
+  fact                    prov              baseline      reachability  reach@old-lambda    reach@sane-pop  baseline@sane-po
+  length-slope-falls-with-skillpaper                 fail              PASS              PASS              PASS              fail
+  time-monotone           paper                 fail              PASS              PASS              PASS              fail
+  ran-fluency-shallow     paper                 fail              fail              PASS              PASS              fail
+  ran-advantage-graded    paper                 fail              fail              fail              fail              fail
+  accuracy-ceiling        paper                 PASS              PASS              PASS              PASS              PASS
+  japanese-dissociation   paper                 PASS              PASS              PASS              PASS              PASS
+  japanese-escape-kanji   derived               PASS              fail              fail              fail              PASS
+  english-no-lexicon      paper                 PASS              PASS              PASS              PASS              PASS
+  l2-pointed-zero         search                fail              fail              PASS              PASS              fail
+  l2-unpointed-cost       search                fail              PASS              PASS              PASS              fail
+  pa-irrelevant-fluency   paper                 fail              fail              fail              fail              fail
+  growth-slower-in-deeper paper                 PASS              PASS              PASS              PASS              PASS
+  predictor-weights-invariantpaper                 fail              fail              fail              fail              fail
+  pa-weight-rises-with-depthpaper                 fail              fail              fail              fail              fail
+  pa-dominates-accuracy   paper                 PASS              PASS              PASS              PASS              fail
+  pa-beats-ran-speed-finnishpaper                 PASS              PASS              fail              fail              PASS
+  ran-not-modulated       paper                 fail              PASS              fail              fail              PASS
+  pa-weight-rises-with-depth-fluencypaper                 fail              fail              fail              PASS              fail
+
+Reading this: compare reach@old-lambda with reach@sane-pop. They differ
+only in the reader population, and the one fact that separates them is
+ran-fluency-shallow. That fact's PASS at mu=-1.0 is an artefact of a
+population in which 87% of English readers cannot read at all; the
+gradient (ran-advantage-graded) survives the correction, the crossing
+does not. the project notes claimed 5/6 for reach@old-lambda; the
+defensible figure is 4/6, and the preferred configuration is unchanged.

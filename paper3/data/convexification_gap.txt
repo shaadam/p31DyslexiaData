@@ -1,0 +1,50 @@
+CONVEXIFICATION GAP AT EACH SHADOWED GRAIN
+========================================================================
+
+delta_g = H_g - phi_g, in bits: the pronunciation uncertainty a mixture of
+grains could save at grain g's own inventory and assembly budget. delta_g
+is zero exactly when some non-negative (lambda, sigma) selects g, by linear
+programming duality -- see this driver's docstring for the dual.
+
+language    grain            H_g   delta_g   share   certificate
+------------------------------------------------------------------------
+English     bpe@3.92      0.7924    0.6862   86.6%   word 0.887, phoneme 0.113
+English     morpheme      0.9415    0.2926   31.1%   bpe@2.32 0.479, word 0.450, bpe@2.60 0.071
+English     bpe@3.55      0.9513    0.2923   30.7%   word 0.441, bpe@2.60 0.402, bpe@2.32 0.157
+Hungarian   bpe@3.44      0.0584    0.0090   15.4%   morpheme 0.940, bpe@2.93 0.037, syllable 0.023
+Spanish     syllable      0.2491    0.0018    0.7%   bpe@2.92 0.438, morpheme 0.423, phoneme 0.139
+Finnish     syllable      0.0388    0.0012    3.2%   bpe@3.04 0.720, bpe@3.54 0.160, phoneme 0.120
+
+GAP_MIN: 0.0012
+GAP_MAX: 0.6862
+GAP_MIN_SHARE: 0.7
+GAP_MAX_SHARE: 87
+GAP_SPREAD: 552
+GAP_CERT_MAX_GRAINS: 3
+GAP en.morpheme: 0.2926
+GAP en.bpe355: 0.2923
+GAP en.bpe392: 0.6862
+GAP fi.syllable: 0.0012
+GAP hu.bpe344: 0.0090
+GAP es.syllable: 0.0018
+
+Read the spread, not the median. The largest gap removes 87% of its
+grain's own ambiguity and the smallest 0.7%, a factor of 552 inside one
+binary label -- so 'shadowed' names a condition whose severity varies by
+more than two orders of magnitude, and a count of shadowed grains is not a
+measure of how much the linear price model is costing.
+
+Every certificate uses at most three grains, which is forced: one simplex
+equality and two resource inequalities, so an extreme optimum has at most
+three positive weights.
+
+TWO-SIDED CONTROL
+------------------------------------------------------------------------
+on-hull grains tested (not shadowed, not dominated): 109
+  of those, wrongly positive: 0  []
+shadowed grains tested: 6
+  of those, wrongly zero:    0  []
+CONTROL SEPARATES THE TWO CLASSES: True
+The same program returns exactly zero on one class and strictly
+positive on the other, so it discriminates rather than returning
+positive numbers by construction.

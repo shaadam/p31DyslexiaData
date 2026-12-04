@@ -1,0 +1,119 @@
+The kana/kanji split, against Makita's Table 2
+==========================================================================
+Makita, K. (1968), Am J Orthopsychiatry 38(4):599-614, Table 2 p602,
+transcribed from a page image supplied by the author 2026-08-07.
+Counts of child-script difficulties, NOT disjoint across columns.
+
+--------------------------------------------------------------------------
+0. Transcription check
+--------------------------------------------------------------------------
+  hiragana   rows sum to  27, printed total  27   ok
+  katakana   rows sum to  15, printed total  15   ok
+  kanji      rows sum to  61, printed total  61   ok
+  numerals   rows sum to   2, printed total   2   ok
+  grand total 105 script-difficulties, against 89 children in
+  Table 1 -- so children appear in more than one column and no column
+  is a count of children.
+
+--------------------------------------------------------------------------
+1. The table
+--------------------------------------------------------------------------
+  grade     hiragana  katakana    KANA   KANJI  numerals  kanji/kana
+  1               15         8      23      10         1        0.43
+  2               11         6      17      26         1        1.53
+  3                1         1       2      17         0        8.50
+  4+               0         0       0       8         0         inf
+  total           27        15      42      61         2        1.45
+
+--------------------------------------------------------------------------
+2. P1 -- kanji difficulty exceeds kana difficulty (direction only)
+--------------------------------------------------------------------------
+  kanji 61 vs kana 42: HOLDS
+  Set aside immediately. Any account of Japanese says kanji is harder,
+  including one with no entropy in it. P1 discriminates nothing and is
+  reported only so its passing is not mistaken for evidence.
+
+--------------------------------------------------------------------------
+3. P2 -- it exceeds it by roughly the entropy ratio
+--------------------------------------------------------------------------
+  model: H(kanji-char) / H(mora) = 1.0704 / 0.1119 = 9.57x
+  observed, all grades pooled: 61/42 = 1.45x
+  the model OVER-predicts the asymmetry by 6.6x
+
+  Read this cautiously in BOTH directions. Nothing licenses reading a
+  difficulty COUNT as proportional to entropy -- the map from bits to
+  children-reported-struggling is unspecified and is certainly not the
+  identity. P2 is a plausibility check, not a fit, and a 6-7x miss on
+  an unspecified link function is weak evidence either way.
+
+--------------------------------------------------------------------------
+4. P3 -- the ratio is CONSTANT across grades. The real test.
+--------------------------------------------------------------------------
+  The model's H has no argument for age, stage or curriculum, so the
+  predicted kanji/kana ratio is the same number at every grade.
+
+  predicted at every grade: 9.57x
+  observed:
+    grade 1    0.43x
+    grade 2    1.53x
+    grade 3    8.50x
+    grade 4+   infinite (kana = 0)
+
+  the ratio is monotonically RISING: YES
+  it moves from 0.43x to infinite across four grades.
+
+  P3 FAILS, and it fails in a specific and informative way:
+    * at grade 1 the ratio is 0.43x -- BELOW 1, meaning kana
+      difficulty EXCEEDS kanji difficulty. That is the opposite of the
+      model's prediction, not merely a bad fit to its magnitude.
+    * by grade 3 it passes the predicted value, and by grade 4 kana
+      difficulty is zero and the ratio is unbounded.
+    * the model predicts a flat line. The data are a rising curve that
+      crosses the predicted value once, on its way past it.
+
+  So the model gets the LATE-GRADE asymptote approximately right and the
+  TRAJECTORY entirely wrong. A static property of the orthography cannot
+  produce a time course, and this is a time course.
+
+--------------------------------------------------------------------------
+5. The rival account, which fits better and uses no entropy at all
+--------------------------------------------------------------------------
+  Japanese children learn kana in Grade 1 and kanji cumulatively across
+  six years. A child cannot struggle with characters not yet taught.
+  So a pure CURRICULUM account predicts exactly what is observed: kana
+  difficulty early and vanishing as it is mastered, kanji difficulty
+  appearing later and persisting as more is introduced.
+
+  That account has no H in it, no grain, and no cost function. It
+  predicts the shape the model got wrong, and it predicts the crossover
+  the model cannot express. On this table it is the better theory.
+
+  THIS TABLE CANNOT SEPARATE THEM, and no reanalysis of it will --
+  entropy and exposure are collinear across grades by construction.
+  Separating them needs kanji difficulty measured against characters
+  ACTUALLY TAUGHT by that grade, which Makita does not report.
+
+--------------------------------------------------------------------------
+Verdict
+--------------------------------------------------------------------------
+  P1 holds and discriminates nothing.
+  P2 misses by 6.6x through an unspecified link
+  function, so it is weak either way.
+  P3 FAILS, and is backwards at grade 1.
+
+  WHAT THIS IS EVIDENCE FOR, and it is the third sighting of one thing.
+  The model has no term for whether a reader can REACH a grain. 8.1
+  reached that conclusion through Hebrew, by reasoning: a morpheme rung
+  protects a native reader and is not on the ladder for a learner.
+  5.55 reached it through Botezatu, by measurement: the acquisition
+  variant cannot express an L1-by-proficiency interaction and at the
+  adopted kappa removes the proficiency main effect entirely. This
+  reaches it a third way, in the language the model's headline claim is
+  about, from a 1968 table: kanji protection cannot be a property of the
+  orthography alone, because in Grade 1 it is not there yet.
+
+  A GRAIN IS NOT AVAILABLE UNTIL IT HAS BEEN TAUGHT. That is the missing
+  term, named the same way by three independent routes, and it is now
+  the most-supported open structural claim in the project.
+
+wrote ./data/makita_scripts.txt

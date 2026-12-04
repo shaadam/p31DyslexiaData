@@ -1,0 +1,100 @@
+Can the cost function express Botezatu's (2023) interaction?
+==========================================================================
+Botezatu, M. R. (2023). The impact of L1 orthographic depth and L2
+proficiency on mapping orthography to phonology in L2-English: an ERP
+investigation. Applied Psycholinguistics, 44(2), 237-263.
+doi:10.1017/S0142716423000176. PDF read 2026-08-07.
+
+SINGLE AUTHOR. Five files in this repo say 'Botezatu et al.'
+
+The finding is an INTERACTION -- L1 depth x L2 proficiency on grain
+choice -- and both groups read the SAME L2. So the test is whether the
+model returns different grains for two readers differing only in L1.
+
+--------------------------------------------------------------------------
+1. Can the model tell the two groups apart at all?
+--------------------------------------------------------------------------
+  L2 = English; lambda = 0.0002; mode = per_unit;
+  kappa = 0.002 (the adopted reachability value)
+
+  cost_reach's full signature is
+    (lang, grain, sigma, lam, mode, kappa, known)
+  and NONE of those carries the reader's other language. Entering
+  Botezatu's two groups means making the same call twice. At matched
+  proficiency, reading the same L2, they ARE the same reader as far as
+  the model is concerned.
+
+  This is not a null result to be improved with better parameters. It
+  is a statement about the function's arguments, and no sweep can
+  change it. `known=` is the one reader-specific hook, and nothing in
+  the model fixes it FROM an L1 -- see section 3.
+
+--------------------------------------------------------------------------
+2. Set the interaction aside: is there even a proficiency MAIN effect?
+--------------------------------------------------------------------------
+  Botezatu's headline needs grain choice to move with L2 proficiency.
+  Read a less proficient L2 reader as facing the L2 with a larger
+  sigma. Does English's chosen grain move at all?
+
+  grain            H       N   size   lambda*N at 0.0002
+  phoneme      0.936     532   1.18      0.106
+  syllable     1.103   27162   3.03      5.432
+  morpheme     0.942   20224   3.40      4.045
+  word         0.000   40000   7.36      8.000
+
+  PLAIN cost C = H + lambda*N + sigma*A:
+    phoneme -> phoneme -> phoneme -> morpheme -> morpheme -> morpheme -> morpheme -> word -> word -> word -> word
+    grain switches by sigma = 1.0
+
+  WITH the acquisition term:
+    phoneme -> phoneme -> phoneme -> phoneme -> phoneme -> phoneme -> phoneme -> phoneme -> phoneme -> phoneme -> phoneme
+    grain NEVER switches, up to sigma = 20.0
+
+  WHY, and it is arithmetic rather than tuning. Reachability is
+  k_g = exp(-kappa*sigma*N_g). English's word rung has N = 40000, so at
+  kappa = 0.002 and sigma = 1 the exponent is already
+  -80 and k_g underflows to zero. Every coarse grain is
+  unreachable at any sigma a reader could have, so the reader falls
+  back to the smallest grain and the choice is pinned there.
+
+  SO THE ACQUISITION TERM DOES NOT MERELY FAIL TO PRODUCE
+  BOTEZATU'S INTERACTION -- IT REMOVES THE MAIN EFFECT TOO. The
+  plain cost at least moves the grain with sigma. Switching the
+  term on makes English's grain constant in proficiency, which is
+  the opposite of what the draft credits it with.
+
+--------------------------------------------------------------------------
+3. What a model that COULD express this would need
+--------------------------------------------------------------------------
+  `known=` already overrides reachability per grain, and section 8.1
+  uses it for an L2 Hebrew reader (known={'morpheme': 0.0}). So the
+  machinery for a reader-specific grain inventory exists. What does not
+  exist is any principle fixing `known` FROM THE READER'S L1 -- nothing
+  in the model says a Chinese L1 grants more English whole-word
+  knowledge, or a Spanish L1 more English phoneme knowledge, at matched
+  proficiency. Supplying that by hand per group would be fitting the
+  finding, not predicting it.
+
+  Note also the direction Botezatu reports is HARDER than a transfer
+  story. Both groups start AWAY from their L1 preference and converge
+  on it as proficiency rises. A plain transfer account predicts the
+  opposite -- L1 habits strongest when L2 skill is weakest.
+
+--------------------------------------------------------------------------
+Verdict
+--------------------------------------------------------------------------
+  The direction our draft attributes to Botezatu is CORRECT.
+  The strength is OVERSTATED: ERP-only, no behavioural difference, a
+  null between-group comparison, grain inferred from P200 amplitude
+  rather than measured, and the paper's own hedge is 'may suggest'.
+  And the claim that the acquisition term 'predicts exactly this shape'
+  is FALSE. The term has no L1 argument, so it cannot produce an L1 x
+  proficiency interaction at all.
+
+  WHAT REPLACES IT, and it is worth more. Botezatu is a second,
+  independent sighting of the gap the project notes's standing question 8.1
+  already names: the cost function has no term for grain REACHABILITY
+  from the reader's side, and needs one before it can speak about
+  second-language reading. 8.1 reached that through Hebrew, by
+  reasoning. This reaches it through Spanish and Chinese, by
+  measurement. Two routes, same missing term.

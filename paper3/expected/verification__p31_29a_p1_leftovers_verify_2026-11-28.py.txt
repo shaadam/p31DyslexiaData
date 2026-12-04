@@ -1,0 +1,9 @@
+L1 slope at H=0 is -(n-1)*h0: True | can be below 1e-5 at n=2: True
+L1 CONTROL FIRES (lower-bound claim refuted): True
+L2 printed K_j - K_i identity: True | d/dN_j = -(n_j-1)*lambda (<= 0): True
+L2 CONTROL FIRES (n_j substituted for n_j - 1 leaves a residual): True
+L3 acquisition costs [2.09, 1.98, 2.065] | only A affordable at tau=2: True | plain minima equal on grid: True
+L3 CONTROL FIRES (acquisition off restores equal minima 0.05): True [2.09, 1.07, 0.05]
+L4 empty positive-slope set: R = -inf | sigma > R matches brute force: True
+L4 CONTROL FIRES (R = 0 denies manifestation at sigma = 0): True
+ALL PASS

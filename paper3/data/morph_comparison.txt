@@ -1,0 +1,124 @@
+The morpheme grain
+==========================================================================
+P6 asked whether English gains a third rung from morphology. Segmented
+with Morfessor Baseline (unsupervised, MDL), swept over its corpus
+weight, and mapped onto the committed alignments.
+
+READ pipeline/morphs.py FIRST. Morfessor's objective has the same form as
+this model's cost function and its alpha is its own lambda, so the
+morpheme point can be slid along a curve in the very plane we optimise
+over. Only the SWEEP is reportable; a single alpha is not.
+
+Verdicts below: lambda box: admissible, (5e-05, 0.0003189), lower end open, 61 log-spaced points; sigma 0..2.4, 41 points.
+
+--------------------------------------------------------------------------
+The sweep
+--------------------------------------------------------------------------
+  lang         alpha  morphs/wd    snap        H       N   3-rung verdict for this language
+  Danish         0.4       2.85   10.2%   1.0195    2220   MORPHEME USED
+  Danish         0.6       2.50   10.6%   0.9239    3376   MORPHEME USED; also unused: syllable
+  Danish         0.8       2.23   11.4%   0.8274    4691   MORPHEME USED; also unused: syllable
+  Danish         1.0       1.99   11.9%   0.7244    6214   MORPHEME USED; also unused: syllable
+  Danish         1.5       1.63   13.6%   0.4790    9567   MORPHEME USED
+  Dutch          0.4       3.06   10.1%   0.6164    1681   MORPHEME USED
+  Dutch          0.6       2.65    9.6%   0.5592    2751   MORPHEME USED
+  Dutch          0.8       2.35    9.3%   0.4961    3995   MORPHEME USED; also unused: syllable
+  Dutch          1.0       2.12    9.1%   0.4353    5574   MORPHEME USED; also unused: syllable
+  Dutch          1.5       1.66    6.8%   0.2723    9554   MORPHEME USED
+  English        0.4       2.65   12.0%   1.1366    8608   MORPHEME USED; also unused: syllable
+  English        0.6       2.44   11.7%   1.0671   12129   MORPHEME USED; also unused: syllable
+  English        0.8       2.29   11.3%   1.0072   15858   MORPHEME USED; also unused: syllable
+  English        1.0       2.17   11.2%   0.9415   20224   MORPHEME USED; also unused: syllable
+  English        1.5       1.78   11.1%   0.6899   40307   morpheme unused; also unused: syllable
+  Finnish        0.4       2.74   16.4%   0.0467    2326   MORPHEME USED; also unused: syllable
+  Finnish        0.6       2.42   16.3%   0.0455    3451   MORPHEME USED
+  Finnish        0.8       2.21   17.8%   0.0442    4582   MORPHEME USED
+  Finnish        1.0       2.05   17.7%   0.0402    5856   MORPHEME USED
+  Finnish        1.5       1.69   18.2%   0.0297    9213   MORPHEME USED
+  French         0.4       2.70   23.7%   0.5994    3457   MORPHEME USED
+  French         0.6       2.32   26.4%   0.5497    5426   MORPHEME USED
+  French         0.8       2.06   30.0%   0.5129    7416   MORPHEME USED
+  French         1.0       1.81   34.4%   0.4402    9656   MORPHEME USED
+  French         1.5       1.30   53.2%   0.2097   15316   MORPHEME USED; also unused: word
+  German         0.4       3.05    7.5%   0.6402    1720   MORPHEME USED
+  German         0.6       2.66    7.3%   0.5888    2676   MORPHEME USED
+  German         0.8       2.40    6.6%   0.5371    3732   MORPHEME USED; also unused: syllable
+  German         1.0       2.15    5.5%   0.4668    5296   MORPHEME USED; also unused: syllable
+  German         1.5       1.70    4.3%   0.2889    8822   MORPHEME USED
+  Hungarian      0.4       2.73    4.7%   0.0633    1726   MORPHEME USED; also unused: syllable
+  Hungarian      0.6       2.42    4.7%   0.0591    2549   MORPHEME USED; also unused: syllable
+  Hungarian      0.8       2.24    4.7%   0.0546    3386   MORPHEME USED; also unused: syllable
+  Hungarian      1.0       2.07    4.8%   0.0496    4512   MORPHEME USED; also unused: syllable
+  Hungarian      1.5       1.78    4.6%   0.0396    7104   MORPHEME USED
+  Italian        0.4       2.94    2.1%   0.6042    1090   MORPHEME USED
+  Italian        0.6       2.64    2.2%   0.6049    1716   MORPHEME USED
+  Italian        0.8       2.43    2.1%   0.5848    2409   MORPHEME USED
+  Italian        1.0       2.22    2.1%   0.5542    3533   MORPHEME USED
+  Italian        1.5       1.62    2.2%   0.3637    9246   MORPHEME USED
+  Norwegian      0.4       3.02    4.1%   0.7438    1381   MORPHEME USED
+  Norwegian      0.6       2.56    4.0%   0.7131    2464   MORPHEME USED; also unused: syllable
+  Norwegian      0.8       2.28    3.5%   0.6609    3622   MORPHEME USED; also unused: syllable
+  Norwegian      1.0       2.05    3.1%   0.5964    5082   MORPHEME USED; also unused: syllable
+  Norwegian      1.5       1.66    2.2%   0.4485    8559   MORPHEME USED
+  Portuguese     0.4       3.10    6.5%   1.0111    1483   MORPHEME USED
+  Portuguese     0.6       2.68    6.7%   0.9620    2461   MORPHEME USED
+  Portuguese     0.8       2.40    6.5%   0.8968    3529   MORPHEME USED
+  Portuguese     1.0       2.09    6.1%   0.8087    5233   MORPHEME USED
+  Portuguese     1.5       1.53    6.2%   0.4663   10086   MORPHEME USED
+  Spanish        0.4       3.04    2.7%   0.2876    1168   MORPHEME USED
+  Spanish        0.6       2.66    2.7%   0.2583    2039   MORPHEME USED; also unused: syllable
+  Spanish        0.8       2.39    2.6%   0.2323    3100   MORPHEME USED; also unused: syllable
+  Spanish        1.0       2.14    2.2%   0.2006    4582   MORPHEME USED
+  Spanish        1.5       1.58    1.0%   0.0858   10003   MORPHEME USED; also unused: word
+  Swedish        0.4       2.95    7.7%   0.4891    1619   MORPHEME USED
+  Swedish        0.6       2.54    7.2%   0.4576    2784   MORPHEME USED; also unused: syllable
+  Swedish        0.8       2.28    6.8%   0.4178    3893   MORPHEME USED; also unused: syllable
+  Swedish        1.0       2.06    6.3%   0.3668    5302   MORPHEME USED; also unused: syllable
+  Swedish        1.5       1.67    5.0%   0.2438    8708   MORPHEME USED
+
+--------------------------------------------------------------------------
+Does English get a third rung
+--------------------------------------------------------------------------
+  alpha=1.5: EXCLUDED -- the morpheme rung has collapsed into the word rung
+    N_morph 40,307 vs the word rung's 40,000, and H_morph 0.6899 > 0, so it is
+    strictly dominated by a grain the table already has. There is
+    no morpheme grain at this alpha to be used or unused.
+
+  live alphas (a morpheme grain distinct from the word grain): [0.4, 0.6, 0.8, 1.0]
+  morpheme rung USED by English at alpha in: [0.4, 0.6, 0.8, 1.0]
+  syllable rung still unused by English at alpha in: [0.4, 0.6, 0.8, 1.0, 1.5]
+
+  P6 NARROWS, and to something closer to what the reading literature
+  says. English's ladder has three steps; the one it skips is the
+  SYLLABLE, and the middle rung it does have is MORPHOLOGICAL. That
+  holds at every alpha where a morpheme grain exists at all, so it is
+  not a segmentation artefact.
+
+--------------------------------------------------------------------------
+Every language, at the adopted alpha
+--------------------------------------------------------------------------
+  Rows written to entropy_table.tsv come from alpha = 1.0.
+  That is a choice; morph_sensitivity.tsv carries the whole sweep.
+
+  lang          H_morph  N_morph  morphs/wd    snap   grains never optimal
+  Danish         0.7244     6214       1.99   11.9%   syllable
+  German         0.4668     5296       2.15    5.5%   syllable
+  English        0.9415    20224       2.17   11.2%   syllable
+  Spanish        0.2006     4582       2.14    2.2%   -
+  Finnish        0.0402     5856       2.05   17.7%   -
+  French         0.4402     9656       1.81   34.4%   -
+  Hungarian      0.0496     4512       2.07    4.8%   syllable
+  Italian        0.5542     3533       2.22    2.1%   -
+  Dutch          0.4353     5574       2.12    9.1%   syllable
+  Norwegian      0.5964     5082       2.05    3.1%   syllable
+  Portuguese     0.8087     5233       2.09    6.1%   -
+  Swedish        0.3668     5302       2.06    6.3%   syllable
+
+--------------------------------------------------------------------------
+Where morphology and the alignment disagree
+--------------------------------------------------------------------------
+The snap rate is the fraction of morph boundaries that did NOT land on a
+grapheme-phoneme chunk boundary. High means the morphology cuts the word
+somewhere the pronunciation does not.
+  French 34.4%  Finnish 17.7%  Danish 11.9%  English 11.2%  Dutch 9.1%  Swedish 6.3%  Portuguese 6.1%  German 5.5%  Hungarian 4.8%  Norwegian 3.1%  Spanish 2.2%  Italian 2.1%
+

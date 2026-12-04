@@ -1,0 +1,14 @@
+planted control: H 0.405639062230 expected 0.405639062230, N 5 expected 5 -> PASS
+Danish      H 0.8594 N   1408 units/word 4.797  body H 1.1026  random H min 0.8650  vowel H 1.537 -> 1.270  letters_ok True
+German      H 0.4379 N   1491 units/word 4.652  body H 0.5387  random H min 0.4694  vowel H 0.862 -> 0.659  letters_ok True
+English     H 0.7870 N   4699 units/word 4.607  body H 1.0912  random H min 0.8984  vowel H 1.565 -> 1.223  letters_ok True
+Spanish     H 0.2257 N    715 units/word 5.566  body H 0.2545  random H min 0.2389  vowel H 0.079 -> 0.038  letters_ok True
+Finnish     H 0.0301 N    587 units/word 5.609  body H 0.0410  random H min 0.0294  vowel H 0.002 -> 0.002  letters_ok True
+French      H 0.3331 N   2389 units/word 4.159  body H 0.2978  random H min 0.3663  vowel H 0.475 -> 0.376  letters_ok True
+Hungarian   H 0.0165 N   1081 units/word 5.230  body H 0.0218  random H min 0.0296  vowel H 0.000 -> 0.000  letters_ok True
+Italian     H 0.3750 N    771 units/word 5.923  body H 0.4846  random H min 0.3805  vowel H 0.520 -> 0.478  letters_ok True
+Dutch       H 0.4125 N   1277 units/word 4.655  body H 0.6196  random H min 0.4298  vowel H 1.025 -> 0.633  letters_ok True
+Norwegian   H 0.5594 N   1022 units/word 4.720  body H 0.8955  random H min 0.5695  vowel H 1.297 -> 0.868  letters_ok True
+Portuguese  H 0.5543 N    864 units/word 5.515  body H 0.8838  random H min 0.6488  vowel H 1.114 -> 0.730  letters_ok True
+Swedish     H 0.4569 N   1108 units/word 4.689  body H 0.5817  random H min 0.4454  vowel H 0.905 -> 0.744  letters_ok True
+wrote ./data/rime_grain.tsv

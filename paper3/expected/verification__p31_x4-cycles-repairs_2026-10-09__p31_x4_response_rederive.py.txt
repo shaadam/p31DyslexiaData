@@ -1,0 +1,44 @@
+==============================================================================
+1. Identities under the adopted convention (n >= 1), sympy
+  T - (n - log a) - sigma*h = 0   (0 = section 6.3 form holds)
+  CONTROL old identity T - (n - log a) = h*sigma   (nonzero = old identity fails, fired)
+  T - (n + [n/(n-1)](-log a)) = 0   (0 = one channel at fixed n > 1)
+  CONTROL slope-one line T - (n - log a) = h*sigma   (nonzero = fired)
+
+2. Severity sensitivities
+  |d log a/d sigma| / (d log T/d sigma) = (n - 1)*(h*sigma + 1)
+  CONTROL old ratio n(1+sigma h) - new = h*sigma + 1  (nonzero = fired)
+  counterexample n=3/2, sigma*h=1/2: ratio = 3/4  (< 1: log time MORE sensitive)
+  n=2, sigma*h=1/2: ratio = 3/2  (> 1)
+  raw |da/dsigma| / (dT/dsigma) = (n - 1)*exp(-h*sigma*(n - 1))/n
+  sweep 200000: n>=2, sigma>0 with log ratio <= 1: 0 (0 expected)
+  sweep 200000: raw ratio >= 1: 0 (0 expected)
+  sweep 200000: draws where log ratio < 1 (log ordering flips): 11429 (>0 expected, n in (1,2))
+  CONTROL: old ratio n(1+sigma h) < 1 in 0 draws (0: the old claim could not see the flip)
+
+3. Equal accuracy, different time (adopted), a = 0.8
+  n=2: time = 2.446
+  n=8: time = 8.255
+
+4. Whole-word grain (n <= 1): accuracy pinned at 1 by convention, time varies
+  sigma=0.0: word_accuracy=1.0  decode_time=1.0000
+  sigma=0.5: word_accuracy=1.0  decode_time=1.0750
+  sigma=1.0: word_accuracy=1.0  decode_time=1.1500
+
+5. Live functions vs identity, every rung, three severities
+  rungs: 51; max |T - (n - log a) - sigma(H+h0)| over n>=1: 2.00e-15
+  rungs with 1 < n < 2 (log-scale ordering can flip): [('Danish', 'morpheme', 1.9855, 0.7244), ('French', 'morpheme', 1.8112, 0.4402)]
+    Danish morpheme: log ratio > 1 iff sigma > 0.0190
+    French morpheme: log ratio > 1 iff sigma > 0.4748
+
+6. Does any alphabetic language afford its whole-word rung in the band?
+  zero-link rungs affordable at sigma=0 (lambda lo/adopted/hi): [('Portuguese', 'word', 5e-05, 2.0), ('Danish', 'word', 5e-05, 2.0), ('English', 'word', 5e-05, 2.0), ('German', 'word', 5e-05, 2.0), ('Norwegian', 'word', 5e-05, 2.0), ('Dutch', 'word', 5e-05, 2.0), ('French', 'word', 5e-05, 2.0), ('Italian', 'word', 5e-05, 2.0), ('Swedish', 'word', 5e-05, 2.0), ('Spanish', 'word', 5e-05, 2.0), ('Hungarian', 'word', 5e-05, 2.0), ('Finnish', 'word', 5e-05, 2.0), ('Japanese', 'kanji-word', 5e-05, 0.4254), ('Japanese', 'kanji-word', 0.0002, 1.3037), ('Japanese', 'kanji-word', 0.0003189, 1.9998)]
+  (expected: Japanese only; any alphabetic entry means the whole-word case reaches the alphabetic set)
+
+7. Selected rungs with 1 < n < 2 anywhere in the band (best_affordable_grain, 241 sigma x 41 lambda)
+  selected: [('Danish', 'morpheme'), ('French', 'morpheme')]
+
+8. R2 link-form crossing identity (A.3), sympy
+  link form - direct: 0
+  unit form - direct: 0
+  CONTROL link form with n_j for n_j-1: -N_i*lambda + N_j*lambda - n_i*sigma0 + n_j*sigma0  (nonzero = fired)

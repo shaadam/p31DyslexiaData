@@ -1,0 +1,168 @@
+§6.2's gauge freedom, checked independently
+==========================================================================
+The survey's finding is right about the sentence and stale about the
+manuscript: §6.2 was corrected on 2026-09-24 and now quotes that
+sentence only to retract it. This file proves what that correction
+demonstrated numerically, and adds the condition it leaves out.
+
+--------------------------------------------------------------------------
+1. The joint invariance, at 50 digits instead of 16
+--------------------------------------------------------------------------
+  For a > 0 and any real b, sending x -> a*x + b, mu -> a*mu + b and
+  s -> a*s leaves every (x_l - mu)/s unchanged, so every predicted
+  prevalence is unchanged. That is an algebraic identity, not a
+  numerical finding: substitute and the a and b cancel. The computation
+  is here only to confirm the code path agrees with the algebra.
+  five thresholds, log-severities -2.1202635, -1.2039728, -0.597837, 0.09531018, 0.87546874
+  mu = 0.1, s = 0.8; prevalences 0.99724271, 0.94844566, 0.80847661, 0.5023387, 0.16618881
+  largest prevalence change over sixteen (a, b) pairs: 1.06911e-50
+  The 09-24 check reports 8.9e-16 for the same sweep in binary64. At 50
+  digits it is fifty orders of magnitude smaller, which is what an
+  identity looks like when the arithmetic stops being the limit.
+  VERDICT: PROVED (algebraic identity), confirmed numerically.
+
+--------------------------------------------------------------------------
+2. With the thresholds anchored, (mu, s) is unique -- the PROOF
+--------------------------------------------------------------------------
+  Convert each rate to a tail score z_l = Phi^-1(1 - p_l). Then
+  p_l = 1 - Phi((x_l - mu)/s) holds exactly when x_l = mu + s*z_l, so
+  fitting the population is fitting one straight line through the
+  points (z_l, x_l).
+
+  THE PROOF, which is a rank statement and needs no numerics. The design
+  matrix is [1, z], L rows by 2 columns. Its Gram determinant is
+      det = L*sum(z^2) - (sum z)^2 = L^2 * Var(z)
+  which is Cauchy-Schwarz applied to (1, z): non-negative always, and
+  zero exactly when every z_l is the same. So the matrix has rank 2, and
+  the normal equations have exactly one solution, IF AND ONLY IF at
+  least two tail scores differ -- equivalently, at least two of the
+  observed prevalences differ. There is no family and nothing to choose
+  between. The manuscript's corrected paragraph states this hypothesis
+  ('points that are not all equal'), so this confirms it rather than
+  repairing it.
+
+  The same thing computed, to show the code path agrees:
+    recovered mu = 0.1  (true 0.1)
+    recovered s  = 0.8  (true 0.8)
+    Gram determinant = 41.687335, non-zero, so rank 2
+    largest residual = 5.34553e-51
+  The 09-24 check reports 2e-15 and 'fourteen decimal places'. That was
+  binary64 talking, not the problem: at 50 digits the residual is thirty
+  orders of magnitude smaller and the generating values come back to
+  twenty-five places. The claim is exact recovery, and 'to fourteen
+  decimals' understates it.
+  VERDICT: PROVED. The survey's finding about the old sentence is
+  CONFIRMED, and it is already carried by the manuscript.
+
+--------------------------------------------------------------------------
+3. NEGATIVE CONTROL: free the thresholds and uniqueness must fail
+--------------------------------------------------------------------------
+  The manuscript's actual situation is that the thresholds move with the
+  population, and the point of the sentence being false is that anchoring
+  is what buys identification. So the recovery must STOP being unique
+  when the anchor is removed.
+    a = 0.5   gives (mu, s) = (1.35, 0.4) with prevalence error 0.0
+    a = 1.0   gives (mu, s) = (1.4, 0.8) with prevalence error 0.0
+    a = 3.0   gives (mu, s) = (1.6, 2.4) with prevalence error 0.0
+    three DIFFERENT (mu, s) pairs, all fitting exactly: True
+  CONTROL FIRES. The freedom is joint across thresholds and population,
+  which is the manuscript's corrected reading.
+
+--------------------------------------------------------------------------
+4. NEGATIVE CONTROL: make the tail scores equal and the rank must drop
+--------------------------------------------------------------------------
+  The proof's hypothesis is that at least two tail scores differ. A
+  control that cannot reach the degenerate case is not testing the
+  hypothesis, so here it is reached: five languages with identical
+  prevalences.
+    all five tail scores = 1.47579102818
+    Gram determinant = 0.0
+    recovery returned: (mu, s) = None -- not identified
+  CONTROL FIRES. With every country reporting the same rate, `s` is
+  free: any scale reproduces one common tail score. This is not a
+  contrived worry -- §6.2's own Lindgren evidence is 16% in Italy
+  against 16% in the United States, i.e. two countries whose tail scores
+  are EQUAL to the precision reported. On that pair alone the population
+  scale is unidentified even with the thresholds anchored.
+
+--------------------------------------------------------------------------
+5. The condition the correction does not state: how many languages
+--------------------------------------------------------------------------
+  'Recovered uniquely' is worth different things at different counts,
+  and the difference is the whole content of the fit:
+
+     languages   identified?   exact fit always?        residual df
+             1            no                 n/a over-parameterised
+             2           yes       YES (vacuous)                  0
+             3           yes       no (testable)                  1
+             4           yes       no (testable)                  2
+             5           yes       no (testable)                  3
+
+  At two languages the linearity is vacuous: two points always lie on a
+  line, so an exact lognormal fit exists for ANY pair of rates and a good
+  fit carries no information. At three or more it is a real restriction
+  with L - 2 degrees of freedom left. `model/prevalence.py`'s
+  residual_df already computes L - 2 and its docstring says a reader
+  deserves to see it before being impressed by a low error; what §6.2's
+  corrected paragraph does not carry is the L >= 3 condition on
+  'recovered uniquely'. With German dropped on 2026-08-07 the live count
+  is four, so the paper sits two above the cliff -- which is a reason to
+  state the condition, not a reason to leave it implied.
+
+--------------------------------------------------------------------------
+6. A fourth condition, necessary and stated nowhere: s must be positive
+--------------------------------------------------------------------------
+  The line through the tail scores always exists once two of them
+  differ, but `s` is a lognormal scale. A recovery returning s <= 0 is
+  arithmetically unique and not a fit, so uniqueness is necessary for
+  identification and not sufficient for it.
+  Same five rates, thresholds in the reverse order:
+    recovered mu = -1.27930055562, s = -0.798589266663
+    residual = 0.0729374
+    is this a valid lognormal? NO -- s <= 0
+  CONTROL FIRES. The least-squares solution is unique -- the tail scores
+  still differ, so the rank condition still holds -- and its slope is
+  negative, so it is not a lognormal at all. Note that the fit is not
+  exact here either (residual 0.073), which is the point: uniqueness of
+  the line says nothing about whether the line is admissible. So
+  the full necessary-and-sufficient statement for the anchored case is:
+  (mu, s) is identified iff at least two tail scores differ, and the
+  recovered (mu, s) is a valid lognormal iff the resulting slope is
+  strictly positive -- which requires the log-thresholds to be increasing
+  in the tail scores, i.e. deeper orthographies to carry lower
+  prevalence. The model's own ordering supplies that; it is a condition
+  on the data, not a theorem.
+
+--------------------------------------------------------------------------
+VERDICTS
+--------------------------------------------------------------------------
+  CONFIRMED, and already in the manuscript. The sentence 'even if
+  sigma* were handed an externally meaningful origin and unit, freeing
+  mu and s would reintroduce exactly the same two degrees of freedom' is
+  false. §6.2 was corrected on 2026-09-24 and now quotes it only to
+  retract it, so the survey's flag is right about the sentence and stale
+  about the paper. Nothing needs fixing on that point.
+
+  UPGRADED from CHECKED NUMERICALLY to PROVED. The 09-24 check
+  demonstrates uniqueness with a binary64 least-squares residual of
+  2e-15. Uniqueness is a rank statement: the Gram determinant of [1, z]
+  is L^2 * Var(z), zero exactly when all tail scores coincide, so the
+  solution is unique iff two rates differ. At 50 digits the residual is
+  ~5e-51 and the generating values return to twenty-five places, which
+  shows the 2e-15 was the arithmetic and not the problem.
+
+  PROVED. The joint invariance is an algebraic identity, and the 8.9e-16
+  the 09-24 check reports is likewise the float pipeline: at 50 digits
+  the largest prevalence change over sixteen (a, b) pairs is ~1e-50.
+
+  OPEN, and the one substantive gap this file found. §6.2's corrected
+  paragraph says mu and s are 'recovered uniquely' without the condition
+  that makes the recovery informative. Three things are missing, all
+  necessary: at least two observed rates must differ (else the scale is
+  free -- and §6.2's own Lindgren pair, 16% against 16%, is exactly that
+  degenerate case); at least three languages are needed before the
+  linearity restricts anything at all, because two points always lie on
+  a line; and the recovered slope must be positive or the unique
+  solution is not a lognormal. The live count is four languages, so the
+  paper is inside the good regime and the conditions are unstated rather
+  than violated. This is a sentence to add, not a result to withdraw.

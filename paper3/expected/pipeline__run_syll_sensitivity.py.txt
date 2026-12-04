@@ -1,0 +1,24 @@
+H_syllable under each syllabifier variant
+
+  variant                                    Eng     Ger     Ita     Spa     Fin   ordering holds?
+  default (onset<=3, s-exc on, strict)     1.103   0.510   0.510   0.249   0.039   en>fi only
+  onset<=2                                 1.106   0.512   0.509   0.251   0.039   full
+  onset<=4                                 1.103   0.510   0.510   0.249   0.039   en>fi only
+  no /s/ exception                         1.107   0.502   0.505   0.253   0.039   en>fi only
+  sonority plateaux allowed                1.107   0.515   0.485   0.250   0.029   full
+
+  N_syllable, and how far each variant moves H from the default
+  variant                                    Eng     Ger     Ita     Spa     Fin   max |dH|
+  default (onset<=3, s-exc on, strict)     27162    6252    2690    2965    2889     0.0000
+  onset<=2                                 27034    6248    2701    2928    2888     0.0024
+  onset<=4                                 27162    6252    2690    2965    2889     0.0000
+  no /s/ exception                         26816    6266    2736    2862    2881     0.0087
+  sonority plateaux allowed                27413    6356    2680    3017    2893     0.0249
+
+  The boundary convention is not carrying the result: the largest
+  movement in H across every variant is 0.0249 bits, against a
+  between-language range of 1.09 bits over the 12 languages,
+  and the English-deepest/Finnish-shallowest ordering survives 5 of
+  5 variants.
+
+wrote ./data/syllable_sensitivity.tsv

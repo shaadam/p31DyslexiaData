@@ -1,0 +1,62 @@
+Is the primal value function a step function?
+==========================================================================
+P1 says C is the Lagrangian of  V(M,B) = min{ H_g : N_g<=M, A(g)<=B },
+so lambda and sigma are shadow prices. The P1 referee's fifth claim is
+that V is piecewise constant over a discrete grain set, so lambda is not
+a derivative of anything. Checked here on English.
+
+  grain              H        N        A
+  phoneme       0.9360      532   5.2416
+  syllable      1.1034    27162   1.4306
+  morpheme      0.9415    20224   1.1662
+  word          0.0000    40000   0.0000
+
+--------------------------------------------------------------------------
+1. V on the real (discrete) grain set
+--------------------------------------------------------------------------
+  distinct values of V over the whole feasible quadrant: 3
+  they are: [0.0, 0.936, 0.9415]
+  grains: 4. A minimum over a finite set of constants can take
+  at most one value per element, and V attains 3 of 4.
+  Never attained: ['syllable'] -- those grains are the primal optimum at
+  NO budget, which is the dominance of run_duality.py seen from the
+  primal side rather than the dual. Independent agreement.
+
+--------------------------------------------------------------------------
+2. NEGATIVE CONTROL: the same enumeration on an interpolated continuum
+--------------------------------------------------------------------------
+  distinct values of V: 264
+  control PASSES: V stops being piecewise constant when the grain set is made continuous.
+
+--------------------------------------------------------------------------
+3. What lambda is instead: a slope, and a set-valued one
+--------------------------------------------------------------------------
+  For each grain, the lambda that select it as argmin of H + lambda*N:
+    word       [1.000e-08, 2.371e-05]   width 2.37e+03x
+    phoneme    [2.372e-05, 1.000e+01]   width 4.22e+05x
+
+  Each grain is selected over an INTERVAL spanning orders of magnitude,
+  not at a point. That is the signature of a supporting hyperplane to
+  the lower convex hull of {(N_g, H_g)}, whose slope at a vertex is a
+  set, not a derivative.
+
+--------------------------------------------------------------------------
+Verdict
+--------------------------------------------------------------------------
+  THE REFEREE IS RIGHT, and the proof is nearly trivial once written:
+  V is a min over a finite set of constants, so its range is a subset of
+  {H_g}; it is piecewise constant with jumps where a grain enters or
+  leaves the feasible set; dV/dM = 0 almost everywhere and is undefined
+  on a measure-zero jump set. No positive lambda is dV/dM anywhere.
+
+  WHAT P1 LOSES: the claim that lambda and sigma are shadow prices in
+  the sense that gives them units -- a marginal rate of substitution.
+  That reading is not available over a discrete grain set.
+
+  WHAT SURVIVES, and it is not nothing: lambda is the slope of a
+  supporting hyperplane, set-valued at each hull vertex. It selects
+  grains, it is what run_duality.py's dominated/shadowed split is built
+  on, and it remains an exchange rate between bits and stored units.
+  It is just not a derivative, and P1 should say the narrower thing.
+
+wrote ./data/value_function.txt

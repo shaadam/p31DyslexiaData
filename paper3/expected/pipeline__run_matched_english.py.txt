@@ -1,0 +1,77 @@
+Paper 3 model outputs on matched English rows
+POSITIVE 1: sample gives (0.9254, 331, 1.0051, 9508), control table (0.9254, 331, 1.0051, 9508): PASS
+  matched letters/word 7.3450; units/word phoneme 6.2223, syllable 2.4229
+  English BPE re-trained on the 20,000-word sample:
+    English      V=500    N=1702    H=1.1104 u/w=3.54 snap=14.2%
+    English      V=1000   N=2496    H=1.1049 u/w=3.14 snap=14.4%
+    English      V=2000   N=3706    H=1.0673 u/w=2.78 snap=14.6%
+    English      V=4000   N=5692    H=0.9752 u/w=2.46 snap=14.3%
+    English      V=8000   N=9314    H=0.8016 u/w=2.16 snap=13.8%
+    English      V=16000  N=16501   H=0.4750 u/w=1.76 snap=12.8%
+    English      V=32000  N=20000   H=0.0000 u/w=1.00 snap=0.0%
+    English      V=64000  N=20000   H=0.0000 u/w=1.00 snap=0.0%
+    wrote <tmp>/v_bpe/data/bpe_frontier.tsv
+POSITIVE 2: unmatched rerun reproduces 50 tracked registry values: PASS
+NEGATIVE 1: planted change to crossover.pt_en.lambda caught: FIRES
+NEGATIVE 2: matched rerun moves the crossover: FIRES
+wrote ./data/matched_english_values.tsv (60 values)
+  crossover.pt_en.lambda                       1.5637e-04 -> 5.2832e-04
+  tab.english.phoneme.H4                           0.9360 -> 0.9254
+  tab.english.phoneme.N                               532 -> 331
+  duality.ladder.never                                  7 -> 7
+  duality.ladder.dominated                              5 -> 5
+  duality.ladder.shadowed                               1 -> 1
+  duality.ladder.boxonly                                1 -> 1
+  duality.frontier.never                               19 -> 17
+  duality.frontier.dominated                            7 -> 6
+  duality.frontier.shadowed                             6 -> 4
+  duality.frontier.boxonly                              6 -> 7
+  gap.min                                          0.0012 -> 0.0012
+  gap.max                                          0.6862 -> 0.0146
+  gap.min_share                                       0.7 -> 0.7
+  gap.max_share                                        87 -> 15
+  gap.spread                                          552 -> 12
+  ordering.total                                       66 -> 66
+  ordering.stable                                      46 -> 45
+  ordering.unstable                                    20 -> 21
+  ordering.bsweep_unstable                              5 -> 5
+  ordering.quotable                                    38 -> 37
+  ordering.quotable_total                              66 -> 66
+  ordering.notquotable                                 28 -> 29
+  ordering.certified_quotable                          36 -> 35
+  ordering.certified_quotable_total                    66 -> 66
+  ordering.certified_refuted_pairs         Danish/Dutch and Portuguese/Swedish -> Danish/Dutch and Portuguese/Swedish
+  ordering.certified_wedge                             33 -> 32
+  p4.tested                                        51,480 -> 51,480
+  p4.layer1                                             0 -> 0
+  p4.layer2                                         5,929 -> 5,929
+  p4.rate                                            11.5 -> 11.5
+  p4.informative                                   32,810 -> 32,810
+  p4.collapse                                      12,777 -> 12,777
+  p4.rate_informative                                18.1 -> 18.1
+  p4.violation_rate                                  36.3 -> 36.3
+  p4.atom_max                                          31 -> 31
+  p4.readers                                           40 -> 40
+  p4.criteria                                         468 -> 468
+  p4.criteria_ambiguous                               190 -> 190
+  p4.rate_tau_lo                                      2.5 -> 2.5
+  p4.rate_tau_hi                                     24.8 -> 26.2
+  p4.tau_lo                                           1.5 -> 1.5
+  p4.tau_hi                                             3 -> 3
+  slope.cases                                         191 -> 191
+  slope.rise                                           76 -> 77
+  slope.fall                                          115 -> 114
+  slope.switch_rise                                    76 -> 77
+  slope.switch_fall                                     0 -> 0
+  slope.nosw_rise                                       0 -> 0
+  slope.nosw_fall                                     115 -> 114
+  crossover.pt_en.fraction                  491/3,140,000 -> 597/1,130,000
+  crossover.pt_en.pct                                  28 -> 62
+  crossover.pt_en.tau_wedge                          1.05 -> 3.23
+  p3.mixture                                            7 -> 3
+  p3.mixture_only                                       6 -> 2
+  p3.setwise                                            1 -> 1
+  pinned.en_sigma                                   0.156 -> 0.166
+  pinned.moved                                          9 -> 8
+  pinned.ratio                                       24.5 -> 22.9
+  sigma.en.tau2                                    0.1827 -> 0.1931

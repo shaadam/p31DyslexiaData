@@ -1,0 +1,191 @@
+Is the threshold's budget origin load-bearing?
+==========================================================================
+Testing the project notes B2, which asserts that tau having no absolute
+scale invalidates every threshold-derived number. Asserted, never
+measured. Measured here.
+
+T2 reduces to a threshold rising with sigma, because the offset does not
+depend on the grain:
+    min_g [C - sigma*B] > tau   <=>   min_g C > tau + sigma*B
+
+--------------------------------------------------------------------------
+Controls: T1 and T3 must move nothing
+--------------------------------------------------------------------------
+Both are exact invariances. If either moves, the harness is broken and
+its T2 verdict is worthless.
+
+  T1 (additive origin): exact by cancellation -- min_g(C+c) > tau+c is
+     the same inequality as min_g C > tau, termwise. Asserted, not
+     measured, because there is nothing left to measure once both sides
+     carry the same constant. Stated so it is not mistaken for a result.
+
+  T3 partial (lambda and tau scaled by a=0.25): ordering CHANGED (expected)
+  T3 partial (lambda and tau scaled by a=0.5): ordering CHANGED (expected)
+  T3 partial (lambda and tau scaled by a=1): ordering unchanged
+  T3 partial (lambda and tau scaled by a=2): ordering CHANGED (expected)
+  T3 partial (lambda and tau scaled by a=4): ordering CHANGED (expected)
+     NOTE: a true T3 would scale the sigma*A(g) term too, which means
+     rescaling sigma itself -- i.e. relabelling the reader axis. That is
+     a change of units in sigma, not in cost, and is a different
+     question. What is tested above is the partial scaling the code can
+     express, and it is labelled as partial.
+
+  controls verdict: clean
+     (T1 is the only gating control. The T3-partial rows above are
+     reported, not gating -- see the comment at their loop.)
+
+--------------------------------------------------------------------------
+T2: the sigma-dependent offset
+--------------------------------------------------------------------------
+  baseline sigma* ordering: English < Danish < French < Portuguese < Norwegian < Dutch < German < Swedish < Italian < Finnish < Spanish < Hungarian
+  (Japanese never crosses at any B and is excluded throughout -- that is
+  the dissociation, not a failure.)
+
+  CORRECTED 2026-08-25 -- read the 'window closes at' column before the
+  rest. theory.py P10 proves the disabled set is an INTERVAL in sigma,
+  and that any B > 0 closes it from above, because every alphabetic
+  language here has a whole-word rung with A = 0 whose cost stops rising
+  while the threshold keeps climbing. The previous version of this table
+  bisected a non-monotone predicate on [0, 6] and printed 'no language
+  crosses' at B = 1.2 and B = 2.0. Three windows were live there.
+
+       B   live  ordering   grain cells moved   window closes at
+    0.00     12  same                       0              never
+    0.05     12  same                       0                120
+    0.10     12  same                       1                 60
+    0.20     12  same                       2                 30
+    0.40     12  1 FLIP                     9                 15
+    0.80     12  5 FLIP                    13                7.5
+    1.20      2  same                      18          0.9552, 5
+    2.00      1  same                      20                  3
+
+  The 'live' column is the honest one, and it is what the old table hid.
+  Raising the assembly budget does not switch the model off; it SHRINKS
+  the disabled set to the deepest orthographies:
+    B = 1.2: English, French still live; 10 lost the window (Danish, Dutch, Finnish, German, Hungarian, Italian, Norwegian, Portuguese, Spanish, Swedish).
+    B = 2: English still live; 11 lost the window (Danish, Dutch, Finnish, French, German, Hungarian, Italian, Norwegian, Portuguese, Spanish, Swedish).
+  A flip count computed over a live set that small is not comparable to
+  one computed over twelve, and the 'ordering' column above must not be
+  read across that boundary: at B = 1.2 and B = 2.0 the 'same' verdict
+  is computed over 1 pair and 0 pairs respectively, so it is empty.
+
+  Which pairs flip, and whether they are dominance-ordered in (H,N,A):
+     NOTE: a dominated pair flipping is NOT a counterexample to P3.
+     5.28 corrected P3's first half; a dominated pair can still
+     reverse via the assembly term. Descriptive, not a test.
+    Spanish / Finnish      first flips at B=0.4   dominance-ordered: no
+    German / Norwegian    first flips at B=0.8   dominance-ordered: no
+    German / Dutch        first flips at B=0.8   dominance-ordered: no
+    Norwegian / Dutch        first flips at B=0.8   dominance-ordered: no
+    Italian / Swedish      first flips at B=0.8   dominance-ordered: no
+
+  theory.py P3 says the offset, being identical across languages,
+  cannot reorder a DOMINATED pair. Any 'YES' above would be a
+  counterexample to a proved theorem and would mean this harness or
+  that proof is wrong.
+
+  sigma* VALUES move, as the attack says they do:
+    lang              B=0   B=0.05    B=0.1    B=0.2    B=0.4
+    Portuguese      0.339    0.348    0.357    0.377    0.426
+    Danish          0.188    0.190    0.192    0.196    0.204
+    English         0.183    0.184    0.186    0.190    0.198
+    German          0.412    0.431    0.451    0.499    0.632
+    Norwegian       0.369    0.388    0.408    0.456    0.597
+    Dutch           0.402    0.421    0.441    0.489    0.625
+    French          0.335    0.339    0.343    0.352    0.370
+    Italian         0.607    0.633    0.661    0.726    0.904
+    Swedish         0.539    0.565    0.594    0.663    0.863
+    Spanish         0.771    0.806    0.845    0.934    1.185
+    Hungarian       0.981    1.029    1.083    1.207    1.569
+    Finnish         0.749    0.786    0.827    0.924    1.207
+    Japanese        never    never    never    never    never
+
+  predicted prevalence ordering breaks at B = [0.4, 0.8]
+  (prevalence is monotone in sigma*, so this must track the sigma*
+  row above; if it ever did not, the harness would be wrong.)
+
+--------------------------------------------------------------------------
+Verdict on the project notes B2
+--------------------------------------------------------------------------
+  Live range: B in [0.0, 0.05, 0.1, 0.2, 0.4, 0.8, 1.2, 2.0]; every swept B has at least one live window.
+  RETRACTED 2026-08-25: this file used to say 'at B >= 1.2 the threshold
+  rises as fast as the cost and nobody manifests, which is outside the
+  model's regime'. That was the old bisection failing, not the model
+  going quiet. English is disabled on a window at B = 1.2 and at B = 2.0,
+  French at B = 1.2. What actually happens as B grows is the opposite of
+  'nobody': the disabled set contracts onto the deepest orthographies,
+  which is a prediction, not a degeneracy.
+
+  B2 PARTLY LANDS, and the boundary is sharp -- but it is sharper
+  than the grid can say, so the grid is no longer what is quoted:
+  orderings hold up to B = 0.287 and break at B = 0.288 (scan step 0.001).
+  The eight-point grid puts the break at B = 0.4, which is a
+  coarser and more flattering statement of the same fact.
+
+
+  HOW BIG IS THAT, in units anyone can read -- COMPUTED, not quoted.
+  An earlier version of these four lines carried the arithmetic
+  '0.8 * 0.25 = 0.2 bits, i.e. ~10% of tau' as literal prose, using a
+  B this table does not report as the first break and a sigma nothing
+  computes. Replaced by a scan:
+    first flip at B = 0.288 (scan step 0.001), pair Spanish/Finnish
+    the sigma*B offset where it happens is 0.297 bits, = 14.8% of tau = 2
+    and the coarse grid above first shows it at B = 0.4,
+    which OVERSTATES the tolerance -- the grid has no point
+    between 0.2 and 0.4.
+  That is MODEST robustness, not strong. A budget origin misplaced by
+  around a tenth of the threshold reorders a pair. The right
+  description is 'the orderings tolerate a small offset', not 'the
+  orderings are safe'.
+
+  AND THE FLIP IS A CONFIRMED PREDICTION, which is the part worth
+  keeping. theory.py P3 says only NON-DOMINATED pairs can reorder.
+    phoneme   German H=0.6044 N=174   Dutch H=0.5471 N=151   -> German dominates
+    syllable  German H=0.5104 N=6252   Dutch H=0.5274 N=6535   -> Dutch dominates
+    phoneme   German H=0.6044 N=174   Norwegian H=0.5993 N=71   -> German dominates
+    syllable  German H=0.5104 N=6252   Norwegian H=0.7854 N=5245   -> neither
+    phoneme   Italian H=0.4318 N=182   Swedish H=0.4171 N=94   -> Italian dominates
+    syllable  Italian H=0.5104 N=2690   Swedish H=0.5782 N=5714   -> Swedish dominates
+    phoneme   Norwegian H=0.5993 N=71   Dutch H=0.5471 N=151   -> neither
+    syllable  Norwegian H=0.7854 N=5245   Dutch H=0.5274 N=6535   -> neither
+    phoneme   Spanish H=0.3233 N=97   Finnish H=0.0292 N=68   -> Spanish dominates
+    syllable  Spanish H=0.2491 N=2965   Finnish H=0.0388 N=2889   -> Spanish dominates
+  Dominating at one grain and dominated at another is exactly what
+  makes a pair non-dominated overall, and only such pairs flip.
+
+  What this means for what the project actually claims. Every
+  conclusion drawn from the threshold is an ORDERING claim -- English
+  fails before Finnish; this language is predicted more prevalent
+  than that one. Those survive an assembly-budget offset up to the
+  point above, which is a real robustness result and not one this
+  project had. They do NOT survive arbitrarily, and the pairs that
+  break are exactly the non-dominated ones P3 identified.
+
+  A THIRD OPTION gap 0 did not have, added 2026-08-25. Gap 0 offers two
+  ways out -- fix the budget origin with a justification, or quote only
+  orderings. theory.py P10(d) supplies a third, by linear-programming
+  duality:
+
+      sup over sigma of [min_g C(g,sigma) - sigma*B]
+        = min { sum_g p_g (H_g + lambda*N_g) : sum_g p_g A(g) <= B }
+
+  over distributions p on grains. In words: the best the sigma-shifted
+  Lagrangian can do, across all severities at once, is exactly the cost
+  of the cheapest MIXTURE of grains whose average assembly load fits the
+  budget B. So 'this orthography disables SOME reader' is necessary and
+  sufficient for 'no within-budget mixture of grains costs tau or less',
+  a statement with no Lagrange multiplier and no severity in it -- the
+  primal reading tau was said not to have. It is a claim about the
+  orthography and the budget, and the paper may make it.
+  IT DOES NOT RESCUE A VALUE. The identity is about the union over
+  sigma, not about any particular sigma, so it licenses the existence
+  claim and licenses nothing about where sigma* sits. The next paragraph
+  stands unchanged.
+
+  WHAT B2 COSTS REGARDLESS, and this part is not downgraded. Any
+  statement of a sigma* VALUE, or of an absolute predicted prevalence,
+  or of a fitted (mu, s), is unidentified: it is conditional on a budget
+  origin nobody has fixed. the project notes quotes such numbers.
+  Either fix the origin with a stated justification, or quote only
+  orderings. Rewriting the threshold to make results survive is the
+  tuning the project notes forbids and is not on the table.

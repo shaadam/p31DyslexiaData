@@ -1,0 +1,48 @@
+Item-level test -- outcome: LEXICAL DECISION
+==========================================================================
+
+Data: FLP.words.csv
+Columns used: word=item, rt=rt, accuracy=None, frequency=None
+
+  megastudy items: 38,335
+  our aligned words: 19,911
+  joined: 15,429 (40.2% of the megastudy)
+
+  no frequency column in the item file; baseline uses
+  data/raw/fr_50k.txt -- the SAME corpus that built
+  data/align_fr.txt. Raw counts, so they are logged.
+
+--------------------------------------------------------------------------
+PRIMARY: lexical decision reaction time
+--------------------------------------------------------------------------
+  baseline (log frequency + length)   R^2 = 0.1606
+  + summed surprisal                  R^2 = 0.1607
+  delta R^2 = 0.0001   coefficient = +0.2072
+
+  VERDICT: FAIL -- delta R^2 0.0001 is below the pre-registered 0.001: no usable item-level signal
+
+--------------------------------------------------------------------------
+EXPLORATORY (pre-registered as such; NOT the test)
+--------------------------------------------------------------------------
+  predictor             delta R^2      coef   sign
+  chunk count              0.0001   +0.7672   as predicted
+  syllable count           0.0002   +1.4680   as predicted
+  mean H per chunk         0.0010   +9.7523   as predicted
+  worst-chunk H            0.0000   +1.0069   as predicted
+
+  Reported because the pre-registration said they would be, not because
+  the primary was inconclusive. If any of these beats the primary that
+  is a hypothesis for a future dataset, not a result on this one.
+
+--------------------------------------------------------------------------
+What this does and does not settle
+--------------------------------------------------------------------------
+  It tests the MEASURE, not the model. A megastudy of skilled adult
+  readers cannot say which grain a struggling reader would choose, so
+  layer 1 is untouched either way. What a pass buys is that
+  H(pronunciation | chunk) carries item-level signal about reading
+  difficulty; what a failure costs is every language-level claim built
+  on a table that does not.
+
+  Red team A1 is answered only in the sense that the instrument has
+  finally been used. n = 5 languages is unchanged.

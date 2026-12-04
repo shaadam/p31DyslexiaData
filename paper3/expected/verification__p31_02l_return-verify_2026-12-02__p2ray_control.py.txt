@@ -1,0 +1,1 @@
+CONTROL Japanese lam=7.5e-5 kappa=3.5e-4: finer moves found = 1 (must be > 0 for the detector to fire)

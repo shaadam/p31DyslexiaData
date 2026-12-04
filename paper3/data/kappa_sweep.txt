@@ -1,0 +1,159 @@
+Sweeping kappa: which acquisition-column claims survive it?
+==========================================================================
+D5 put BOTH configurations in piece 3. Every number in the acquisition
+column was computed at kappa = 0.002 and at no other value. Rule 3 says
+a conclusion holding at one value of a free parameter is not a result.
+
+     kappa   length slope falls   Japanese immune  P6 lose-set  orderings reversed
+    0.0002                False             False            6            12 of 66
+    0.0005                 True             False            7            13 of 66
+     0.001                 True             False            8            16 of 66
+     0.002                 True             False            8            17 of 66  <- adopted
+     0.005                 True             False           10            17 of 66
+      0.02                 True             False           11            17 of 66
+      0.05                 True             False           11            17 of 66
+       0.2                 True             False           11            17 of 66
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+Is any kappa capable of doing BOTH of the term's jobs?
+--------------------------------------------------------------------------
+  The sweep above asks which claims survive the choice of kappa. This
+  asks something prior: whether a workable kappa exists at all.
+
+  LOWER BOUND  kappa >= 8.1e-04, from 5.7 -- below
+    this the term is too weak to remove the decode-time inversion.
+
+  THAT FIGURE IS NOW RECOMPUTED RATHER THAN RECALLED (2026-08-25).
+    5.7's own worked example is Finnish at 6.87 and 3.11 time units for
+    sigma = 0.1 and 0.3; this file reproduces 6.8212 and 3.0222, so the
+    grain rule and time function match 5.7's: MISMATCH -- the floor below is about something else
+    recomputed floor at the adopted (tau, lambda, h0): 0.001318
+    binding language just below it: Portuguese
+    ratio to the recalled 8.1e-04: 1.63x HIGHER
+    The published constant is LEFT AS IT IS -- 5.7 quotes a band in
+    the manuscript-facing narrative and moving a published number is
+    the author's call. The bound below is computed at BOTH.
+
+  UPPER BOUND  for word (N = 40000) to be even half
+    acquired, kappa <= ln2 / (N * sigma).
+
+    sigma   upper bound       gap   disjoint?
+      0.5     3.466e-05     23.4x   YES
+      1.0     1.733e-05     46.7x   YES
+      2.0     8.664e-06     93.5x   YES
+
+  DISJOINT AT EVERY SEVERITY, and the gap WIDENS with sigma -- so it
+  is worst for exactly the readers the model is about. No kappa
+  removes the inversion and leaves a coarse rung reachable.
+
+  This is a statement about the FORM exp(-kappa*sigma*N_g), not
+  about the value, and no sweep can repair it: N_g sits in an
+  exponent, so a rung with N in the tens of thousands is dead at
+  any kappa large enough to do the other job. an earlier note's finding -- the
+  term removing the proficiency main effect at the adopted kappa --
+  is this bound instantiated rather than a separate problem.
+
+  OFF THE EXTREME CASE, added 2026-08-25, because the bound above is
+  computed on the single largest inventory in the table and a
+  conclusion carried by an extreme case is not established.
+  Generalised to EVERY rung in EVERY language, the equivalence is
+
+      k_g >= theta   <=>   N <= ln(1/theta) / (kappa*sigma)
+
+  necessary AND sufficient, since exp is strictly monotone. At the
+  inversion floor kappa = 8.1e-04:
+
+    sigma   largest reachable N   rungs still half-acquired
+      0.5                1711.5                    13 of 51
+      1.0                 855.7                    13 of 51
+      2.0                 427.9                    11 of 51
+
+  Every survivor is one of: mora, phoneme -- that is, the
+  FALLBACK grain and nothing above it. The acquisition term exists to
+  move a reader ONTO a coarser rung, and at any kappa that does its
+  other job there is no coarser rung left reachable in any language
+  in this table. That is a stronger statement than the English word
+  rung alone supports, and it is the one to quote.
+  And at sigma = 2 even 2 PHONEME rung(s) fall out (English, French),
+  so a severe reader has not acquired the fallback either.
+
+  HOW MUCH THE 'half acquired' THRESHOLD IS DOING, which the bound
+  above never said. The two bands touch for a rung of inventory N at
+  sigma = 0.5 exactly when theta <= exp(-kappa*N*sigma):
+    rung                                easiest case                        hardest case
+    kanji-char      Japanese N=5814: theta <= 0.0949    Japanese N=5814: theta <= 0.0949
+    kanji-word      Japanese N=5855: theta <= 0.0934    Japanese N=5855: theta <= 0.0934
+    mora               Japanese N=94: theta <= 0.963       Japanese N=94: theta <= 0.963
+    morpheme          Italian N=3533: theta <= 0.239  English N=20224: theta <= 0.000277
+    phoneme             Finnish N=68: theta <= 0.973        French N=533: theta <= 0.806
+    syllable          Italian N=2690: theta <= 0.336  English N=27162: theta <= 1.67e-05
+    word        Portuguese N=40000: theta <= 9.21e-08Portuguese N=40000: theta <= 9.21e-08
+
+  So the disjointness is UNCONDITIONAL in the threshold for the word
+  rung -- rescuing it would need an acquisition fraction below 1e-7,
+  which is not a reading of 'reachable' anyone would defend -- and
+  CONDITIONAL for the smallest syllable and morpheme rungs, where a
+  lower threshold would let them through -- the exact figures are in
+  the 'easiest case' column above, computed, not rounded into prose.
+
+  WHAT IS NOT CHECKED HERE, and it is the load-bearing input. The
+  lower bound kappa >= 8.1e-04 is READ OFF the project notes's
+  prose, not recomputed from an artifact by this file. Every N above
+  scales as 1/kappa, so if that figure is wrong by a factor f the
+  reachable inventories move by f. The word rung needs kappa <=
+  3.47e-05 to be half acquired at sigma = 0.5, so the floor would have to be
+  23.4x smaller before that conclusion changes. The EASIEST coarse rung in
+  the table (N = 2690) needs kappa <= 0.000515, only 1.57x below
+  the floor -- so that end of the conclusion is not robust to the
+  floor at all. Recomputing 5.7's sweep from the code is the open
+  follow-up, and it matters most for that end.
+
+  AND IT WAS DONE, SAME DAY. At the RECOMPUTED floor 0.001318 the
+  bound gets stronger in every direction, because every
+  reachable inventory scales as 1/kappa:
+    sigma  0.5: largest reachable N   1711.5 ->   1051.9   rungs alive 13 -> 13 of 51
+    sigma  1.0: largest reachable N    855.7 ->    525.9   rungs alive 13 -> 11 of 51
+    sigma  2.0: largest reachable N    427.9 ->    263.0   rungs alive 11 -> 10 of 51
+    the easiest coarse rung's margin: 1.57x -> 2.56x
+    So the end of an earlier note's verdict that was NOT robust to the
+    recalled figure firms up once the figure is measured. The
+    error was in the conservative direction, which is luck, not
+    method -- it could as easily have gone the other way.
+
+  WHAT IT DOES NOT LICENCE. Un-adopting anything. REACHABILITY_
+  DEFAULT is already False and the configuration fork is the
+  author's call. What it says is that if the acquisition variant is
+  ever adopted, it needs a different FUNCTIONAL FORM, not a better
+  kappa -- and that the reachability idea itself is untouched by
+  this, since only the monotonicity was ever load-bearing (5.7).
+
+Verdict, claim by claim
+--------------------------------------------------------------------------
+  LENGTH SLOPE (5.41, the first empirical argument for the
+  variant): needs kappa >= 0.000282. Adopted 0.002 is
+  7.1x above that floor, so the claim is NOT
+  knife-edge -- it survives a sevenfold reduction. ROBUST.
+
+  JAPANESE IMMUNITY (P7's repair): closed at 8 of 8 kappas tested -- ROBUST.
+  The model's worst failure is repaired by the variant at every kappa
+  swept, so that row of an earlier note's table does not depend on the value.
+
+  P6 LOSE-SET: takes 5 distinct values across the sweep (6, 7, 8, 10, 11).
+  **NOT ROBUST.** 5.49 reports 8 languages under acquisition; that is
+  the value at the adopted kappa and at no other order of magnitude.
+  Any statement of the acquisition lose-set must name its kappa.
+
+  ORDERING REVERSALS: 12, 13, 16, 17 across the
+  sweep. Mildly kappa-dependent -- the count moves but the conclusion
+  (the fork is the largest of the three freedoms) does not.
+
+--------------------------------------------------------------------------
+What this does not do
+--------------------------------------------------------------------------
+  It does not choose a kappa. There is no measurement behind the
+  parameter, and 5.7 records that only the MONOTONICITY of
+  k_g = exp(-kappa*sigma*N_g) is load-bearing; the exponential is a
+  choice, like eps. What a sweep buys is knowing which claims survive
+  the choice, which is what rule 3 asks for and what the acquisition
+  column did not have when D5 put it in the paper.

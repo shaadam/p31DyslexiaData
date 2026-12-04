@@ -1,0 +1,37 @@
+# Makita, K. (1968), "The rarity of reading disability in Japanese children",
+# American Journal of Orthopsychiatry 38(4):599-614, TABLE 2, p602:
+# "NUMBER OF DYSLEXIC CHILDREN IN RELATION TO VARIOUS SCRIPTS".
+#
+# HAND-ENTERED published counts, transcribed 2026-08-07 from an image of the
+# page supplied by the author. NOT computed here.
+#
+# VERIFIED BY THE AUTHOR against the page image, 2026-08-07, after transcription
+# and after the analysis in run_makita.py was written. This matters more than
+# usual: the arithmetic check below catches a mistyped cell but CANNOT catch a
+# transposition that preserves a column sum, and the OCR had already got the
+# column ORDER wrong once. A second pair of eyes is the only guard against that
+# class of error, and it was run.
+#
+# PROVENANCE NOTE, because this table took three tries. The EBSCO full-text PDF
+# is a poor-quality OCR scan; layout extraction failed and plain extraction
+# recovered only the hiragana column. The author supplied a page image. The OCR
+# guess for hiragana (15/11/1/0, total 27) proved correct, but the COLUMN ORDER
+# guessed from the OCR header was wrong -- Kanji precedes Numerals, not the
+# reverse -- so a table filled in from the extraction alone would have swapped
+# two columns silently.
+#
+# ARITHMETIC CHECK, run at transcription: every column's four grade rows sum to
+# its printed total. 15+11+1+0=27; 8+6+1+0=15; 10+26+17+8=61; 1+1+0+0=2.
+#
+# THESE COUNTS ARE NOT DISJOINT. They sum to 105 script-difficulties against the
+# 89 children of Table 1, so a child appears in more than one column. Any
+# analysis treating a column as a count of CHILDREN is wrong; they are counts of
+# child-script difficulties.
+#
+# grade	hiragana	katakana	kanji	numerals
+1	15	8	10	1
+2	11	6	26	1
+3	1	1	17	0
+4	0	0	8	0
+# printed totals, for the check above
+T	27	15	61	2

@@ -1,0 +1,55 @@
+Item-level test -- outcome: LEXICAL DECISION
+==========================================================================
+
+Data: lexops.rda
+Columns used: word=string, rt=RT.ELP, accuracy=Accuracy.ELP, frequency=Zipf.SUBTLEX_US
+
+  megastudy items: 38,517
+  our aligned words: 113,724
+  joined: 32,780 (85.1% of the megastudy)
+
+  rows without a frequency value dropped; 31,513 remain.
+  THE BASELINE IS NOT OPTIONAL -- see the docstring. Without a
+  frequency control the primary test is not the pre-registered one.
+
+--------------------------------------------------------------------------
+PRIMARY: lexical decision reaction time
+--------------------------------------------------------------------------
+  baseline (log frequency + length)   R^2 = 0.4538
+  + summed surprisal                  R^2 = 0.4576
+  delta R^2 = 0.0038   coefficient = +1.2683
+
+  VERDICT: INCONCLUSIVE -- between the pre-registered bounds -- real signal, too small to matter against frequency and length
+
+--------------------------------------------------------------------------
+SECONDARY: lexical decision accuracy
+--------------------------------------------------------------------------
+  baseline R^2 = 0.2455   + surprisal R^2 = 0.2483   delta = 0.0027   coefficient = -0.0016
+  Predicted sign is NEGATIVE: less predictable words, lower accuracy.
+  Sign is as predicted.
+
+--------------------------------------------------------------------------
+EXPLORATORY (pre-registered as such; NOT the test)
+--------------------------------------------------------------------------
+  predictor             delta R^2      coef   sign
+  chunk count              0.0050   +9.5425   as predicted
+  syllable count           0.0231  +28.5051   as predicted
+  mean H per chunk         0.0094  +49.7363   as predicted
+  worst-chunk H            0.0006   +8.6280   as predicted
+
+  Reported because the pre-registration said they would be, not because
+  the primary was inconclusive. If any of these beats the primary that
+  is a hypothesis for a future dataset, not a result on this one.
+
+--------------------------------------------------------------------------
+What this does and does not settle
+--------------------------------------------------------------------------
+  It tests the MEASURE, not the model. A megastudy of skilled adult
+  readers cannot say which grain a struggling reader would choose, so
+  layer 1 is untouched either way. What a pass buys is that
+  H(pronunciation | chunk) carries item-level signal about reading
+  difficulty; what a failure costs is every language-level claim built
+  on a table that does not.
+
+  Red team A1 is answered only in the sense that the instrument has
+  finally been used. n = 5 languages is unchanged.

@@ -1,0 +1,67 @@
+Does the grain migrate? The developmental test of layer 2
+==========================================================================
+Hess et al. (2026), SSR 30(1):1-28, CC BY 4.0. German Grades 2-4,
+lexical decision, same items throughout.
+
+Layer 2 differentiates to two slopes that must fall TOGETHER:
+    d time / d L = (1/g)*(1 + sigma*(H+h0))      the LENGTH slope
+    d time / d H = (L/g)*sigma                   the AMBIGUITY slope
+Both carry the same n = L/g, which is what the additive (H + h0) split
+commits the model to. Falling sigma and rising g (P2) push both down.
+
+  items in their real-word set      86
+  items we have alignments for      75
+  usable responses                  23,617
+
+--------------------------------------------------------------------------
+Per-grade slopes on log latency (predictors z-scored)
+--------------------------------------------------------------------------
+  grade           n      length   ambiguity
+  2           8,748      0.0928      0.0187
+  3           8,921      0.0561      0.0284
+  4           5,948      0.0389      0.0335
+  all        23,617      0.0646      0.0267
+
+  The length column falls monotonically, reproducing the paper's own
+  0.09 -> 0.07 -> 0.05 on the full item set. The ambiguity column does
+  not fall. READ THE INTERVAL BELOW BEFORE CONCLUDING ANYTHING FROM
+  THAT -- these are point estimates on 82 items.
+
+--------------------------------------------------------------------------
+Grade 4 minus Grade 2, cluster bootstrap over items (400 draws)
+--------------------------------------------------------------------------
+  length      mean -0.0538   95% CI [-0.0739, -0.0323]   EXCLUDES 0
+  ambiguity   mean +0.0092   95% CI [-0.0288, +0.0370]   includes 0
+
+--------------------------------------------------------------------------
+Verdict
+--------------------------------------------------------------------------
+  LENGTH HALF: CONFIRMED. The slope falls with grade and the
+  interval excludes zero. This is layer 2's prediction, it is the
+  developmental version blocking gap 1 named as untested, and it
+  was not fitted -- layer 2 was written for the accuracy/fluency
+  dissociation and this consequence was never examined.
+
+  AMBIGUITY HALF: UNDECIDED, and the interval is why. The point
+  estimate moves the WRONG WAY for the model, but the interval
+  contains zero and contains a decline of the size the model wants.
+  This dataset cannot separate them.
+
+  That is the same verdict the authors reach with their own
+  regularity measure -- no grade interaction on latency,
+  chi2(2) = 3.37, p = .186 -- so it is a property of the design,
+  not of our measure being the weaker instrument.
+
+  So: one half of a two-part prediction confirmed, the other half not
+  testable at this n. What would settle it is the same design with
+  more items, since the binding constraint is 82 items and not the
+  25,000 responses.
+
+WHAT THIS DOES NOT SHOW. It does not show the reader switched grain --
+no grain is observed here, only its consequences. A falling length slope
+is consistent with a larger grain AND with faster serial decoding at the
+same grain. The model predicts the former; this dataset cannot see the
+difference, and blocking gap 1 stays open for that reason even though
+its developmental half now has an anchor.
+
+wrote ./data/development_test.txt

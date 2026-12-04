@@ -1,0 +1,37 @@
+# The item-level test's headline numbers, per language.
+#
+# WHY THIS FILE EXISTS, added 2026-08-09. Piece 3 quoted these six figures
+# in prose with no artefact behind them -- the same shape as P4's in. All
+# six were VERIFIED by a live rerun of pipeline/run_lexicon.py on 2026-08-09 and
+# then persisted here, because the driver takes minutes per language and a
+# registry key that reran it on every run_numbers.py would make the drift check
+# unusable.
+#
+# SO THIS FILE IS A CACHE, AND THAT IS A REAL WEAKNESS. It is exactly the shape
+# of artefact warned about: it can go stale relative to the analysis while
+# still matching the prose that reads it. Regenerate with
+#     python3 pipeline/run_lexicon.py        (English)
+#     python3 pipeline/run_lexicon.py fr     (French)
+#     python3 pipeline/run_lexicon.py nl     (Dutch)
+# whenever the entropy table or the alignments move.
+#
+# THE PRE-REGISTERED BARS, frozen at commit 724ea3d BEFORE any megastudy was
+# reachable: pass 0.005, fail 0.001. Read every delta below against those, not
+# against each other.
+#
+# READ BEFORE READING THE FRENCH NULL. The primary outcome here is mean
+# LEXICAL-DECISION reaction time, and Lim et al. (2023) report that feedforward
+# consistency does not affect lexical decision -- only naming. Our H is
+# feedforward. So a null on this outcome is uninformative about the measure
+# rather than evidence against it, and the fix (rerunning against ELP's naming
+# column) needs its bar declared before it is scored.
+#
+# NOTE ON THE DUTCH SOURCE. data/raw/dlp-items.txt IS present in this container
+# and the Dutch test reran from it on 2026-08-09. It is NOT committed -- D7
+# committed only files whose licence was checked off the source, and none
+# travelled with this one. A fresh clone cannot reproduce the Dutch row.
+#
+# lang	delta_r2	items	coefficient	verdict
+en	0.0038	31513	+1.2683	between the bars
+nl	0.0017	7111	+1.0741	between the bars
+fr	0.0001	15429	+0.2072	FAIL, below the 0.001 fail bar

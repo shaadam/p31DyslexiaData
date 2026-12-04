@@ -1,0 +1,275 @@
+The EXACT ordering certificate for paper 3 section 7
+==========================================================================
+Section 7 calls its own 38 of 66 'grid-verified, not certified', names
+the exact test, and says it has not been run. This runs it.
+
+  languages: 12 alphabetic + Japanese; pairs: 66
+  lambda band (P7-forced, cost.lambda_sweep_box): [5.0000e-05, 3.1893e-04]
+  tau range the grid spans: [1.5, 4.0]
+
+--------------------------------------------------------------------------
+1. The closed form for sigma*, against the bisection solver
+--------------------------------------------------------------------------
+  cells x languages compared: 312; mismatches: 0
+  The closed form is the same function computed exactly rather than
+  searched, so nothing below carries a bisection tolerance.
+
+  WITHHELD, not silently dropped: 13 (language, cell)
+  comparisons sit exactly ON an admissibility boundary, where a flat
+  rung's cost EQUALS tau and the model's strict inequality is neither
+  true nor false to the float solver. They are the grid's two extreme
+  lambda columns at tau = 2.0, and the reason is structural:
+  lambda_sweep_box's edges ARE the wedge's walls evaluated at tau=2.0.
+    lambda_lo * 40000 - 2 = +9.584e-17 (exact), while the same product in float is 2.0
+    H_kanjiword + lambda_hi * 5855 - 2 = +2.138e-16 (exact)
+  Both are positive by a rounding accident at the sixteenth decimal, so
+  which side of admissibility those cells fall on is decided by binary64
+  rounding and not by the model. The certificate below does not depend
+  on them: it works on the region's closure, where sigma*'s VALUE is
+  continuous and only region MEMBERSHIP is at issue.
+    withheld: Portuguese at tau=2.0, lambda=5.000000e-05
+    withheld: Danish at tau=2.0, lambda=5.000000e-05
+    withheld: English at tau=2.0, lambda=5.000000e-05
+    withheld: German at tau=2.0, lambda=5.000000e-05
+    withheld: Norwegian at tau=2.0, lambda=5.000000e-05
+    withheld: Dutch at tau=2.0, lambda=5.000000e-05
+    withheld: French at tau=2.0, lambda=5.000000e-05
+    withheld: Italian at tau=2.0, lambda=5.000000e-05
+    withheld: Swedish at tau=2.0, lambda=5.000000e-05
+    withheld: Spanish at tau=2.0, lambda=5.000000e-05
+    withheld: Hungarian at tau=2.0, lambda=5.000000e-05
+    withheld: Finnish at tau=2.0, lambda=5.000000e-05
+    withheld: Japanese at tau=2.0, lambda=3.189299e-04
+
+  NEGATIVE CONTROL (C1). Re-run the same comparison with every A_g
+  inflated by 1%. A comparison that could not fail would still pass.
+  control mismatches: 254 of 312 -- the control FIRES, so
+  the agreement above is evidence rather than an identity.
+
+--------------------------------------------------------------------------
+2. The grid's own verdict, recomputed in exact arithmetic (C4)
+--------------------------------------------------------------------------
+  working cells the DRIVER finds (float):        19 of 25
+  working cells EXACT arithmetic finds:          19 of 25
+    exact only: tau=2.0, lambda=5.000000e-05 -- a boundary cell from part 1
+    float only: tau=2.0, lambda=3.189299e-04
+  stable on the driver's cells, driver's float arithmetic: 40 of 66
+  stable on the driver's cells, exact arithmetic:          40 of 66
+  pairs where exact and float DISAGREE on the same cells: 0
+  stable on the EXACT working cells, exact arithmetic:     42 of 66  <- the grid figure this file compares to
+
+--------------------------------------------------------------------------
+3. The EXACT certificate on the continuum the grid samples
+--------------------------------------------------------------------------
+  region: tau in [1.5, 4.0] crossed with lambda in [5.0000e-05, 3.1893e-04], working regime
+    breakpoint + boundary lines: 115
+    subdivision vertices inside the region: 161
+    CERTIFIED STABLE: 38 of 66
+    certified to REVERSE somewhere in the region: 28
+      Danish/Dutch; Danish/English; Danish/French; Danish/German; Danish/Italian; Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Italian; Dutch/Norwegian; Dutch/Portuguese; English/Portuguese; Finnish/Hungarian; Finnish/Italian; Finnish/Spanish; French/German; French/Italian; French/Norwegian; French/Portuguese; French/Spanish; French/Swedish; German/Italian; German/Norwegian; German/Portuguese; Italian/Norwegian; Italian/Swedish; Norwegian/Portuguese; Portuguese/Swedish
+
+  (C3) The 25 grid cells are points OF this region, so a pair stable on
+  the continuum must be stable on the grid. That containment is the
+  direction which cannot hold by accident:
+    certified-stable but NOT grid-stable: []
+    pairs the GRID called stable and the certificate REFUTES: 4
+      Danish/Dutch
+      English/Portuguese
+      Finnish/Hungarian
+      Portuguese/Swedish
+    against the DRIVER's own published grid set (40 of 66): 2 refuted
+      Danish/Dutch
+      Portuguese/Swedish
+    certified but not in the driver's grid set: []
+
+--------------------------------------------------------------------------
+4. NEGATIVE CONTROLS on the region (C2)
+--------------------------------------------------------------------------
+  A certificate that ignored its region would return the same count
+  whatever region it was handed. Two regions whose direction is known
+  in advance, by monotonicity of the stable set in the region:
+  PINHOLE around one grid cell -- must certify MORE
+    breakpoint + boundary lines: 115
+    subdivision vertices inside the region: 4
+    CERTIFIED STABLE: 66 of 66
+    certified to REVERSE somewhere in the region: 0
+  WIDER in tau, [1.5, 8] -- must certify FEWER
+    breakpoint + boundary lines: 115
+    subdivision vertices inside the region: 162
+    CERTIFIED STABLE: 31 of 66
+    certified to REVERSE somewhere in the region: 35
+
+  pinhole 66  >=  box 38  >=  wide 31
+  Both controls FIRE in the predicted direction, so the count is a
+  property of the region rather than an artefact of the method.
+
+--------------------------------------------------------------------------
+5. The same certificate on the WEDGE, which is the honest region
+--------------------------------------------------------------------------
+  Section 7's own correction: the admissible set is a wedge between two
+  rising lines in the (tau, lambda) plane, and the lambda box is that
+  wedge's slice at tau = 2.0. Sweeping the box while tau moves leaves
+  the wedge, which is why two of the twenty-five cells let Japanese
+  cross. So the certificate is run on the wedge itself as well.
+  region: the WEDGE over tau in [1.5, 4.0]
+    breakpoint + boundary lines: 114
+    subdivision vertices inside the region: 202
+    CERTIFIED STABLE: 35 of 66
+    certified to REVERSE somewhere in the region: 31
+      Danish/Dutch; Danish/English; Danish/French; Danish/German; Danish/Italian; Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Italian; Dutch/Norwegian; Dutch/Portuguese; English/Portuguese; Finnish/Hungarian; Finnish/Italian; Finnish/Spanish; French/German; French/Italian; French/Norwegian; French/Portuguese; French/Spanish; French/Swedish; German/Italian; German/Norwegian; German/Portuguese; Hungarian/Italian; Hungarian/Spanish; Italian/Norwegian; Italian/Spanish; Italian/Swedish; Norwegian/Portuguese; Portuguese/Swedish
+
+--------------------------------------------------------------------------
+6. The assembly-budget offset B, certified over its continuum
+--------------------------------------------------------------------------
+  The driver samples B at six points. The comparison is affine in B
+  after cross-multiplying, so the whole live range certifies exactly.
+  B continuum [0.0, 0.8] at tau = 2.0, lambda = 0.0002
+    shallowest sloped grain: A = 0.8112, which is steeper than the widest B, so the reduction is valid
+    CERTIFIED STABLE: 61 of 66
+    certified to REVERSE (5): Dutch/German; Dutch/Norwegian; Finnish/Spanish; German/Norwegian; Italian/Swedish
+    the same six points, evaluated exactly: 61 of 66 stable
+    (C3 again: the continuum certificate must be a subset of the
+     six-point set. Subset holds: True)
+
+--------------------------------------------------------------------------
+7. What the certificate does NOT reach, and the sign it can still give
+--------------------------------------------------------------------------
+  The acquisition fork. cost_reach charges assembly on EFFECTIVE units,
+  with exp(-kappa*sigma*N) of the inventory acquired, so sigma* there is
+  transcendental in sigma and no affine argument applies. The driver
+  evaluates it at ONE kappa and ONE tau, so what is wanted is not a
+  region certificate but a certified sign at a point.
+  acquisition-fork sigma* to 60 digits: 12 of 12 languages cross
+  the two closest pairs -- the only places a sign could be in doubt:
+    Dutch/Italian: |difference| = 0.001321122377
+    French/Hungarian: |difference| = 0.001436742793
+  No pair is within 1e-50, so every acquisition-fork sign is
+  certified rather than merely computed.
+  of the 38 box-certified pairs, 36 keep their sign under the acquisition fork; 2 flip:
+    French/Hungarian
+    Spanish/Swedish
+
+  kappa itself is not swept, here or in the driver. That is a
+  pre-existing limitation on the quotable set, not one this file adds.
+
+--------------------------------------------------------------------------
+8. What paper 3 may now say
+--------------------------------------------------------------------------
+  On the joint (tau, lambda) axis the count moves from a grid
+  MEASUREMENT -- 40 of 66 as the driver publishes it, 42 of 66 on
+  the exactly-determined working cells -- to a CERTIFICATE of 38 of 66.
+  The 2 pairs the driver's grid called stable and the
+  certificate refutes reverse INSIDE a single grid cell, which is
+  exactly the failure mode section 7 named and could not rule out.
+
+  On the wedge, the region the model's own constraints actually allow,
+  the certified count is 35 of 66.
+
+  On the B axis the continuum certificate gives 61 of 66, against
+  61 from the six sampled points.
+
+  A pair must survive EVERY freedom, so the quotable set is the
+  intersection over the axes:
+    box continuum AND B continuum AND the acquisition fork: 36 of 66
+    wedge continuum AND B continuum AND the acquisition fork: 33 of 66
+
+  THE NUMBER IN THE MANUSCRIPT IS THE DRIVER'S 38, AND THE
+  CERTIFICATE'S 36 IS NOT THE SAME SET. Two counts can match
+  by coincidence -- the certified count on the (tau, lambda) axis alone
+  is also 38 -- so the sets are diffed rather than the
+  numbers compared:
+    in the driver's quotable set, REFUTED by the certificate (2):
+      Danish/Dutch
+      Portuguese/Swedish
+    certified quotable but NOT in the driver's set: []
+
+  The two headline pairs section 7 names:
+    English/Portuguese: certified stable on B  -- NOT quotable
+    Finnish/Spanish: certified stable on NO axis  -- NOT quotable
+
+  The 36 quotable pairs (box intersection):
+    Danish/Finnish
+    Danish/Hungarian
+    Danish/Norwegian
+    Danish/Spanish
+    Danish/Swedish
+    Dutch/English
+    Dutch/Finnish
+    Dutch/Hungarian
+    Dutch/Spanish
+    Dutch/Swedish
+    English/Finnish
+    English/French
+    English/German
+    English/Hungarian
+    English/Italian
+    English/Norwegian
+    English/Spanish
+    English/Swedish
+    Finnish/French
+    Finnish/German
+    Finnish/Norwegian
+    Finnish/Portuguese
+    Finnish/Swedish
+    German/Hungarian
+    German/Spanish
+    German/Swedish
+    Hungarian/Italian
+    Hungarian/Norwegian
+    Hungarian/Portuguese
+    Hungarian/Spanish
+    Hungarian/Swedish
+    Italian/Portuguese
+    Italian/Spanish
+    Norwegian/Spanish
+    Norwegian/Swedish
+    Portuguese/Spanish
+
+  ---- MACHINE-READABLE SUMMARY (parsed by pipeline/canonical.py) ----
+  CERTIFIED QUOTABLE ORDERINGS (box AND B AND acquisition fork): 36 of 66
+  CERTIFIED QUOTABLE ORDERINGS ON THE WEDGE: 33 of 66
+  DRIVER QUOTABLE PAIRS REFUTED BY THE CERTIFICATE: 2
+  REFUTED PAIR NAMES: Danish/Dutch; Portuguese/Swedish
+  CERTIFIED QUOTABLE BUT NOT IN THE DRIVER'S SET: 0
+
+  Closest calls among the certified-stable pairs -- |sigma*_X - sigma*_Y|
+  at its nearest approach to a tie anywhere in the region, in units of
+  the severity parameter sigma:
+    Spanish/Swedish: 6.090e-04
+    Finnish/French: 5.782e-03
+    Dutch/Swedish: 3.037e-02
+    Norwegian/Swedish: 3.547e-02
+    German/Swedish: 3.835e-02
+    Italian/Spanish: 5.019e-02
+    Danish/Norwegian: 6.310e-02
+    Hungarian/Spanish: 6.656e-02
+
+--------------------------------------------------------------------------
+VERDICTS
+--------------------------------------------------------------------------
+  PROVED. On the joint (tau, lambda) freedom, over the whole continuum
+  the grid samples, exactly 38 of 66 pairwise
+  orderings keep their sign and the rest are certified to reverse. The
+  proof is a finite exact-rational check at arrangement vertices, not a
+  sweep, and it holds for the model as the code implements it.
+
+  PROVED. On the assembly-budget offset B, over the whole live range
+  rather than six samples, exactly 61 of 66 keep
+  their sign.
+
+  DISPROVED, as a claim about the quotable set. The manuscript's '38 of
+  66' overstates it by 2 pairs: Danish/Dutch, Portuguese/Swedish
+  each keep their sign at all 25 grid cells and reverse strictly inside
+  one of them. The certified quotable count is 36 of 66 on the lambda
+  box and 33 of 66 on the wedge.
+
+  CONDITIONAL on the adopted kappa. The acquisition fork's signs are
+  certified at kappa = 2e-3 and tau = 2.0 to 60 digits, but kappa is
+  not swept, so the fork axis is a point rather than a region.
+
+  NUMERICAL EVIDENCE only, and unchanged by this file: the ambiguity
+  mode, h0, the grain set and Morfessor's alpha are held fixed by every
+  sweep here and by the driver, so no count above is a certificate over
+  those freedoms.
+
+wrote ./verification/logs/p31_ordering_certificate_2026-09-25.txt

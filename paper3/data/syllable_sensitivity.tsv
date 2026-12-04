@@ -1,0 +1,61 @@
+variant	lang	name	H	N	syll_per_word
+default (onset<=3, s-exc on, strict)	da	Danish	0.9839	5367	2.6429
+default (onset<=3, s-exc on, strict)	de	German	0.5104	6252	2.4628
+default (onset<=3, s-exc on, strict)	en	English	1.1034	27162	2.4328
+default (onset<=3, s-exc on, strict)	es	Spanish	0.2491	2965	2.9600
+default (onset<=3, s-exc on, strict)	fi	Finnish	0.0388	2889	2.9484
+default (onset<=3, s-exc on, strict)	fr	French	0.2675	8705	2.2200
+default (onset<=3, s-exc on, strict)	hu	Hungarian	0.0168	5227	2.7654
+default (onset<=3, s-exc on, strict)	it	Italian	0.5104	2690	3.1346
+default (onset<=3, s-exc on, strict)	nl	Dutch	0.5274	6535	2.4463
+default (onset<=3, s-exc on, strict)	no	Norwegian	0.7854	5245	2.4971
+default (onset<=3, s-exc on, strict)	pt	Portuguese	0.6991	3186	2.9456
+default (onset<=3, s-exc on, strict)	sv	Swedish	0.5782	5714	2.4805
+onset<=2	da	Danish	0.9841	5357	2.6429
+onset<=2	de	German	0.5125	6248	2.4628
+onset<=2	en	English	1.1058	27034	2.4328
+onset<=2	es	Spanish	0.2512	2928	2.9600
+onset<=2	fi	Finnish	0.0388	2888	2.9484
+onset<=2	fr	French	0.2690	8679	2.2200
+onset<=2	hu	Hungarian	0.0168	5223	2.7654
+onset<=2	it	Italian	0.5093	2701	3.1346
+onset<=2	nl	Dutch	0.5277	6551	2.4463
+onset<=2	no	Norwegian	0.7840	5254	2.4971
+onset<=2	pt	Portuguese	0.7022	3167	2.9456
+onset<=2	sv	Swedish	0.5769	5714	2.4805
+onset<=4	da	Danish	0.9839	5367	2.6429
+onset<=4	de	German	0.5104	6252	2.4628
+onset<=4	en	English	1.1034	27162	2.4328
+onset<=4	es	Spanish	0.2491	2965	2.9600
+onset<=4	fi	Finnish	0.0388	2889	2.9484
+onset<=4	fr	French	0.2675	8705	2.2200
+onset<=4	hu	Hungarian	0.0168	5227	2.7654
+onset<=4	it	Italian	0.5104	2690	3.1346
+onset<=4	nl	Dutch	0.5274	6535	2.4463
+onset<=4	no	Norwegian	0.7854	5245	2.4971
+onset<=4	pt	Portuguese	0.6991	3186	2.9456
+onset<=4	sv	Swedish	0.5782	5714	2.4805
+no /s/ exception	da	Danish	0.9769	5437	2.6429
+no /s/ exception	de	German	0.5017	6266	2.4628
+no /s/ exception	en	English	1.1072	26816	2.4328
+no /s/ exception	es	Spanish	0.2527	2862	2.9600
+no /s/ exception	fi	Finnish	0.0391	2881	2.9484
+no /s/ exception	fr	French	0.2681	8554	2.2200
+no /s/ exception	hu	Hungarian	0.0261	4973	2.7654
+no /s/ exception	it	Italian	0.5051	2736	3.1346
+no /s/ exception	nl	Dutch	0.5166	6633	2.4463
+no /s/ exception	no	Norwegian	0.7368	5296	2.4971
+no /s/ exception	pt	Portuguese	0.7115	3103	2.9456
+no /s/ exception	sv	Swedish	0.5630	5773	2.4805
+sonority plateaux allowed	da	Danish	0.9881	5402	2.6429
+sonority plateaux allowed	de	German	0.5148	6356	2.4628
+sonority plateaux allowed	en	English	1.1072	27413	2.4328
+sonority plateaux allowed	es	Spanish	0.2502	3017	2.9600
+sonority plateaux allowed	fi	Finnish	0.0292	2893	2.9484
+sonority plateaux allowed	fr	French	0.2680	8719	2.2200
+sonority plateaux allowed	hu	Hungarian	0.0072	5403	2.7654
+sonority plateaux allowed	it	Italian	0.4855	2680	3.1346
+sonority plateaux allowed	nl	Dutch	0.5265	6671	2.4463
+sonority plateaux allowed	no	Norwegian	0.7698	5406	2.4971
+sonority plateaux allowed	pt	Portuguese	0.7022	3201	2.9456
+sonority plateaux allowed	sv	Swedish	0.5814	5779	2.4805

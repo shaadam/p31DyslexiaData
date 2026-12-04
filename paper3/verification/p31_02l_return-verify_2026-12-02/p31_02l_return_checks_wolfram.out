@@ -1,0 +1,31 @@
+Wolfram Language, via the Wolfram MCP evaluator (wolframscript CLI refused in the headless sandbox: exit 69, licence machine-ID hidden), 2026-12-02, an earlier run.
+Input: p31_02l_return_checks.wls (Get[] of this file) plus a follow-up cell for F02 peak and F05 equivalence.
+
+F01 derivative identity: True
+F01 positive for s>0, 0<=d<=n0-1, n0>1, q>0: True
+F01 CONTROL derivative positive at s=0 when d=n0-1 (whole word): False
+F02 peak value (first form used MaxValue with an unsupported Assumptions option; unevaluated, NOT counted)
+F02 peak via derivative: critical point s -> 1/q; value 1/(E q): True; second derivative negative: True
+F02 example fine,word,fine at 0,1/2,3 all under 13: True
+F02 CONTROL acquisition off: fine chosen again at 3: False
+F02 crossing interval for delta=1/2 below the peak 4/e: 0.1444 < s < 3.2617 (two crossings, as the certificate predicts)
+F03 gap 1/5 and regret 1/5: True
+F03 CONTROL perturbed gap still positive: False
+F05 (first form via ForAll/Resolve returned unevaluated; NOT counted)
+F05 log equivalence via Reduce: True
+F05 CONTROL wrong bound (no n-1 divisor): False
+F05 n=2, 1% accuracy loss: max slowdown: 0.0100503
+F05 CONTROL n=2, x=1 meets 99% accuracy: False
+F06 charge 2 bits vs joint 1 bit: True
+F06 CONTROL charge equals joint for repeated bit: False
+F08 joint shift invariant: True
+F08 CONTROL cost-only shift preserves failure at s=3/2: False
+F10 witness k>s below 1: True
+F10 CONTROL witness exceeds 1 at s=3,k=4: False
+C1 counts 1 and 101 (99:1), x=1: arithmetic, mean-count: {0.990000000, 0.367879441}
+C1 strict convexity: True
+C1 CONTROL arithmetic equals mean-count: False
+C2 unrestricted 0, band [2,3] 1: True
+C2 CONTROL selected somewhere in (1,2]: False
+
+Process check: the MCP evaluator runs its own kernel; no local WolframKernel was started by this run (wolframscript exited 69 before a kernel launched).

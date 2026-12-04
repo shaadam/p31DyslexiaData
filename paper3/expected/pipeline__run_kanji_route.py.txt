@@ -1,0 +1,90 @@
+Which route protects a Japanese reader, and what it costs lambda
+==========================================================================
+Triggered by `japanese-escape-kanji` failing under every configuration
+after being relabelled `derived` on 2026-08-08. A derived fact cannot
+coherently fail the model it comes from.
+
+  adopted lambda = 2.00e-04; P7 band = [5.00e-05, 3.19e-04]
+  Japanese L = 3.6778 characters
+
+  grain               H       N   size    A(g)
+  mora           0.1119      94   1.00   2.678
+  kanji-char     1.0704    5814   1.00   2.678
+  kanji-word     0.1327    5855   3.68   0.000
+
+--------------------------------------------------------------------------
+1. The failure is real and it is one point, not a bug
+--------------------------------------------------------------------------
+  The predicate asks for the cheapest grain at sigma = 0.3:
+    mora         C = 0.9340
+    kanji-word   C = 1.3037
+    kanji-char   C = 3.0365
+  mora is cheapest, so the fact fails. It measures correctly; what it
+  measures is a single severity.
+
+--------------------------------------------------------------------------
+2. The two routes trade lambda against sigma, so there is a crossover
+--------------------------------------------------------------------------
+  mora: almost no ambiguity, tiny inventory, but it ASSEMBLES
+    (A = 2.678 links).
+  kanji-word: similar ambiguity, a 5,855-unit inventory, and A = 0 --
+    the whole-word rung P7 turns on.
+
+     sigma  lambda* (kanji wins below)   adopted on the
+                                         kanji side?
+     0.100                   4.287e-05   no
+     0.200                   8.935e-05   no
+     0.300                   1.358e-04   no
+     0.438                   2.000e-04   no
+     0.500                   2.288e-04   YES
+     0.800                   3.682e-04   YES
+     1.000                   4.612e-04   YES
+     2.000                   9.260e-04   YES
+
+  Solved the other way: at the adopted lambda the routes cross at
+  sigma = 0.438. Below it the model protects Japanese with
+  KANA; above it, with KANJI.
+
+--------------------------------------------------------------------------
+3. What that does to the lambda derivation
+--------------------------------------------------------------------------
+  The recombination argument fixes lambda by requiring that a Japanese
+  reader can afford ~2,000 kanji where an English reader cannot afford
+  40,000 words. That argument NEEDS the kanji route to be the one in
+  use. At the adopted lambda it is in use only for readers with
+  sigma > 0.438.
+
+  So the argument that pins lambda describes the more impaired half of
+  the severity range, and the model at that lambda says milder readers
+  are protected by kana instead. The dissociation P7 claims SURVIVES
+  either way -- both routes cap min_g C below tau, which is why
+  Japanese still crosses at no severity -- but the specific
+  recombination story does not describe the whole range it is quoted
+  over.
+
+  Sweeping the band: at which lambda is the kanji route in use at a
+  MILD severity (sigma = 0.2)?
+    need lambda < 8.935e-05; band is [5.00e-05, 3.19e-04]
+    so the kanji route holds at sigma = 0.2 over [5.00e-05, 8.94e-05],
+    which is 15% of the admissible band. The adopted value is
+    OUTSIDE it.
+
+--------------------------------------------------------------------------
+Verdict
+--------------------------------------------------------------------------
+  The fact was not wrong to fail and the model is not broken. What is
+  wrong is the fact's SCOPE: it asserts a route as though it held
+  everywhere, and tests it at one severity that happens to fall on the
+  other side of a crossover.
+
+  The crossover is at sigma = 0.438 at the adopted lambda.
+  Below it the model says kana protects Japanese; above it, kanji.
+
+  WHAT THIS DOES NOT DO: change lambda, retag the fact, or weaken it.
+  Rule 7 and the configuration prohibitions both apply. What it does is
+  make the fact's failure legible, and hand the author a real question:
+  should the recombination argument that fixes lambda be restated as
+  holding only above a severity, or should the fact be rewritten to
+  quantify over the range where it holds?
+
+wrote ./data/kanji_route.txt

@@ -1,0 +1,105 @@
+P6's "never optimal" is two different facts, and only one of them is about the
+orthography.
+
+P1 states that C(g, sigma) = H_g + lambda*N_g + sigma*A(g) is the Lagrangian of
+
+    minimise H_g   subject to   N_g <= M,  A(g) <= B.
+
+Minimising a Lagrangian over a DISCRETE set does not solve that programme. It
+solves the relaxation, and the relaxation can only ever return points on the
+lower convex hull of {(N_g, A(g), H_g)}. A grain that is Pareto-nondominated but
+sits strictly ABOVE the hull is the unique primal optimum at the budget
+(M, B) = (N_g, A(g)) -- it is exactly the best a reader with that much memory
+and that much tolerance for assembly can do -- and yet NO pair of multipliers
+recovers it. That is the textbook Lagrangian duality gap for integer programmes,
+and P6 walks straight into it: `check_p6_dominated_grains` reports the grains
+that are never argmin C, and calls them never chosen.
+
+So a grain can fail to be argmin for two reasons that mean opposite things:
+
+  DOMINATED   -- some other grain is at least as good on H, N and A at once.
+                 No reader would use it under any budget. A fact about the
+                 orthography.
+  SHADOWED    -- nondominated, but off the hull. A reader with the matching
+                 budget WOULD use it; the linear scalarisation cannot express
+                 that budget. A fact about C, not about the orthography.
+
+This script separates them, on the four-rung ladder (the default competitor set,
+which every tracked artefact uses) and on the dense BPE frontier (where the
+referee reported the gap). Exact 2-D LP feasibility, no grid: a grain is
+"reachable" iff the polyhedron
+
+    lambda*(N_g - N_j) + sigma*(A_g - A_j) <= H_j - H_g    for every j
+
+meets the region. Enumerating the vertices of the line arrangement decides that
+exactly, which a lattice sweep cannot -- the sweep can only fail to find a point.
+
+Two regions are reported because they answer different questions. The MODEL BOX
+is what P6 sweeps and so what its claim means. The QUADRANT (all lambda > 0,
+sigma >= 0) is the mathematical question of whether the grain is on the hull at
+all; a grain reachable only outside the box is a box artefact, not a duality gap.
+
+LADDER (phoneme, syllable, morpheme, word) -- the default
+---------------------------------------------------------
+  Danish       used  3   shadowed  1   box-excluded  0   dominated  0
+               shadowed: syllable
+  Dutch        used  3   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  English      used  3   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  Finnish      used  4   shadowed  0   box-excluded  0   dominated  0
+  French       used  4   shadowed  0   box-excluded  0   dominated  0
+  German       used  3   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  Hungarian    used  3   shadowed  0   box-excluded  1   dominated  0
+               box-excluded: syllable
+  Italian      used  4   shadowed  0   box-excluded  0   dominated  0
+  Norwegian    used  3   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  Portuguese   used  4   shadowed  0   box-excluded  0   dominated  0
+  Spanish      used  4   shadowed  0   box-excluded  0   dominated  0
+  Swedish      used  3   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+
+  totals over 48 grain-language pairs: 41 used, 1 shadowed, 1 box-excluded, 5 dominated
+  of the 7 grains P6 would call 'never optimal': 5 are dominated (a fact about the orthography), 1 are selectable outside the swept box (a fact about lambda's range), and 1 are off the lower convex hull and selectable by no multipliers at all (the duality gap)
+  every quadrant verdict is stable between the 1e6 and 1e10 proxies
+
+DENSE BPE FRONTIER -- include_frontier=True
+-------------------------------------------
+  Danish       used  9   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  Dutch        used  9   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  English      used  7   shadowed  3   box-excluded  0   dominated  2
+               shadowed: bpe@3.55, bpe@3.92, morpheme
+               dominated: bpe@4.60, syllable
+  Finnish      used  8   shadowed  1   box-excluded  1   dominated  0
+               shadowed: syllable
+               box-excluded: word
+  French       used  9   shadowed  0   box-excluded  1   dominated  0
+               box-excluded: morpheme
+  German       used  9   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  Hungarian    used  7   shadowed  1   box-excluded  2   dominated  0
+               shadowed: bpe@3.44
+               box-excluded: syllable, word
+  Italian      used 10   shadowed  0   box-excluded  0   dominated  0
+  Norwegian    used  9   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+  Portuguese   used  9   shadowed  0   box-excluded  1   dominated  0
+               box-excluded: morpheme
+  Spanish      used  8   shadowed  1   box-excluded  1   dominated  0
+               shadowed: syllable
+               box-excluded: morpheme
+  Swedish      used  9   shadowed  0   box-excluded  0   dominated  1
+               dominated: syllable
+
+  totals over 122 grain-language pairs: 103 used, 6 shadowed, 6 box-excluded, 7 dominated
+  of the 19 grains P6 would call 'never optimal': 7 are dominated (a fact about the orthography), 6 are selectable outside the swept box (a fact about lambda's range), and 6 are off the lower convex hull and selectable by no multipliers at all (the duality gap)
+  every quadrant verdict is stable between the 1e6 and 1e10 proxies
+
+VERDICT
+-------
+On the LADDER 1 grain-language pairs are shadowed rather than dominated. P6's lose-set is not purely a fact about the orthographies.
+On the DENSE FRONTIER the gap is real but small: 6 of 19 never-optimal pairs are nondominated and selectable by no multipliers at all. Sampling the sub-word range more finely adds competitors the linear scalarisation cannot express, so 'never optimal' counted against a dense set is partly a statement about C. It is not what P6 is counted against.

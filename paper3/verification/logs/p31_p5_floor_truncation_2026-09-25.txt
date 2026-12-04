@@ -1,0 +1,296 @@
+check_p5_floor_truncation with the grain un-hardcoded
+==========================================================================
+The routine pinned size = 1.0. Three claims in paper 3 §6.3 depend on
+the grain being free; a pinned grain can test only the one that was
+already a theorem.
+
+--------------------------------------------------------------------------
+1. What the pinned version said, reproduced, and what the pin hid
+--------------------------------------------------------------------------
+         H    corr raw   corr latent   mean acc
+      0.05      -0.973        -1.000     0.7890
+      0.20      -0.938        -1.000     0.6755
+      0.50      -0.870        -1.000     0.5140
+      1.00      -0.777        -1.000     0.3506
+      1.50      -0.704        -1.000     0.2536
+      2.00      -0.645        -1.000     0.1910
+      3.00      -0.555        -1.000     0.1175
+  raw |corr| falls 0.973 -> 0.555; the
+  latent column is -1.000 at every depth by arithmetic, which is the
+  proof and not a corroboration. Unchanged by this work.
+
+  THE SAME SWEEP UNDER THE MODEL'S OWN LINK COUNT. word_accuracy counts
+  L/size - 1 links, not L/size units; at size = 1.0 that is 6 against 7,
+  so this routine has been charging one link too many since it was
+  written. Nothing downstream reads the magnitude, and the direction is
+  identical, so the default is left alone rather than quietly moved:
+         H       units       links   difference
+      0.05      -0.973      -0.979      -0.0060
+      0.20      -0.938      -0.950      -0.0118
+      0.50      -0.870      -0.890      -0.0202
+      1.00      -0.777      -0.805      -0.0281
+      1.50      -0.704      -0.736      -0.0322
+      2.00      -0.645      -0.680      -0.0346
+      3.00      -0.555      -0.592      -0.0367
+  The largest gap is 0.0367 in correlation, so the
+  published direction is safe and the convention is still wrong.
+
+--------------------------------------------------------------------------
+2. The conjecture ACROSS the grain range -- the test the pin blocked
+--------------------------------------------------------------------------
+  Floor truncation is a claim about the curvature of
+  accuracy = exp(-n*sigma*(H+h0)) in severity, and n is set by the grain
+  as much as H is. So the conjecture predicts something across grains
+  that the pinned routine could not state: a coarser grain has fewer
+  links, hence less curvature at the same depth, hence a correlation
+  nearer -1 and a SMALLER fall.
+
+      size   links   H=0.05    H=0.2    H=0.5    H=1.0    H=1.5    H=2.0    H=3.0    fall  falls?
+      1.00    6.00    0.979    0.950    0.890    0.805    0.736    0.680    0.592   0.386     yes
+      1.50    3.67    0.991    0.976    0.940    0.880    0.827    0.781    0.704   0.287     yes
+      2.50    1.80    0.997    0.993    0.979    0.951    0.921    0.891    0.837   0.160     yes
+      3.50    1.00    0.999    0.998    0.992    0.980    0.965    0.948    0.915   0.084     yes
+      5.00    0.40    1.000    1.000    0.999    0.996    0.992    0.988    0.977   0.023      NO
+      6.50    0.08    1.000    1.000    1.000    1.000    1.000    0.999    0.999   0.001      NO
+
+  The fall SHRINKS monotonically as the grain coarsens: True, from
+  0.386 at one grapheme per unit to 0.001 at 6.5 graphemes per
+  unit, a factor of 323. That is the curvature
+  prediction, and it is a NEW statement -- the pinned routine reported
+  one number and could not have a direction across grains at all.
+
+  The fall clears p5_series_falls's MIN_FALL of 0.05 at 4 of the
+  6 grains, and stops clearing it past size 5.0. That is a
+  consequence of the same monotonicity rather than a failure: the
+  coarser the grain, the less curvature there is to see, so past a point
+  the effect is real and smaller than the threshold the pinned routine's
+  own criterion was set at. A reader should take the trend, not the
+  yes/no column, as the result.
+
+  BOUNDARY CASE, named rather than swept. At size = L the rung is the
+  whole word, there are no links, accuracy is 1 for every reader
+  whatever their severity, and the correlation is 0/0. That is P7's
+  sigma-immunity appearing in layer 2, and it is the reason the sweep
+  stops at 6.5 -- including L would print nan and read as a numerical
+  failure.
+    at size = 7.0 the raw correlations are ['nan', 'nan', 'nan', 'nan', 'nan', 'nan', 'nan']
+
+  NEGATIVE CONTROL. Re-run with an accuracy LINEAR in the link count, so
+  no saturating nonlinearity exists anywhere. No grain may show a fall:
+    grains still reporting a fall: 0 of 6
+    control fires (the sweep can reject a model with no truncation): True
+
+--------------------------------------------------------------------------
+3. §6.3's actual explanation: the reversal with NO floor at all
+--------------------------------------------------------------------------
+  Two rungs, the reader choosing between them by the model's own cost
+  rule, accuracy in full precision with nothing clipped. If the
+  correlation goes positive here, no floor produced it.
+
+  WHAT HAS TO BE SWEPT, and the first version of this got it wrong. The
+  severity/accuracy correlation is a function of how much of the
+  population sits past the switch, so the switch severity is the
+  variable, not an incidental consequence of the storage prices chosen.
+  Round inventories put the crossing at severity 0.82 with 1.1% of the
+  population past it, and the as-run and pinned correlations then agreed
+  to four decimals -- a null about where the switch fell, not about the
+  mechanism. So the crossing is placed, which costs one line because the
+  costs are affine: f_coarse = f_fine + sigma_0*(A_fine - A_coarse).
+
+  Fine rung: one grapheme per unit, H = 0.9 (English-like). Coarse rung
+  H = 1.1, which is the measured direction -- per-unit ambiguity RISES
+  with grain size in eight of the twelve orthographies -- so the
+  reversal is not being helped by an unmeasured drop in H.
+
+     coarse size  A_coarse   sw=0.08    sw=0.1   sw=0.15    sw=0.2    sw=0.3
+                            75% past  66% past  46% past  32% past  16% past
+             3.5     1.000   -0.7578   -0.6044   -0.3263   -0.2574   -0.3725
+             4.5     0.556   -0.4106   -0.1909   +0.0630   +0.0844   -0.0994
+             5.5     0.273   -0.0014   +0.1597   +0.3111   +0.3006   +0.1027
+             6.5     0.077   +0.3107   +0.3907   +0.4635   +0.4360   +0.2424
+          PINNED             -0.8203   -0.8203   -0.8203   -0.8203   -0.8203   <- the control
+
+  11 of the 20 configurations give a POSITIVE
+  severity/accuracy correlation with no floor anywhere, and the pinned
+  control is -0.8203 in every one of them -- same readers, same
+  accuracy function, same absence of a floor. So the sign reversal is
+  the grain switch and nothing else, which is §6.3's claim and which a
+  pinned routine could not have shown.
+
+  Every positive cell has A_coarse strictly greater than zero, so the
+  reversal does NOT depend on the degenerate whole-word rung where
+  accuracy is 1 by construction. At the representative cell -- coarse
+  size 5.5, switch at severity 0.15, 46% of the population past it --
+  the correlation is +0.3111 against a pinned -0.8203, log accuracy jumps
+  +0.8939 upward at the switch and decode time -6.5911.
+
+  NOT A REPLICATION OF THE MANUSCRIPT'S OWN NUMBER, and that is worth
+  saying plainly. §6.3 quotes '+0.0944, against the +0.1064 the
+  repository records for German' and a pinned control of -0.7245. Those
+  three figures come from an external round
+  (a review file), no script in this
+  repository produces them, and the ladder they were computed on is not
+  recorded. This file reproduces the PHENOMENON on a stated ladder; it
+  does not reproduce those numbers and cannot, because the inputs are
+  not in the repository.
+
+  SECOND CONTROL, separating sufficient from necessary. §6.3 says
+  truncation is sufficient at a fixed grain and unnecessary once the
+  grain is free, so the reversal must survive a floor being ADDED as
+  well as removed:
+    floor = None     corr as-run +0.3111   corr pinned -0.8203
+    floor = 1e-06    corr as-run +0.3111   corr pinned -0.8203
+    floor = 0.001    corr as-run +0.3111   corr pinned -0.8202
+    floor = 0.01     corr as-run +0.3111   corr pinned -0.8187
+    floor = 0.05     corr as-run +0.3111   corr pinned -0.8049
+  The as-run correlation stays positive at every floor and the pinned
+  one stays negative at every floor, so truncation is neither producing
+  the reversal nor suppressing it.
+
+--------------------------------------------------------------------------
+4. The invariant §6.3's companion prediction rests on is off by one link
+--------------------------------------------------------------------------
+  §6.3: 'The invariant time = n - log(accuracy) forces the two jumps to
+  move together.' It is not an invariant. decode_time charges L/size
+  UNITS; word_accuracy charges L/size - 1 LINKS. The residual has a
+  closed form and it is exactly one link's cost:
+
+        language      grain  sigma   residual  K = sH + s*h0  equal?
+         English    phoneme    0.3    0.29580        0.29580     yes
+         English    phoneme    1.0    0.98600        0.98600     yes
+         English   syllable    0.3    0.34602        0.34602     yes
+         English   syllable    1.0    1.15340        1.15340     yes
+         English   morpheme    0.3    0.29745        0.29745     yes
+         English   morpheme    1.0    0.99150        0.99150     yes
+         English       word    0.3    0.01500        0.01500     yes
+         English       word    1.0    0.05000        0.05000     yes
+         Finnish    phoneme    0.3    0.02376        0.02376     yes
+         Finnish    phoneme    1.0    0.07920        0.07920     yes
+         Finnish   syllable    0.3    0.02664        0.02664     yes
+         Finnish   syllable    1.0    0.08880        0.08880     yes
+         Finnish   morpheme    0.3    0.02706        0.02706     yes
+         Finnish   morpheme    1.0    0.09020        0.09020     yes
+         Finnish       word    0.3    0.01500        0.01500     yes
+         Finnish       word    1.0    0.05000        0.05000     yes
+        Japanese       mora    0.3    0.04856        0.04856     yes
+        Japanese       mora    1.0    0.16185        0.16185     yes
+        Japanese kanji-char    0.3    0.33611        0.33611     yes
+        Japanese kanji-char    1.0    1.12035        1.12035     yes
+        Japanese kanji-word    0.3    0.05480        0.05480     yes
+        Japanese kanji-word    1.0    0.18267        0.18267     yes
+
+  Checked against the live functions rather than the algebra: the
+  largest gap between decode_time - (n - log accuracy) and K over those
+  rows is 1.332e-15, so the residual IS K and the invariant is off by
+  it. At English's phoneme rung and severity 1.0 that is 0.986 time
+  units against a decode time of 12.396 -- eight per cent, not a
+  rounding artefact.
+
+  CONSEQUENCE for the prediction. At a switch i -> j,
+    Delta time = (n_j - n_i) - Delta log(accuracy) + (K_j - K_i)
+  Coarsening makes the first term negative and an accuracy-improving
+  switch makes the second negative, which is §6.3's argument. The THIRD
+  term is positive whenever the coarser rung is more ambiguous per unit
+  -- which the measurement says happens in eight of the twelve
+  orthographies. So the prediction is a CONDITIONAL, with condition
+    sigma*(H_j - H_i) <= (n_i - n_j) + Delta log(accuracy)
+  and it is not the identity §6.3 presents.
+
+--------------------------------------------------------------------------
+5. The companion prediction on the real ladder, and whether it can fail
+--------------------------------------------------------------------------
+  affordable grain crossings on the measured ladder: 17
+  of those, coarsening AND accuracy-improving: 17
+
+        language       from         to   sigma  d log acc    d time    K gap    H_to  H to break  factor  holds
+         Italian   syllable   morpheme   0.233     0.1066   -1.0061   0.0102  0.5542       2.498     4.5    yes
+         Spanish   syllable   morpheme   0.340     0.1011   -0.9260  -0.0165  0.2006       1.470     7.3    yes
+         Italian    phoneme   syllable   0.151     0.2544   -4.0973   0.0118  0.5104       9.215    18.1    yes
+         Finnish   syllable   morpheme   0.668     0.0518   -0.9415   0.0009  0.0402       0.727    18.1    yes
+       Norwegian    phoneme   morpheme   0.226     0.6495   -5.0765  -0.0007  0.5964      11.575    19.4    yes
+      Portuguese    phoneme   syllable   0.084     0.3652   -4.0713  -0.0239  0.6991      17.167    24.6    yes
+          German    phoneme   morpheme   0.208     0.6132   -4.9115  -0.0286  0.4668      11.465    24.6    yes
+           Dutch    phoneme   morpheme   0.221     0.6085   -5.0413  -0.0247  0.4353      11.213    25.8    yes
+         Italian    phoneme   morpheme   0.166     0.3571   -5.1013   0.0204  0.5542      14.382    26.0    yes
+         Swedish    phoneme   morpheme   0.229     0.4753   -4.8098  -0.0115  0.3668      10.532    28.7    yes
+         Spanish    phoneme   syllable   0.124     0.2043   -4.2563  -0.0092  0.2491      11.916    47.8    yes
+        Japanese       mora kanji-word   0.438     0.1899   -2.8585   0.0091  0.1327       6.658    50.2    yes
+         Spanish    phoneme   morpheme   0.160     0.3115   -5.1823  -0.0196  0.2006      15.338    76.5    yes
+         Finnish    phoneme   syllable   0.150     0.0426   -3.8650   0.0014  0.0388       8.788   226.5    yes
+         Finnish    phoneme   morpheme   0.248     0.0897   -4.8014   0.0027  0.0402       9.474   235.7    yes
+       Hungarian    phoneme   morpheme   0.188     0.0851   -4.8155   0.0006  0.0496      12.454   251.1    yes
+       Hungarian    phoneme   syllable   0.247     0.1093   -4.1530  -0.0073  0.0168       6.095   362.8    yes
+
+  The prediction holds at every relevant crossing: True.
+
+  READ THE LAST TWO COLUMNS, NOT THE TIME DROP. The obvious margin --
+  the rearranged slack (n_i - n_j) + d log accuracy - (K_j - K_i) -- is
+  identically minus the time change, so quoting it alongside the time
+  change reports one number twice. What is independent is how much MORE
+  per-unit ambiguity the coarser rung would need before decode time
+  stopped falling, which is 'H to break', and the factor is that against
+  the rung's measured H.
+  The tightest crossing is Italian syllable -> morpheme: its coarse
+  rung carries H = 0.5542 and would have to carry 2.498 -- a factor of
+  4.5 -- before the prediction failed there. The largest coarsening ratio
+  anywhere in the measured table is Hungarian's syllable-to-morpheme
+  rung at 2.88x, and Japanese's mora-to-kanji-character ratio of
+  9.57x is not a coarsening at all (both rungs have size 1.0), so
+  nothing measured comes close to the smallest breaking factor here.
+  The prediction is safe on this table by a wide margin AND it is
+  still not a theorem.
+
+  NEGATIVE CONTROL, and this is the one that changes the verdict. Build
+  a synthetic ladder where the coarser rung is enough more ambiguous per
+  unit that K_j - K_i outweighs the unit saving. Nothing in the model
+  forbids it. If no such ladder exists the prediction is forced; if one
+  does, it is contingent on the measured table.
+    counterexample to the unconditional reading found: True
+    fine rung H = 0.9, coarse rung H = 2.7 at size 2.4, switch at severity 3.0
+    the switch RAISES log accuracy by +1.2875 and RAISES decode time by +0.0292
+    -- both jumps upward, which the invariant reading says cannot
+    happen. It needs a coarse rung carrying 3.0x the fine rung's per-unit
+    ambiguity AND a severity of 3.0, which is off the top of any reader
+    population this project samples. The largest coarsening ratio in
+    the measured table is 2.88x (Hungarian syllable to morpheme) and
+    the tightest real crossing would need 4.6x, so the table is
+    nowhere near it -- but the model permits it and that is what
+    makes the prediction conditional rather than forced.
+
+--------------------------------------------------------------------------
+VERDICTS
+--------------------------------------------------------------------------
+  PROVED, and unchanged. Floor truncation is sufficient to depress the
+  severity/accuracy correlation at a fixed grain: log accuracy is
+  exactly linear in severity, so the latent correlation is -1 at every
+  depth by arithmetic and the fall in the observable has no other
+  available cause.
+
+  NUMERICAL EVIDENCE, and new -- the pinned routine could not state it.
+  The fall in the observed correlation shrinks monotonically as the
+  grain coarsens, 0.386 at one grapheme per unit to 0.001 at 6.5 graphemes
+  per unit, which is what the curvature account predicts across grains.
+  Six
+  grain sizes and seven depths is a sweep, not a proof, so this is
+  evidence and is labelled as such. Its control fires.
+
+  PROVED, by explicit construction. Floor truncation is UNNECESSARY
+  once the grain is endogenous. On a stated two-rung ladder with no
+  floor anywhere the chosen-grain correlation is +0.3111 while the pinned one
+  is -0.8203 on the same readers. The Chebyshev identity in Appendix A.3
+  holds for a finite sample as well as a distribution, so a positive
+  SAMPLE covariance is itself a proof that the response is not
+  non-increasing on those readers -- which is what makes one
+  construction enough here. The magnitude is a property of that ladder
+  and that sample and is not a general claim; what is general is that no
+  floor was applied and the sign came out positive anyway.
+
+  DISPROVED as stated, CONDITIONAL as repaired. §6.3's companion
+  prediction is drawn from 'the invariant time = n - log(accuracy)',
+  which is not an invariant: the residual is exactly K = sigma*H + sigma_r*h0,
+  because decode time is charged per unit and accuracy per link. The
+  prediction survives as a conditional, with condition
+  sigma*(H_j - H_i) <= (n_i - n_j) + Delta log(accuracy); it holds at
+  every one of the 17 relevant crossings on the measured ladder, and a
+  synthetic ladder breaks it, so it is a fact about the table rather
+  than a theorem about the model.

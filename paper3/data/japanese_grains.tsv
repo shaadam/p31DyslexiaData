@@ -1,0 +1,7 @@
+# Japanese grains. kanji-* computed from JmdictFurigana;
+# mora is VOID from that source and is MEASURED from UniDic.
+# L (mean word length, characters) = 3.6777922923219073
+grain	H	N	size	estimated	source
+kanji-char	1.0703506567676193	5814	1.0	0	JmdictFurigana
+kanji-word	0.13266553447543183	5855	3.6777922923219073	0	JmdictFurigana
+mora	0.11185414669627562	94	1.0	0	UniDic

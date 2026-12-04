@@ -1,0 +1,19 @@
+A.2: 120,000 seeded severity-and-system pairs (seed 20261203)
+     exact rule: 0 mispredictions
+     rule without the infinite state: 18,113 mispredictions
+     clipped rule with a strict inequality: 5,635 mispredictions, 0 of them at positive severity
+[holds] A.2 exact rule never mispredicts
+[holds] A.2 wrong variant (no infinite state) mispredicts
+[holds] A.2 clipped rule mispredicts, and only at zero severity
+A.3: 400,000 seeded switches
+     full condition: 0 mismatches
+     without the floor clause: 39,836 mismatches
+[holds] A.3 jump condition never mismatches
+[holds] A.3 wrong variant (no floor clause) mismatches
+A.3: 20,000 seeded step responses
+     non-increasing: 8,965, of which 0 have positive covariance
+     with an upward step: 11,035, of which 4,802 have positive covariance
+[holds] A.3 sign law: no non-increasing response has positive covariance
+[holds] A.3 the law separates the cases: some responses with an upward step do
+
+0 failing

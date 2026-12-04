@@ -1,0 +1,152 @@
+Which sigma* orderings survive every free parameter?
+==========================================================================
+Blocking gap 0 says quote orderings, not values. This says which
+orderings. A pair below the stable line may be quoted; a pair in the
+unstable list may not be, without naming the tau, the B AND the
+configuration it holds at. The configuration axis was added 2026-08-06
+and is the LARGEST of the three: it alone moves 16 pairs.
+
+  languages crossing tau at EVERY setting: 12
+    Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Portuguese, Spanish, Swedish
+  crossing at SOME settings only: Japanese
+    -- pairs containing these are reported separately below, not
+       counted as stable by absence.
+
+  tau sweep [1.5, 2.0, 2.5, 3.0, 4.0]
+    stable pairs: 51 of 66
+    unstable (15): Danish/French; Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Norwegian; English/Portuguese; Finnish/Spanish; French/German; French/Italian; French/Norwegian; French/Portuguese; French/Swedish; German/Norwegian; Italian/Norwegian; Italian/Swedish
+
+  B sweep [0.0, 0.05, 0.1, 0.2, 0.4, 0.8]
+    stable pairs: 61 of 66
+    unstable (5): Dutch/German; Dutch/Norwegian; Finnish/Spanish; German/Norwegian; Italian/Swedish
+
+  configuration fork (plain vs acquisition)
+    stable pairs: 49 of 66
+    unstable (17): Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Italian; English/Portuguese; Finnish/Hungarian; Finnish/Spanish; French/German; French/Hungarian; French/Italian; French/Norwegian; French/Portuguese; French/Spanish; French/Swedish; German/Norwegian; Italian/Swedish; Spanish/Swedish
+
+  BOTH
+    stable pairs: 46 of 66
+    unstable (20): Danish/French; Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Italian; Dutch/Norwegian; English/Portuguese; Finnish/Hungarian; Finnish/Spanish; French/German; French/Hungarian; French/Italian; French/Norwegian; French/Portuguese; French/Spanish; French/Swedish; German/Norwegian; Italian/Norwegian; Italian/Swedish; Spanish/Swedish
+
+--------------------------------------------------------------------------
+The JOINT (tau, lambda) sweep -- the freedom none of the above saw
+--------------------------------------------------------------------------
+  Every sweep above moves ONE parameter and holds lambda fixed at its
+  adopted value. 5.48 showed tau and lambda are jointly constrained, so
+  a one-at-a-time sweep cannot see the constraint, and the headline
+  'stable pairs' count was measured blind to it.
+
+  lambda band (P7-forced, from cost.lambda_sweep_box): [5.00e-05, 3.19e-04]
+  tau grid: [1.5, 2.0, 2.5, 3.0, 4.0]
+  cells: 25
+
+    tau     lambda   alphabetic crossing  Japanese?
+    1.5   5.00e-05                    12          -
+    1.5   1.17e-04                    12          -
+    1.5   1.84e-04                    12          -
+    1.5   2.52e-04                    12        YES
+    1.5   3.19e-04                    12        YES
+    2.0   5.00e-05                     0          -
+    2.0   1.17e-04                    12          -
+    2.0   1.84e-04                    12          -
+    2.0   2.52e-04                    12          -
+    2.0   3.19e-04                    12          -
+    2.5   5.00e-05                     0          -
+    2.5   1.17e-04                    12          -
+    2.5   1.84e-04                    12          -
+    2.5   2.52e-04                    12          -
+    2.5   3.19e-04                    12          -
+    3.0   5.00e-05                     0          -
+    3.0   1.17e-04                    12          -
+    3.0   1.84e-04                    12          -
+    3.0   2.52e-04                    12          -
+    3.0   3.19e-04                    12          -
+    4.0   5.00e-05                     0          -
+    4.0   1.17e-04                    12          -
+    4.0   1.84e-04                    12          -
+    4.0   2.52e-04                    12          -
+    4.0   3.19e-04                    12          -
+
+  THE RECTANGLE SPANS THREE REGIMES, and the model is only itself in
+  one of them:
+     4 cells where NO language crosses tau -- the model
+       predicts no dyslexia anywhere. All sit at the BOTTOM edge of the
+       P7-forced lambda band, with tau >= 2.0.
+     2 cells where JAPANESE crosses -- P7's dissociation, the
+       model's signature claim, fails. All sit at low tau with high
+       lambda.
+    19 cells in the working regime: all 12 alphabetic languages
+       cross and Japanese does not.
+
+  So the admissible (tau, lambda) rectangle that P7 itself forces
+  contains regions where P7's own prediction is false, and regions
+  where the model predicts nobody anywhere is dyslexic. That is a
+  finding about the parameter space, and it is why the all-cells
+  count is 0 of 0 rather than a small number.
+
+--------------------------------------------------------------------------
+  Orderings on the WORKING regime only (19 of 25 cells)
+--------------------------------------------------------------------------
+  stable pairs: 40 of 66
+  unstable (26): Danish/English; Danish/French; Danish/German; Danish/Italian; Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Italian; Dutch/Norwegian; Dutch/Portuguese; English/Portuguese; Finnish/Hungarian; Finnish/Italian; Finnish/Spanish; French/German; French/Italian; French/Norwegian; French/Portuguese; French/Spanish; French/Swedish; German/Italian; German/Norwegian; German/Portuguese; Italian/Norwegian; Italian/Swedish; Norwegian/Portuguese
+
+  pairs scorable by both sweeps: 66
+    stable under the one-at-a-time sweeps: 46
+    stable when lambda moves jointly with tau: 40
+  QUOTABLE ORDERINGS (surviving every freedom): 38 of 66
+
+  ** KILLED BY THE JOINT SWEEP (8). Quotable
+  ** before, not quotable now:
+       Danish/English
+       Danish/German
+       Danish/Italian
+       Dutch/Portuguese
+       Finnish/Italian
+       German/Italian
+       German/Portuguese
+       Norwegian/Portuguese
+
+  Stable jointly but NOT marginally (2): French/Hungarian; Spanish/Swedish
+    This is why the counts do not simply subtract:
+    46 - 8 + 2 = 40.
+    NOT a licence to quote these three. The marginal sweeps
+    also vary B and the configuration fork, which this
+    rectangle holds fixed. A pair must survive EVERY freedom,
+    so the quotable set is the INTERSECTION -- 38 pairs, not 46.
+
+  GUARD: the unstable set must be non-empty or the box is too
+  small to measure anything. It has 26.
+
+--------------------------------------------------------------------------
+What the two freedoms do to each other
+--------------------------------------------------------------------------
+  EVERY pair the assembly-budget offset B can flip is ALSO flipped
+  by the tau sweep, and the tau sweep flips 10 more.
+  So run_tau_invariance's B sweep is the WEAKER of the two probes,
+  and the project notes 'orderings hold to B = 0.2' is measured against
+  the freedom that costs less. The binding constraint is tau.
+
+--------------------------------------------------------------------------
+Guard: could this driver have failed?
+--------------------------------------------------------------------------
+  unstable pairs found: 20
+  Non-empty, so the sweep can move the ordering and the stable set
+  above is a measurement rather than an artefact of a narrow grid.
+
+--------------------------------------------------------------------------
+What piece 3 may say
+--------------------------------------------------------------------------
+  46 of 66 pairwise orderings hold
+  at every swept tau and every live B. Those are quotable without
+  qualification.
+
+  The rest are not, and two of them carry headline claims:
+    English/Portuguese  <- the pair the depth-measure failure turns on (5.13, 5.16)
+    Finnish/Spanish  <- the pair whose gap the falsification ordering turns on
+
+  So the escape blocking gap 0 prescribes -- quote orderings, not
+  values -- does not by itself rescue either claim. Both need the
+  tau and B they hold at named, or they need restating as claims
+  about H and N, which are measured and carry no budget origin.
+
+wrote ./data/ordering_stability.txt

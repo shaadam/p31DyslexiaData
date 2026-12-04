@@ -1,0 +1,26 @@
+--- 1.28 setwise-dominance is NOT necessary ---
+  V_B <= V_A on the orthant: True
+  NEGATIVE CONTROL (raise B's slopes to 3, mixture no longer undercuts): False
+  witness that the control fails: lambda=sigma=2 -> LHS 6 RHS 5
+--- 1.28 mixture condition <=> V_B <= C^A_g, checked symbolically ---
+  mixture at p=1/2: {0, 1, 1}  dominates A's grain componentwise: True
+  no single grain of B dominates A's grain: True
+--- 2.10 the zero-assembly reserve is a singular limit ---
+  R_w(a) = (tau-Bw)/a, limit as a -> 0+: Infinity
+  NEGATIVE CONTROL, tau < Bw (word grain already unaffordable): -Infinity
+--- 1.27 the admissible wedge, exactly ---
+  lambda_hi(2.0) = 0.00031892988309557103
+  lambda_lo(2.0) = 0.00005`10.
+  lambda_hi(1.5) = 0.00023353278659685197
+
+Reduce::ratnz: Reduce was unable to solve the system with inexact coefficients. The answer was obtained by solving a corresponding exact system and numericizing the result.
+  wedge nonempty at tau: t > 0.15541430309027016
+sigma  chosen  size     cost
+NumberForm[0.03, {6, 4}]  g3  NumberForm[10.252833, {8, 4}]  NumberForm[1.3116959356922873, {8, 6}]
+NumberForm[0.06, {6, 4}]  g3  NumberForm[10.252833, {8, 4}]  NumberForm[1.4716828351578748, {8, 6}]
+NumberForm[0.09, {6, 4}]  g2  NumberForm[7.572506, {8, 4}]  NumberForm[1.5344628313689763, {8, 6}]
+NumberForm[0.12, {6, 4}]  g2  NumberForm[7.572506, {8, 4}]  NumberForm[1.6017317620474385, {8, 6}]
+P2 violated (chosen size falls as sigma rises): True
+NEGATIVE CONTROL -- same orthography on the PLAIN cost, where P2 is a theorem:
+  sizes chosen at sigma = 0.03,0.06,0.09,0.12: {10.252833, 10.252833, 10.252833, 10.252833}
+  plain-cost P2 violated: False

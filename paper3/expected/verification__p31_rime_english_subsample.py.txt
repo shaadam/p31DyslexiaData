@@ -1,0 +1,8 @@
+English list: 113724 words; phoneme grain on the seed-31 sample: H = 0.9254
+  seed 31: rime H = 0.7630, N = 2472, words = 20000  pass | control (random cut) H = 0.8592  fired
+  seed  1: rime H = 0.7668, N = 2442, words = 20000  pass | control (random cut) H = 0.8610  fired
+  seed  2: rime H = 0.7669, N = 2521, words = 20000  pass | control (random cut) H = 0.8643  fired
+  seed  3: rime H = 0.7706, N = 2466, words = 20000  pass | control (random cut) H = 0.8646  fired
+  seed  4: rime H = 0.7684, N = 2416, words = 20000  pass | control (random cut) H = 0.8625  fired
+  seed  5: rime H = 0.7669, N = 2499, words = 20000  pass | control (random cut) H = 0.8575  fired
+CHECK PASS | CONTROL fired

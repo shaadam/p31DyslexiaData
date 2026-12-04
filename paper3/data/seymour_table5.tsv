@@ -1,0 +1,83 @@
+# Seymour, P. H. K., Aro, M., & Erskine, J. M. (2003), "Foundation literacy
+# acquisition in European orthographies", British Journal of Psychology
+# 94(2):143-174, doi:10.1348/000712603321661859. TABLE 5, familiar word reading.
+#
+# HAND-ENTERED published values, transcribed 2026-08-07 from the PDF. NOT
+# computed here.
+#
+# WHY THIS FILE EXISTS. Until today the project used FIVE of these numbers
+# second-hand, through Table S1 of Landerl et al.'s (2013) supplement, and
+# failed to support piece 2's leading contribution on them. The paper had never been read
+# here. It has now, and the transcription is direct.
+#
+# VERIFICATION OF THE SECOND-HAND VALUES, which is what this file was fetched to
+# do. Landerl's Table S1 column b gives: Finnish 98.17, German 97.25, Dutch
+# 92.66, French 72.47, English 32.59. Four match a Seymour row exactly. The
+# fifth does NOT appear in Seymour at all: there are TWO German-speaking samples,
+# Austrian 97.08 and German 97.42, and 97.25 is their mean. Landerl averaged
+# them. Nothing is wrong with that, but the value we were treating as "Seymour's
+# German" is Landerl's derivation from two Seymour rows, and it is recorded here
+# as such rather than as a transcription.
+#
+# COLUMNS. acc_content is the content-word accuracy column Landerl used.
+# time_combined is the content+function reading time; the CONTENT-only time
+# column is deliberately not carried, because Danish reverses the general
+# content-slower-than-function pattern the paper states (p157: 2.02 vs 1.70
+# s/item overall) and that row should be checked against the page before any
+# analysis leans on it.
+#
+# GRADE. P1 rows are the end of the first school year. France, Denmark and
+# Scotland also ran P2 groups; those rows are carried but are a DIFFERENT grade
+# and must never be pooled with the P1 set.
+#
+# ============================================================================
+# INDEPENDENT TRANSCRIPTION CHECK, 2026-08-08 — read off the PDF now in sources/
+# with `pdftotext -layout`, against the printed Table 5 on p.153.
+#
+# ALL 17 ROWS VERIFY, BOTH COLUMNS. acc_content against the "Content words %"
+# column and time_combined against the "Combined content/function s/item" column:
+# every one of the 34 values matches the printed table exactly. No arithmetic or
+# digit-transposition error found. The hand entry is sound.
+#
+# ONE REAL DISCREPANCY, AND IT IS A NAME, NOT A NUMBER.
+# The paper's rows are labelled "Scottish P1" and "Scottish P2". This file calls
+# them "English" and "English_P2". The word "Scottish" appears 86 times in the
+# article; "English sample", "English group", "English children" and "English
+# participants" appear ZERO times. The English-orthography group was recruited in
+# Scotland (Dundee), and Seymour never calls it English.
+#
+# That relabelling is defensible as shorthand for the ORTHOGRAPHY, and Landerl's
+# Table S1 does the same thing. But it must not reach prose: a manuscript sentence
+# saying "Seymour's English children" misnames the sample, and a reader checking
+# Table 5 will not find the row. Use "Seymour's Scottish P1 group (English
+# orthography)" or cite the row label.
+#
+# TWO HEADER CLAIMS ABOVE ALSO CHECKED AND BOTH HOLD.
+#   - The Danish reversal is real: printed Danish P1 content time is 1.15 s/item
+#     against 2.51 for function words, i.e. content FASTER, reversing the paper's
+#     general pattern. Excluding the content-only time column was the right call.
+#   - The p157 figure is right: "slower than function words (2.02 s/item vs.
+#     1.7 s/item), F(1, 1043) = 6.79, p < .01".
+#
+# The German note above also stands: Austrian 97.08 and German 97.42 are two
+# separate Seymour rows, and Landerl's 97.25 is their mean.
+# ============================================================================
+# language	acc_content	time_combined	grade	computed_here
+Finnish	98.17	1.25	P1	yes
+Greek	96.59	1.45	P1	no
+Italian	94.88	1.70	P1	yes
+Spanish	94.17	1.35	P1	yes
+Portuguese	77.19	3.22	P1	yes
+French	72.47	5.61	P1	yes
+Austrian	97.08	1.08	P1	no
+German	97.42	1.06	P1	yes
+Norwegian	91.53	1.92	P1	yes
+Icelandic	93.39	2.12	P1	no
+Swedish	93.56	2.01	P1	yes
+Dutch	92.66	1.60	P1	yes
+Danish	70.94	1.85	P1	yes
+English	32.59	7.78	P1	yes
+# --- P2 groups, a different grade. Not for the main analysis. ---
+French_P2	98.47	0.84	P2	no
+Danish_P2	92.22	1.05	P2	no
+English_P2	79.07	2.18	P2	no

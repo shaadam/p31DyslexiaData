@@ -1,0 +1,91 @@
+The lambda-floor counterfactual (a report, NOT an adoption)
+==========================================================================
+
+P7 band: (5.0000e-05, 3.1893e-04), tau = 2.0, V = 40000.
+The floor IS tau/V exactly, and it is the band's OPEN end: at
+lambda = tau/V the English word rung costs exactly tau, is affordable,
+and P7 makes English sigma-immune -- contradicting English dyslexia.
+
+ARM (i): lambda AT the floor (5e-5). sigma* column below: every
+alphabetic language is immune -- predicted prevalence identically zero.
+ARM (ii): lambda just above the floor. The whole-word route is gone in
+all twelve languages at once (shared switch, theory.P9), and:
+  expressible fluency spread R*: 7.78x at the floor,
+  3.99x just above it, 3.75x at the adopted 2e-4; observed 7.34x (Seymour et al. 2003, Table 5).
+  The drop at the boundary is discontinuous because the fast end of
+  the spread was a whole-word reader (Danish/word at 1.01 time units;
+  one step above the floor the fastest legal grain is French/morpheme
+  at 1.97).
+
+P9 dichotomy check: HOLDS.
+  Across tau in [1.5, 4] and h0 in [0, 0.2] the just-above-floor
+  R* peaks at 4.82x -- short of 7.34x in every cell.
+  Can-fail: one synthetic 20k lexicon opens a window at 7.78x -- yes.
+
+sigma* per language (tau = 2.0)
+--------------------------------------------------------------------------
+  language       adopted 2e-4   floor 5e-5   just above
+  Portuguese           0.3387       immune       0.8533
+  Danish               0.1879       immune       0.9791
+  English              0.1827       immune       0.1979
+  German               0.4121       immune       1.1028
+  Norwegian            0.3694       immune       1.0967
+  Dutch                0.4019       immune       1.1487
+  French               0.3353       immune       1.3277
+  Italian              0.6070       immune       1.0423
+  Swedish              0.5386       immune       1.2865
+  Spanish              0.7713       immune       1.3716
+  Hungarian            0.9813       immune       1.6149
+  Finnish              0.7488       immune       1.5828
+  Japanese             immune       immune       immune
+
+  Pairwise orderings, adopted vs just-above-floor: 53 kept, 13 flipped, 0 tied.
+    FLIPPED: Danish / Portuguese
+    FLIPPED: Dutch / French
+    FLIPPED: Dutch / German
+    FLIPPED: Dutch / Italian
+    FLIPPED: Finnish / Spanish
+    FLIPPED: French / German
+    FLIPPED: French / Italian
+    FLIPPED: French / Norwegian
+    FLIPPED: French / Portuguese
+    FLIPPED: French / Swedish
+    FLIPPED: German / Italian
+    FLIPPED: Italian / Norwegian
+    FLIPPED: Italian / Swedish
+
+P6 never-optimal grains, at a single lambda across sigma in [0, 2.4]
+--------------------------------------------------------------------------
+  adopted 2e-4: Danish loses syllable,word; Dutch loses syllable,word; English loses syllable,word; Finnish loses word; French loses word; German loses syllable,word; Hungarian loses syllable,word; Italian loses word; Norwegian loses syllable,word; Portuguese loses word; Spanish loses word; Swedish loses syllable,word
+  just above floor: Danish loses syllable; Dutch loses syllable; English loses morpheme,syllable; German loses syllable; Hungarian loses syllable; Norwegian loses syllable; Portuguese loses phoneme; Swedish loses syllable
+
+Evidence-registry facts, lambda replaced by the floor value 5e-5
+--------------------------------------------------------------------------
+  (counterfactual configs, registered temporarily; the tracked
+   scorecard is untouched)
+  fact                                  base@2e-4 base@floor reach@2e-4 reach@floor
+  length-slope-falls-with-skill              fail       PASS       PASS        PASS  <- moves
+  time-monotone                              fail       fail       PASS        fail  <- moves
+  ran-fluency-shallow                        fail       fail       PASS        fail  <- moves
+  ran-advantage-graded                       fail       fail       fail        fail
+  accuracy-ceiling                           PASS       PASS       PASS        PASS
+  japanese-dissociation                      PASS       fail       PASS        PASS  <- moves
+  japanese-escape-kanji                      PASS       PASS       fail        fail
+  english-no-lexicon                         PASS       fail       PASS        PASS  <- moves
+  l2-pointed-zero                            fail       fail       PASS        PASS
+  l2-unpointed-cost                          fail       fail       PASS        PASS
+  pa-irrelevant-fluency                      fail       fail       fail        fail
+  growth-slower-in-deeper                    PASS       PASS       PASS        PASS
+  predictor-weights-invariant                 n/a        n/a        n/a         n/a
+  pa-weight-rises-with-depth                 fail       fail       fail        fail
+  pa-dominates-accuracy                      PASS       fail       PASS        PASS  <- moves
+  pa-beats-ran-speed-finnish                 PASS       PASS       fail        PASS  <- moves
+  ran-not-modulated                          fail       fail       fail        fail
+  pa-weight-rises-with-depth-fluency         fail       fail       fail        fail
+
+  7 of 18 facts change verdict in at least one geometry when lambda goes to the floor.
+
+OMITTED, not silently: the section-5.64 quotable-ordering joint sweep
+is not rerun here -- at the floor the sigma* column is all-immune and
+pairwise orderings are undefined; just above it the flips are counted
+above from sigma* directly.

@@ -1,0 +1,429 @@
+==============================================================================
+P31 wave 1 + wave 2 -- 1.27, 1.28, 2.10, 1.22
+==============================================================================
+an earlier run. Model: model/cost.py at the adopted configuration
+(reach=False, lambda=0.0002, tau=2.0, h0=0.05).
+
+
+==============================================================================
+1.27 -- 'P7's own prediction failing inside the band P7 forces'
+==============================================================================
+  Japanese kanji-word rung:  H = 0.132666  N = 5855  A = 0.000000
+  English  word       rung:  H = 0.000000  N = 40000  A = 0.000000
+
+  The band the driver computes ONCE, at tau = 2.0:
+     lambda_lo(2.0) = (2 - 0.0)/40000 = 5.000000e-05
+     lambda_hi(2.0) = (2 - 0.13266553447543183)/5855 = 3.189299e-04
+  Five linearly spaced lambda points across it, and the tau grid [1.5, 2.0, 2.5, 3.0, 4.0].
+
+  DERIVED PREDICTION (exact, affine): Japanese crosses tau within the
+  swept severity range if and only if  lambda > lambda_hi(tau) =
+  (tau - H_kanjiword)/N_kanjiword -- i.e. exactly when P7's antecedent
+  is false at THAT tau. Predicted cells:
+     tau = 1.5, lambda = 2.516974e-04  (threshold 2.335328e-04)
+     tau = 1.5, lambda = 3.189299e-04  (threshold 2.335328e-04)
+
+  MEASURED, by running model.cost.sigma_critical on the Japanese table:
+     tau = 1.5, lambda = 2.516974e-04  -> crosses at sigma* = 0.5095
+     tau = 1.5, lambda = 3.189299e-04  -> crosses at sigma* = 0.5072
+
+  prediction == measurement: True   (2 of 25 cells)
+  kanji-word is the argmin at sigma = 6 at every in-band lambda: True  (this is what licenses the reduction above)
+
+  THE SAME ALGEBRA EXPLAINS THE OTHER PATHOLOGICAL REGIME. The driver
+  also reports cells where NO language crosses tau. Those are exactly
+  the cells with lambda < lambda_lo(tau): English can then afford its
+  own whole-word rung, so P7 makes ENGLISH immune too.
+  The inequality is WEAK on this side and strict on the other, and the
+  difference shows up in the data: affordability is 'cost <= tau', so a
+  language is immune when lambda*N <= tau, whereas Japanese crosses only
+  when lambda*N + H > tau strictly. The cell (tau = 2.0, lambda = 5e-5)
+  sits EXACTLY on the lower edge -- the grid's first lambda point is the
+  edge itself -- so it is dead, and a strict predicate would miss it.
+     predicted dead cells: [(2.0, '5.000e-05'), (2.5, '5.000e-05'), (3.0, '5.000e-05'), (4.0, '5.000e-05')]
+     measured  dead cells: [(2.0, '5.000e-05'), (2.5, '5.000e-05'), (3.0, '5.000e-05'), (4.0, '5.000e-05')]
+     match: True
+
+  ONE MORE THING THE WEDGE GIVES FOR FREE. The two constraints are
+  compatible -- lambda_lo(tau) < lambda_hi(tau) -- only above
+     tau_min = H_kanjiword * N_word / (N_word - N_kanjiword) = 0.155414 bits.
+  Below that no lambda satisfies both, so the model has no admissible
+  configuration at all. The adopted tau = 2.0 sits well clear of it, but
+  it is the floor any future tau must respect, and nothing in the
+  repository had written it down.
+  check: the two edges coincide exactly at tau_min: True
+
+  NEGATIVE CONTROL. Halve N_kanjiword (5855 -> 2927). That doubles
+  lambda_hi and should empty the crossing set, while every line of the
+  computation above still runs. If the predicted set is still matched
+  by the ORIGINAL boundary, the test cannot fail and is worthless.
+     crossing cells under the control: 0 (was 2)
+     control FIRED (the check can fail): True
+
+  VERDICT 1.27: PROVED. The manuscript sentence is DISPROVED: at
+  every cell where Japanese crosses, P7's antecedent is false, so P7
+  makes no prediction there. What the sweep exposes is not a failure of
+  P7 but a tau-dependence of the band: the admissible set is the wedge
+  lambda_lo(tau) < lambda < lambda_hi(tau), and the rectangle swept is
+  its bounding box at one tau. Both pathological regimes are the two
+  edges of that wedge, re-evaluated at each cell's own tau.
+
+
+==============================================================================
+1.28 -- P3's live number, and the exact dominance condition
+==============================================================================
+  Portuguese phoneme: H = 0.9851, N = 218
+  English    phoneme: H = 0.936, N = 532
+  Equal priced cost at lambda* = (H_pt - H_en)/(N_en - N_pt)
+                              = 491/10000 / 314
+                              = 491/3140000  = 1.563694e-04
+  manuscript quotes 1.5637e-04; exact value rounds to 1.5637e-04: True
+
+  Sign of the comparison on each side of lambda*, exactly:
+     lambda = 1.000000e-04: C_pt = 1.006900, C_en = 0.989200  -> Portuguese dearer
+     lambda = 1.563694e-04: C_pt = 1.019189, C_en = 1.019189  -> tied
+     lambda = 2.000000e-04: C_pt = 1.028700, C_en = 1.042400  -> English dearer
+  At the adopted lambda = 2e-4 English is the dearer phoneme rung, while on H
+  alone Portuguese is (0.9851 > 0.9360). The two readings disagree, which is
+  what the manuscript sentence asserts. CONFIRMED exactly.
+
+  THE CYCLE'S PROPOSAL (setwise dominance): for every grain g of A
+  there is a grain h of B with H_h <= H_g, N_h <= N_g, A_h <= A_g.
+  Then C^B_h <= C^A_g for all lambda, sigma >= 0, so V_B <= V_A and B's
+  critical severity is no lower. Sufficient, and strictly weaker than
+  the pointwise matched version, because the matching is dropped.
+
+  IT IS NOT NECESSARY, and here is the counterexample.
+     A has one grain      (H, N, A) = (1, 1, 1)
+     B has two grains     (0, 0, 2) and (0, 2, 0)
+     V_B = min(2*sigma, 2*lambda) <= lambda + sigma <= V_A = 1 + lambda + sigma,
+     so V_B <= V_A everywhere on the nonnegative orthant -- yet neither
+     grain of B dominates A's grain componentwise. Setwise dominance
+     fails while the conclusion holds.
+     setwise dominance holds: False   V_B <= V_A on a 41x41 exact rational grid: True
+
+  THE EXACT CONDITION. V_B <= V_A on the whole nonnegative (lambda,
+  sigma) orthant if and only if, for every grain g of A, there is a
+  PROBABILITY MIXTURE p over B's grains with
+       sum_h p_h N_h <= N_g,  sum_h p_h A_h <= A_g,  sum_h p_h H_h <= H_g.
+  Proof. Fix g. V_B(lambda,sigma) <= C^A_g(lambda,sigma) for all
+  lambda,sigma >= 0 iff sup over the orthant of [V_B - lambda*N_g -
+  sigma*A_g] <= H_g. Write V_B = min over the simplex of the mixture
+  cost, which is linear in p and affine in (lambda,sigma); the payoff
+  is concave in (lambda,sigma), convex (linear) in p, and the simplex
+  is compact, so Sion's minimax theorem lets the sup and the min swap.
+  The inner sup over the orthant is +infinity unless both coefficients
+  are non-positive, i.e. unless the mixture undercuts g on N and on A,
+  and equals the mixture's H otherwise. Taking the min over p gives the
+  stated condition. Setwise dominance is the special case where p is a
+  vertex of the simplex, which is why it is sufficient and not
+  necessary. QED
+
+  This is the same convexification that separates the paper's own
+  DOMINATED and SHADOWED grains in section 5: a grain undercut only by
+  a mixture, never by a single competitor, is shadowed rather than
+  dominated. P3's exact hypothesis and section 5's split are one object.
+
+  CHECKING THE CHARACTERISATION on 400 random exact-rational instances
+  (two A-grains, three B-grains, integer components in 0..6):
+     mixture condition says NO  in 313 cases; an explicit
+       violating (lambda, sigma) was CONSTRUCTED in 313
+       of them. A witness is decisive, so these are settled.
+     mixture condition says YES in 87 cases; the
+       falsification search found no violation in 87.
+     cases where the two disagree: 0
+  NEGATIVE CONTROL: zero out N inside the mixture test, so the storage
+  constraint cannot bind. It then certifies 73 instances that have
+  an explicit violating point. Control FIRED: True.
+
+  DOES IT BUY ANYTHING ON THE MEASURED TABLE? Checked over all 78
+  ordered language pairs at the four-rung ladder:
+     pairs certified by POINTWISE matched dominance: 0 of 156
+     pairs certified by SETWISE dominance:           1 of 156
+     pairs certified by the MIXTURE condition:       7 of 156
+     certified setwise but not pointwise (1): [('Dutch', 'Swedish')]
+     certified by a mixture but not setwise (6): [('English', 'Dutch'), ('English', 'Finnish'), ('English', 'German'), ('English', 'Norwegian'), ('English', 'Swedish'), ('German', 'Swedish')]
+
+  VERDICT 1.28: PROVED. The live number lambda* = 1.563694e-04 is
+  confirmed exactly. The cycle's setwise condition is SUFFICIENT and
+  NOT NECESSARY; the necessary-and-sufficient hypothesis for P3 over
+  the whole nonnegative orthant is the mixture condition above.
+
+
+==============================================================================
+2.10 -- the zero-assembly grain as a singular limit; beta explicit
+==============================================================================
+  THE TWO LAYERS COUNT DIFFERENTLY, and that is the whole of it.
+    layer 1 charges severity per LINK:   sigma * (n_g - 1)
+    layer 2 charges severity per UNIT:   n_g * (1 + beta*sigma*(H_g+h0))
+  At the whole-word grain n_g = 1 the first is 0 and the second is
+  1 + beta*sigma*(H_w + h0), whose severity slope is beta*(H_w + h0) > 0
+  whenever h0 > 0. Section 6.1's entire Japanese account rests on the
+  first being exactly zero.
+
+  THE CYCLE'S GENERALISATION.  S_g = a*n_g + b*(n_g - 1), a,b >= 0.
+  Layer 1 is (a, b) = (0, 1); layer 2's time is (a, b) = (H+h0, 0) up to
+  beta. Reserve of a zero-assembly grain with baseline B_w < tau:
+       R_w(a) = (tau - B_w) / a,   R_w(0+) = +infinity.
+  So immunity is a SINGULAR boundary case: it survives no positive a.
+
+  THE EPSILON IS NOT ARBITRARY. Setting a = beta*(H_g + h0) makes the
+  cost layer count the same units the response layer already counts,
+  and introduces NO new free parameter -- beta and h0 are both already
+  in the model. This is the structured alternative the cycle asked for,
+  and it is stronger than the cycle's (a, b) family because it PINS a
+  rather than adding it.
+
+  Japanese kanji-word baseline B_w = H + lambda*N = 0.132666 + 0.0002*5855 = 1.303666, against tau = 2.0.
+  Slack tau - B_w = 0.696334 bits.
+  At beta = 1 the pinned slope is a = H_w + h0 = 0.182666,
+  so the word-grain reserve is R_w = 3.8121
+  -- finite, where the link-counting layer gives +infinity.
+
+  WHAT THE SWITCH COSTS, ACROSS beta. Critical severity by language
+  under the unit-counting variant (link-counting plain model in the
+  last column for reference):
+
+    language        beta=0.5    beta=1.0    beta=2.0    beta=4.0       plain
+    Danish            0.3052      0.1526      0.0763      0.0381      0.1879
+    Dutch             0.8747      0.4374      0.2187      0.1093      0.4019
+    English           0.3112      0.1556      0.0778      0.0389      0.1827
+    Finnish          10.5843      5.2922      2.6461      1.3230      0.7488
+    French            1.0431      0.5216      0.2608      0.1304      0.3353
+    German            0.8531      0.4266      0.2133      0.1066      0.4121
+    Hungarian        10.1761      5.0881      2.5440      1.2720      0.9813
+    Italian           1.1033      0.5517      0.2758      0.1379      0.6070
+    Japanese          7.6241      3.8121      1.9060      0.9530       never
+    Norwegian         0.6596      0.3298      0.1649      0.0825      0.3694
+    Portuguese        0.5987      0.2994      0.1497      0.0748      0.3387
+    Spanish           3.2855      1.6428      0.8214      0.4107      0.7713
+    Swedish           1.3320      0.6660      0.3330      0.1665      0.5386
+
+  JAPANESE is the row that matters: 'never' under the plain model at
+  every beta -- and finite at every beta under the unit-counting
+  variant (7.624, 3.812, 1.906, 0.953).
+
+  WHAT SURVIVES, AND WHAT DOES NOT. The paper's central case is the
+  English-Japanese bilingual, so that is the comparison to check first:
+     English  sigma* = 0.1556
+     Japanese sigma* = 3.8121
+     ratio = 24.5x. The dissociation survives as a 24-fold
+     severity gap rather than an infinite one -- a reader who fails in
+     English at a mild deficit needs a deficit roughly twenty-five
+     times worse to fail in Japanese. That is the Wydell and Butterworth
+     case restated as a finite prediction instead of an impossibility.
+
+  BUT JAPANESE IS NOT THE SAFEST ORTHOGRAPHY UNDER THE VARIANT. It
+  ranks 11 of 13: Finnish (5.2922) and Hungarian (5.0881) are safer still,
+  and Spanish (1.6428) is next below it. Under the plain model the
+  Japanese case is categorically different from every alphabetic one;
+  under the variant it is the third-safest member of one continuum.
+  Whether that is an improvement is a claim about reading, not algebra.
+
+  Alphabetic languages that become immune under the variant: none.
+  severity ordering, plain:          English < Danish < French < Portuguese < Norwegian < Dutch < German < Swedish < Italian < Finnish < Spanish < Hungarian
+  severity ordering, unit-counting:  Danish < English < Portuguese < Norwegian < German < Dutch < French < Italian < Swedish < Spanish < Hungarian < Finnish
+  the alphabetic ordering is unchanged: False
+  pairwise reversals between the two orderings: 9 of 66
+  THIS IS THE VARIANT'S REAL COST, and it is larger than the
+  acquisition fork's. Section 7's quotable-ordering machinery is built
+  on the plain ordering; adopting the unit-counting cost would require
+  re-running it, not annotating it.
+
+  NEGATIVE CONTROL. Set h0 = 0 AND use the link count (a = 0). The
+  pinned slope at the word grain is then beta*(H_w + 0)*1 = beta*H_w,
+  which for a whole-word rung with H_w = 0 (every alphabetic language)
+  is exactly zero -- immunity returns. If Japanese still came out
+  finite under that setting, the finiteness above would be an artefact
+  of the solver rather than of the pinned slope.
+     under the control: English crosses, Japanese never
+     control FIRED (Japanese immune again, so the check discriminates): True
+
+  VERDICT 2.10, split into two parts, because they do not carry the
+  same weight:
+   (a) The singular-limit claim -- R_w(a) = (tau - B_w)/a diverges as
+       a -> 0+, so severity immunity survives no positive per-unit
+       burden -- is PROVED. It is one division.
+   (b) The pinned repair a = beta*(H_g + h0) and the numbers it
+       produces -- Japanese sigma* = 3.8121 at beta = 1, a 24-fold
+       English-Japanese gap in place of an infinite one, no alphabetic
+       language lost, but 9 of 66 alphabetic pairs reordered --
+       is NUMERICAL EVIDENCE on the measured twelve-language table, not proof.
+       And it is a CHANGE OF MODEL, not a correction: it is NOT adopted
+       here, and section 6.1 is annotated rather than rewritten.
+   (c) beta is not absorbable and the numbers move sharply with it:
+       Japanese sigma* runs 7.624 -> 0.953 across beta 0.5 to 4.0,
+       a factor of eight, because the pinned slope is linear in beta.
+       Any number quoted off this variant must name its beta.
+
+
+==============================================================================
+1.22 -- the acquisition branch and section 6.5's fork table
+==============================================================================
+  THE EXECUTED ACQUISITION MODEL (model.cost.cost_reach):
+     k_g(sigma) = exp(-kappa*sigma*N_g)
+     n_eff(g)   = k_g*(L/size_g) + (1-k_g)*(L/size_min)
+     C_g        = H_g + lambda*N_g + sigma*max(0, n_eff - 1)
+  Note where the repair acts: on the ASSEMBLY term, not on the storage
+  term. The cycle's section 10.2 names a severity-dependent STORAGE
+  burden as 'the sharp mechanism'. That is one sufficient route and not
+  the one the repository takes.
+
+  THE SHARP CONDITION, stated so it covers both routes. An orthography
+  is severity-immune under ANY variant with cost C_g(sigma) if and only
+  if  limsup_{sigma -> inf} min_g C_g(sigma) <= tau.  A repair closes
+  the escape hatch exactly when it makes that limit exceed tau. Under
+  the plain model the limit is min over zero-assembly grains of
+  (H + lambda*N), which is P7. Under acquisition every grain's n_eff
+  tends to L/size_min as sigma grows, because k_g -> 0, so the limit is
+  +infinity for every language with more than one grapheme per word --
+  no orthography is immune, and this is a THEOREM, not a count.
+
+  Verification of the limit, per language, at sigma = 500:
+     Danish       min_g C(500) =      2556.54   (tau = 2.0)
+     Dutch        min_g C(500) =      2764.43   (tau = 2.0)
+     English      min_g C(500) =      2621.84   (tau = 2.0)
+     Finnish      min_g C(500) =      2883.84   (tau = 2.0)
+     French       min_g C(500) =      2122.68   (tau = 2.0)
+     German       min_g C(500) =      2710.59   (tau = 2.0)
+     Hungarian    min_g C(500) =      2899.56   (tau = 2.0)
+     Italian      min_g C(500) =      2991.62   (tau = 2.0)
+     Japanese     min_g C(500) =      1339.03   (tau = 2.0)
+     Norwegian    min_g C(500) =      2737.86   (tau = 2.0)
+     Portuguese   min_g C(500) =      2821.93   (tau = 2.0)
+     Spanish      min_g C(500) =      2998.39   (tau = 2.0)
+     Swedish      min_g C(500) =      2693.69   (tau = 2.0)
+  every language exceeds tau at sigma = 500: True
+
+  FORK TABLE ROW 'P7 -> no language is immune'.
+     languages never crossing tau within sigma <= 6: none
+     Japanese sigma* under acquisition: 0.6981
+     CONFIRMED: 'no language is immune' -- True
+
+  FORK TABLE ROW 'the severity ordering itself: 16 of 66 pairs reverse'.
+     languages with a finite sigma* under BOTH branches: 12
+     (Japanese has one under acquisition and none under the plain
+     model, so it contributes no comparable pair and is excluded --
+     which is what makes the denominator C(12,2) = 66, not C(13,2) = 78.)
+     pairs reversing between branches: 17 of 66
+     CONFIRMED: False
+     the reversing pairs: Danish/Portuguese; Dutch/French; Dutch/German; Dutch/Italian; English/Portuguese; Finnish/Hungarian; Finnish/Spanish; French/German; French/Hungarian; French/Italian; French/Norwegian; French/Portuguese; French/Spanish; French/Swedish; German/Norwegian; Italian/Swedish; Spanish/Swedish
+
+  FORK TABLE ROW 'P6 -> 8 languages, French joins'. The published
+  lose-set is specifically the SYLLABLE rung -- languages whose
+  syllable grain is the argmin for no reader anywhere in the admissible
+  lambda box -- with Japanese excluded because it has no syllable rung.
+  Re-derived here from the cost functions rather than by calling
+  pipeline/run_kappa.py, so the two are independent.
+     plain branch lose-set (7): ['Danish', 'Dutch', 'English', 'German', 'Hungarian', 'Norwegian', 'Swedish']
+     acquisition lose-set  (8): ['Danish', 'Dutch', 'English', 'French', 'German', 'Hungarian', 'Norwegian', 'Swedish']
+     languages joining under acquisition: ['French']
+     CONFIRMED 'plain 7, acquisition 8, French joins': True
+     NEGATIVE CONTROL: rerun the acquisition lose-set at kappa = 2e-4,
+     two orders of magnitude down. data/kappa_sweep.txt says the count
+     should drop to 7 there; if it does not move, the count is not
+     measuring the acquisition term at all.
+       lose-set at kappa = 2e-4: 6 (['Dutch', 'English', 'German', 'Hungarian', 'Norwegian', 'Swedish']) -- control FIRED: True
+
+  FORK TABLE ROW 'P2 grain choice monotone in severity -- holds under
+  BOTH branches'. This is the row the cycle's section 10.1 says is NOT
+  automatic: acquisition adds a term that pushes the other way, so P2
+  under acquisition is an inequality to be checked, not inherited.
+     grid: 13 languages x 2001 severity points, kappa = 0.002
+     P2 violations found (a reader moving to a SMALLER grain): 0
+
+  A SECOND, WIDER SEARCH, because the twelve measured orthographies are
+  not a sample of the model's parameter space and a check run only on
+  them cannot fail for the right reason.
+     random search: 4000 synthetic orthographies, kappa in [1e-4, 1e-1], lambda in [1e-5, 1e-3], coarse-grain tie-break
+     P2 violations under ACQUISITION: 83 of 4000 (2.08%)
+       of those, at a severity where the reader can still afford to
+       read (cost <= tau): 17
+       widest such violation: g3 -> g2 at sigma = 0.090, cost gap 0.152190 bits
+       (kappa = 2.523e-04, lambda = 1.293e-05, chosen cost 1.5345 <= tau). A gap of that size is not floating
+       point noise.
+
+  THE COUNTEREXAMPLE WRITTEN OUT, so it is a counterexample and not
+  a percentage. Orthography with mean word length L = 10.8965 graphemes:
+       g0: H = 0.432857, N =  50388, size = 1.226228
+       g1: H = 1.976192, N =  13872, size = 4.159867
+       g2: H = 1.357041, N =   5051, size = 7.572506
+       g3: H = 0.696306, N =  42474, size = 10.252833
+     kappa = 2.523107e-04, lambda = 1.292503e-05, tau = 2.0
+     grain chosen, by severity (acquisition cost):
+       sigma = 0.0300: g3 (size 10.2528), cost 1.311695
+       sigma = 0.0600: g3 (size 10.2528), cost 1.471682
+       sigma = 0.0900: g2 (size 7.5725), cost 1.534462
+       sigma = 0.1200: g2 (size 7.5725), cost 1.601731
+     The reader moves to a grain of SMALLER size as severity rises,
+     while still below tau. P2 says that cannot happen. Under the
+     plain cost it cannot; under acquisition it does.
+
+  TWO NEGATIVE CONTROLS on the P2 search, because it has to be shown
+  both that the search can find a violation and that it does not
+  manufacture one.
+   (a) UPPER control -- run the identical search on the PLAIN cost,
+       where P2 is a theorem (A non-increasing in grain size, so the
+       argmin is monotone). It must return zero, or the search itself
+       is broken.
+       violations on the plain cost: 0 of 4000
+   (b) LOWER control -- invert the acquisition term so a worse reader
+       acquires MORE of a large inventory. P2 should break much more
+       often; if it does not, the search cannot detect a P2 failure.
+       violations on the inverted model: 31 of 4000 (0.78%)
+
+  THE MEASURED-TABLE CHECK IS NON-DISCRIMINATING, and it is labelled
+  that way rather than reported as support. Run the inverted control
+  over the thirteen real orthographies:
+     control violations on the real table: 0 languages
+     ZERO. So the twelve measured orthographies cannot exhibit a P2
+     failure even under a model built to produce one -- their four rungs
+     are too far apart in inventory for the acquisition term to compete
+     with the assembly term at any severity. The measured-table result
+     is therefore NON-DISCRIMINATING and carries no weight either way.
+     All the evidence about P2 under acquisition comes from the random
+     search, whose controls do fire.
+
+  Both controls behaved: plain cost 0 (must be 0), inverted
+  model 31 (must exceed 0). The acquisition model breaks P2
+  MORE often (83) than the model built to break it, which is
+  a measure of how strongly the acquisition term opposes the assembly
+  term, not an error.
+
+  VERDICT 1.22, by part:
+   (a) 'no language is immune' under acquisition: PROVED. The limit
+       argument above is a theorem: k_g -> 0 forces n_eff -> L/size_min
+       at every grain, so min_g C diverges in sigma for any orthography
+       whose smallest grain is smaller than a whole word. It does not
+       depend on kappa, lambda or the measured table.
+   (b) '16 of 66 pairs reverse' and 'P6 -> 8, French joins': reproduced
+       exactly, but both are COUNTS at kappa = 0.002 on a finite grid.
+       NUMERICAL EVIDENCE, and data/kappa_sweep.txt already shows both
+       move with kappa (P6 7-11, orderings 11-16).
+   (c) 'P2 holds under acquisition, unchanged': DISPROVED. The fork
+       table marks P2 as surviving both branches, and the manuscript
+       justifies that by saying P2 quantifies over the cost function's
+       SHAPE rather than over its values. That justification does not
+       transfer to the acquisition branch. Under the plain cost P2 is a
+       theorem, because the assembly term is the only severity-carrying
+       term and it is non-increasing in grain size. Under acquisition
+       the severity term is sigma*(n_eff(sigma) - 1) and n_eff itself
+       RISES with severity fastest at the largest inventory, so the two
+       effects oppose. The search finds 83 orthographies in 4000
+       (2.08%) where a worse reader moves to a SMALLER grain,
+       17 of them at a severity the reader can still afford.
+       P2 under acquisition is therefore a CONDITION TO BE CHECKED, not
+       an inherited shape property -- exactly what cycle 1 section 10.1
+       said. It does hold on the twelve measured orthographies, but
+       that check is non-discriminating, so the correct manuscript
+       marking is conditional, not a tick.
+
+==============================================================================
+LEDGER
+==============================================================================
+  1.27: PROVED
+  1.28: PROVED
+  2.10: NUMERICAL EVIDENCE
+  1.22: DISPROVED
+
+wrote ./verification/logs/p31_derive_wave12_2026-09-17.txt

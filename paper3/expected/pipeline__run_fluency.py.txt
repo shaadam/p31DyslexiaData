@@ -1,0 +1,98 @@
+Does the cost model predict reading speed?
+==========================================================================
+
+Outcome: Seymour et al. (2003) Table 5, combined content/function
+familiar-word reading time, seconds per item, P1 rows.
+Languages (11): Danish, Dutch, English, Finnish, French, German, Italian, Norwegian, Portuguese, Spanish, Swedish
+
+Criteria fixed before this script was first run; see the docstring.
+  PASS: model rho > incumbent AND >= 0.6, at EVERY sigma.
+  FAIL: negative rho anywhere, or never beating the incumbent.
+  Length control: if length alone matches the model, INCONCLUSIVE.
+
+--------------------------------------------------------------------------
+The two things the model has to beat
+--------------------------------------------------------------------------
+  phoneme-grain H alone      rho = +0.409   (5.63 reports +0.409 on this set)
+  mean word length alone     rho = -0.491
+
+--------------------------------------------------------------------------
+The model: decode time at the grain the reader chooses
+--------------------------------------------------------------------------
+    sigma      rho   beats H   >= bar   grains chosen
+     0.05   -0.445        no       no   phoneme x11
+     0.10   -0.445        no       no   phoneme x10, syllable x1
+     0.15   +0.018        no       no   phoneme x9, syllable x2
+     0.20   no affordable grain for at least one language; not scored
+     0.30   no affordable grain for at least one language; not scored
+     0.40   no affordable grain for at least one language; not scored
+     0.50   no affordable grain for at least one language; not scored
+     0.60   no affordable grain for at least one language; not scored
+
+  Observed spread across languages: 7.34x (1.06 to 7.78 s/item).
+  Predicted spread at sigma 0.05: 1.33x
+  Predicted spread at sigma 0.10: 2.30x
+  Predicted spread at sigma 0.15: 2.43x
+
+  Permutation p at the strongest sigma (0.15, rho = +0.018): 0.4853
+  20,000 permutations, fixed seed, one-tailed for rho > 0.
+
+--------------------------------------------------------------------------
+VERDICT
+--------------------------------------------------------------------------
+  FAIL -- the model's rho is NEGATIVE somewhere on the sigma grid, so it predicts the wrong ordering for some reader
+
+--------------------------------------------------------------------------
+Does the verdict survive the lambda band? (rule 3)
+--------------------------------------------------------------------------
+  P7's admissible band is (5e-5, 3.19e-4) and 2e-4 is adopted.
+      lambda  s=0.05  s=0.10  s=0.15  s=0.20  s=0.30
+    5.00e-05  +0.309  +0.218  +0.236  -0.064  -0.100
+    6.00e-05  +0.509  +0.209  +0.236    n/a     n/a 
+    8.00e-05  -0.373  +0.355  +0.236    n/a     n/a 
+    1.00e-04  -0.655  +0.655  +0.364    n/a     n/a 
+    1.50e-04  -0.655  -0.164  +0.609    n/a     n/a 
+    2.00e-04  -0.445  -0.445  +0.018    n/a     n/a 
+    3.19e-04  -0.445  -0.145  +0.036    n/a     n/a 
+
+  Range of the model's rho across the band: -0.655 to +0.655.
+  The SIGN is not determined by the model. It is set by where lambda
+  and sigma sit inside a box the model treats as free, which is a
+  worse failure than a wrong sign: a wrong sign can be repaired by a
+  term, an undetermined one cannot be quoted at all.
+
+--------------------------------------------------------------------------
+The spread bound: what the model COULD express, at its most generous
+--------------------------------------------------------------------------
+  Rank is scale-free, so this asks a different question. Taking the
+  SLOWEST affordable grain in the slowest language against the FASTEST
+  affordable grain in the fastest -- a bound no actual grain choice can
+  beat -- how far apart can the model put two languages while ALL ELEVEN
+  remain readable?
+
+  Observed spread: 7.34x
+      lambda   max expressible
+    5.00e-05              7.78x
+    1.00e-04              3.99x
+    2.00e-04              3.75x
+    3.19e-04              3.51x
+
+  At every lambda strictly inside the band the model cannot reach the
+  observed spread even when granted every affordable grain. Only at the
+  band's floor does it get there, and the floor is the value P7 derives
+  as the point where an English reader could afford the whole lexicon.
+
+--------------------------------------------------------------------------
+What this does and does not settle
+--------------------------------------------------------------------------
+  It scores LAYER 2 against published behaviour for the first time, on
+  eleven orthographies. It says nothing about layer 1's threshold: these
+  are typical children at the end of Grade 1, not impaired readers, and
+  the outcome is speed rather than failure.
+  Ten of eleven H values are espeak-ng's, whose bias is language-specific
+  and two-directional. Portuguese and Danish are documented holes
+  and both sit at the deep end of this set.
+  Seymour's English-orthography group was recruited in Scotland and the
+  paper labels it Scottish P1. Prose must not call them English children.
+
+wrote ./data/fluency_test.txt

@@ -1,0 +1,67 @@
+{
+ "criteria": 468,
+ "determined": 278,
+ "undetermined_tie_at_cut": 190,
+ "determined_same_set_in_all_11_others": 12,
+ "determined_changes_in_at_least_one_other": 266,
+ "determined_changes_in_every_other": 203,
+ "orthography_pair_by_k_comparisons": 2574,
+ "pair_by_k_identical_by_lemma1": 139,
+ "pair_by_k_identical_by_no_reordering": 0,
+ "route_agreement_lemma1_vs_brute": "5148/5148",
+ "C1_self_identity_all_determined": true,
+ "C2_no_reordering_count_differs": true,
+ "C3_reversed_scores_identities_among_determined": 0,
+ "per_language_determined_and_changing": {
+  "Danish": [
+   9,
+   8
+  ],
+  "Dutch": [
+   20,
+   19
+  ],
+  "English": [
+   9,
+   8
+  ],
+  "Finnish": [
+   37,
+   36
+  ],
+  "French": [
+   16,
+   15
+  ],
+  "German": [
+   20,
+   19
+  ],
+  "Hungarian": [
+   39,
+   38
+  ],
+  "Italian": [
+   30,
+   29
+  ],
+  "Norwegian": [
+   18,
+   17
+  ],
+  "Portuguese": [
+   16,
+   15
+  ],
+  "Spanish": [
+   38,
+   37
+  ],
+  "Swedish": [
+   26,
+   25
+  ]
+ }
+}
+never-change criteria (orthography, k): [('Danish', 39), ('Dutch', 39), ('English', 39), ('Finnish', 39), ('French', 39), ('German', 39), ('Hungarian', 39), ('Italian', 39), ('Norwegian', 39), ('Portuguese', 39), ('Spanish', 39), ('Swedish', 39)]
+k values among identical pair-by-k comparisons: [20, 22, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]

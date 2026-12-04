@@ -1,0 +1,133 @@
+Ziegler et al. (2010) comparison
+==========================================================================
+Ziegler, J. C., Bertrand, D., Toth, D., Csepe, V., Reis, A., Faisca, L., Saine, N., Lyytinen, H., Vaessen, A., & Blomert, L. (2010). Orthographic depth and its impact on universal predictors of reading: A cross-language investigation. Psychological Science, 21(4), 551-559. DOI 10.1177/0956797610363406
+
+RETRODICTION. Their result is from 2010; this model is not. Nothing
+below is a prediction, and the ordering it reproduces was known before
+the model existed.
+
+Five languages, 1265 Grade 2 children:
+  fi  n= 166   onset H=0.00   our H(P|G)=0.0292
+  hu  n= 139   onset H=0.17   our H(P|G)=0.0465
+  nl  n= 597   onset H=0.23   our H(P|G)=0.5471
+  pt  n= 182   onset H=0.42   our H(P|G)=0.9851
+  fr  n= 181   onset H=0.46   our H(P|G)=0.4703
+
+Ziegler's own multilevel result, Table 3 p556 -- the row this project
+has been treating as its prediction. gamma_11 is the change in the
+phonological-awareness slope per unit of onset entropy:
+  reading_speed        gamma_11 = +0.445  p<=.05
+  reading_accuracy     gamma_11 = +0.689  p<=.05
+  decoding_speed       gamma_11 = +0.687  p<=.001
+  decoding_accuracy    gamma_11 = -0.351  ns
+  -- positive and significant for three outcomes out of four. The
+     decoding-accuracy reversal is in their published table and is not
+     discussed in their text. Any claim that the weight rises with
+     depth is a claim about three quarters of their own evidence.
+
+RAN, for contrast (gamma_21): not significant for any outcome.
+  reading_speed        gamma_21 = +0.091  ns
+  reading_accuracy     gamma_21 = +0.230  ns
+  decoding_speed       gamma_21 = +0.341  ns
+  decoding_accuracy    gamma_21 = +0.087  ns
+  -- this is the sourced fact that the RAN-advantage story, which this
+     project has leaned on, does not have from this dataset.
+
+--------------------------------------------------------------------------
+Rank agreement with the published PA weights
+--------------------------------------------------------------------------
+n = 5. The exact one-sided floor is 1/120 = 0.0083, and a small p IS
+attainable here -- two rows below come in under 0.05. What five points
+cannot give is resolution: at most two rungs of the p grid sit below
+0.05 and the third is 0.0667, so one swapped pair crosses the threshold.
+Read the pair counts.
+
+AND THE FOUR ROWS ARE NOT FOUR TESTS. Reading speed, reading accuracy,
+decoding speed and decoding accuracy come from the SAME five languages
+and the same 1,265 children. In Ziegler's Table 2 three of the four PA
+weight vectors are near-collinear (reading speed, reading accuracy and
+decoding speed, Pearson r 0.92 to 0.99 across the five languages); decoding
+accuracy departs from them (r 0.40 to 0.67). The four rows are not four
+independent tests, and agreement among them is not corroboration.
+
+  Ziegler's onset entropy (Borgwaldt et al. 2005 for four; Finnish from Ziegler et al.'s own corpus, their p. 553)
+    values: fi=0.0000  hu=0.1700  nl=0.2300  pt=0.4200  fr=0.4600
+    order (shallow->deep): fi < hu < nl < pt < fr
+    PA / reading_speed      rho=+0.800  exact p=0.0667 (floor 0.0083)  pairs concordant 8/10, discordant 2
+    PA / reading_accuracy   rho=+0.900  exact p=0.0417 (floor 0.0083)  pairs concordant 9/10, discordant 1
+    PA / decoding_speed     rho=+0.667  exact p=0.1333 (floor 0.0083)  pairs concordant 7/10, discordant 2
+    PA / decoding_accuracy  rho=+0.975  exact p=0.0167 (floor 0.0083)  pairs concordant 9/10, discordant 0
+
+  our H(P|G), phoneme grain, whole word
+    values: fi=0.0292  hu=0.0465  nl=0.5471  pt=0.9851  fr=0.4703
+    order (shallow->deep): fi < hu < fr < nl < pt
+    PA / reading_speed      rho=+0.700  exact p=0.1167 (floor 0.0083)  pairs concordant 8/10, discordant 2
+    PA / reading_accuracy   rho=+0.500  exact p=0.2250 (floor 0.0083)  pairs concordant 7/10, discordant 3
+    PA / decoding_speed     rho=+0.667  exact p=0.1333 (floor 0.0083)  pairs concordant 7/10, discordant 2
+    PA / decoding_accuracy  rho=+0.667  exact p=0.1333 (floor 0.0083)  pairs concordant 7/10, discordant 2
+
+  our H(P|G), syllable grain
+    values: fi=0.0388  hu=0.0168  nl=0.5274  pt=0.6991  fr=0.2675
+    order (shallow->deep): hu < fi < fr < nl < pt
+    PA / reading_speed      rho=+0.500  exact p=0.2250 (floor 0.0083)  pairs concordant 7/10, discordant 3
+    PA / reading_accuracy   rho=+0.300  exact p=0.3417 (floor 0.0083)  pairs concordant 6/10, discordant 4
+    PA / decoding_speed     rho=+0.410  exact p=0.2500 (floor 0.0083)  pairs concordant 6/10, discordant 3
+    PA / decoding_accuracy  rho=+0.667  exact p=0.1333 (floor 0.0083)  pairs concordant 7/10, discordant 2
+
+ALTERNATIVE COLUMN, NOT THE RESULT. Finnish with the espeak
+allophony stripped -- the correction identified from Lyytinen et al.
+(2015), quantified in data/report_fi.txt, and not adopted because
+only Finnish is sourced. Shown because this comparison bears on
+whether to adopt it, and hiding that would be worse than the risk of
+it being read as the headline.
+  our H(P|G) with Finnish set to 0.03
+    values: fi=0.0300  hu=0.0465  nl=0.5471  pt=0.9851  fr=0.4703
+    order (shallow->deep): fi < hu < fr < nl < pt
+    PA / reading_speed      rho=+0.700  exact p=0.1167 (floor 0.0083)  pairs concordant 8/10, discordant 2
+    PA / reading_accuracy   rho=+0.500  exact p=0.2250 (floor 0.0083)  pairs concordant 7/10, discordant 3
+    PA / decoding_speed     rho=+0.667  exact p=0.1333 (floor 0.0083)  pairs concordant 7/10, discordant 2
+    PA / decoding_accuracy  rho=+0.667  exact p=0.1333 (floor 0.0083)  pairs concordant 7/10, discordant 2
+
+--------------------------------------------------------------------------
+Is the deficit one language, or the approach
+--------------------------------------------------------------------------
+Leave-one-out on rho, PA / reading accuracy. If some single removal
+brought our measure level with onset entropy, the deficit would be one
+bad measurement. The gap column is computed, not asserted -- the first
+version of this block asserted Portuguese closed the gap and the numbers
+printed directly underneath said it widened it.
+
+  all five     ours rho=+0.500   onset rho=+0.900   ours - onset = -0.400
+  drop fi      ours rho=+0.000   onset rho=+0.800   ours - onset = -0.800
+  drop hu      ours rho=+0.400   onset rho=+1.000   ours - onset = -0.600
+  drop nl      ours rho=+0.800   onset rho=+1.000   ours - onset = -0.200
+  drop pt      ours rho=+0.400   onset rho=+0.800   ours - onset = -0.400
+  drop fr      ours rho=+0.800   onset rho=+0.800   ours - onset = +0.000
+
+  Some removal reaches parity (best: drop fr, gap +0.000).
+
+Separately, and NOT the explanation for the above. Our Portuguese H
+(0.9851) exceeds our English H (0.9360), which contradicts every
+published ordering of these two orthographies and is a falsification-test
+failure in its own right. data/report_pt.txt shows the three largest
+contributors are <E>, <O> and <A>, carrying European Portuguese's
+PREDICTABLE unstressed reduction -- /e/~/ɨ/, /o/~/ʊ/, /a/~/ɐ/. espeak-ng
+notates the reduction; a reader never has to resolve it. Same artefact as
+the Finnish one documented in pipeline/corpora.py, an order of magnitude
+larger, and this time in the direction that breaks the ordering rather
+than flattering it.
+
+Onset entropy is structurally immune: word-INITIAL letters sit mostly in
+stressed syllables, so it never sees the reduction. Looking at less of the
+word is why their number survives -- which is an argument against the
+premise of our measure, not for it.
+
+--------------------------------------------------------------------------
+What the comparison cannot do
+--------------------------------------------------------------------------
+Ziegler et al. explain the modulation by reciprocal causation: a
+transparent orthography teaches phonemes, phonological awareness
+homogenises, and its correlation with reading shrinks. That account
+predicts the same ordering as this model does. Nothing computed here
+separates them, and a paper that presented this as support without
+saying so would be overclaiming.

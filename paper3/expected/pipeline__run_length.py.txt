@@ -1,0 +1,115 @@
+Word-length effects and the ambiguity mode
+==========================================================================
+
+Section 7 items 5 and 6, run as one test because they are one test:
+the model's word-length prediction IS the discriminator between the two
+ambiguity modes. See this file's docstring for the derivation, the fence
+against over-reading it, and the one contamination in the
+pre-registration.
+
+Data: lexops.rda (https://raw.githubusercontent.com/JackEdTaylor/lexopsdata/master/data/lexops.rda)
+  joined words with a frequency value: 47,053
+  of which monosyllabic: 7,940
+
+--------------------------------------------------------------------------
+PRIMARY: rt ~ zipf + letters + mean_H + chunks*mean_H   (ELP)
+--------------------------------------------------------------------------
+  n = 31,513   R^2 = 0.4661
+  mean_H          (per_unit shape)      +1.390 +/- 4.267
+  chunks * mean_H (per_word shape)      +6.651 +/- 0.510
+  corr(mean_H, chunks*mean_H) = 0.691 (pre-registered ceiling 0.95)
+
+  VERDICT: per_word -- only the per-unit-read term survives its own SE
+
+--------------------------------------------------------------------------
+SECONDARY: the two arms separately, under the ratio bar
+--------------------------------------------------------------------------
+  baseline (zipf + letters)     R^2 = 0.4538
+  + mean_H          per_unit    delta = 0.0094   coef = +49.736
+  + chunks * mean_H per_word    delta = 0.0123   coef = +6.796
+
+  VERDICT: INCONCLUSIVE -- neither arm reaches 1.5x the other (per_unit 0.0094, per_word 0.0123)
+
+--------------------------------------------------------------------------
+ROBUSTNESS (all three pre-registered; disagreement is reported)
+--------------------------------------------------------------------------
+  check                            joint                    two-arm          corr
+  R1 monosyllables only, ELP rt    per_unit                 INCONCLUSIVE     0.739
+  R2 BLP rt instead of ELP         per_unit                 per_unit         0.706
+  R3 ELP accuracy, sign flipped    INCONCLUSIVE             INCONCLUSIVE     0.688
+
+  PRIMARY (joint): UNSTABLE -- not one check reproduces per_word.
+  Under the pre-registration that does not settle the mode.
+  SECONDARY (two-arm) is INCONCLUSIVE, so there is nothing for these to be
+  stable ABOUT. They are reported because the pre-registration
+  said they would be.
+
+  An interaction with length is identified by VARIATION in length, and
+  R1 removes most of it: sd(chunks) = 2.25 over all words,
+  0.93 over monosyllables (0.41x). That is a
+  power argument, it was not pre-registered, and it does not convert a
+  failed check into a passed one. It is here so the failure is legible.
+
+--------------------------------------------------------------------------
+CONFOUND PROBE -- NOT PRE-REGISTERED, added after seeing the primary
+--------------------------------------------------------------------------
+  chunks * mean_H is a product, and only one factor is ambiguity. The
+  baseline controls length in LETTERS, not in chunks, and run_lexicon's
+  exploratory block already puts chunk count on its own at delta R^2 =
+  0.0050. So the per_word term could be winning as a chunk-count proxy
+  rather than as an ambiguity-by-length interaction. Putting chunks in
+  the baseline is the test of that, and it is the single number most
+  able to overturn the primary -- which is why it is here and labelled,
+  rather than left for a reviewer.
+
+  n = 31,513   baseline now zipf + letters + CHUNKS
+  mean_H          (per_unit shape)     -32.384 +/- 5.958
+  chunks * mean_H (per_word shape)     +13.675 +/- 1.005
+
+  mean_H turns NEGATIVE here, and that is a suppression effect, not
+  evidence that ambiguous words are read faster. Its two neighbours
+  in the design contain it as a factor; a partialled coefficient
+  under that much shared variance does not carry the sign the
+  pre-registration attaches to a predictor standing on its own. The
+  wrong-sign FAILURE rule applies to the two arms fitted separately,
+  where it means what it says, and it is not invoked here.
+
+  With chunk count controlled: per_word -- only the per-unit-read term survives its own SE
+  This agrees with the primary (per_word): the interaction is not
+  chunk count wearing an ambiguity label.
+
+--------------------------------------------------------------------------
+EXPLORATORY (pre-registered as such; NOT a test)
+--------------------------------------------------------------------------
+  Layer 2: accuracy = (1 - eps)^n_links, so LOG accuracy is linear in the
+  link count and raw accuracy is not. If the model's shape is right, the
+  log fit should be the better one.
+
+  n = 31,627
+  accuracy      ~ zipf + chunks   R^2 = 0.2287
+  log(accuracy) ~ zipf + chunks   R^2 = 0.1789
+  The raw fit is better. R^2 across different outcome scalings
+  is not directly comparable, so this is a hint about shape and
+  nothing more -- which is why it is exploratory.
+
+--------------------------------------------------------------------------
+What this does and does not settle
+--------------------------------------------------------------------------
+  The ambiguity mode is defined on LAYER 1's cost function, which chooses
+  a grain. Skilled adult lexical decision cannot test that. What is
+  tested is the structural assumption layer 2 shares with it -- whether
+  ambiguity is charged once per word or once per unit read.
+
+  Section 7 item 6 asked for word-length effects. The length MAIN effect
+  is in the baseline of every model above, because it has to be; what
+  this file measures is the part of the model's prediction that is not
+  already in the literature -- whether the length slope steepens with
+  ambiguity.
+
+  n = 1 language. Whatever this says, it says about English.
+
+  HEADLINE: primary per_word, secondary INCONCLUSIVE, 0/3 robustness checks agreeing with the primary.
+  The pre-registered conditions for settling the mode are NOT met, so
+  section 7 item 5 stays open and AMBIGUITY_DEFAULT does not move.
+
+wrote data/length_test.txt

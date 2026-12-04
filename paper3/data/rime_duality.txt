@@ -1,0 +1,197 @@
+Section 5's classification (used / box-excluded / shadowed / dominated) with the
+onset-rime rung added, beside the published ladder. Row an internal note.
+
+    python3 pipeline/run_rime.py          first (writes data/rime_grain.tsv)
+    python3 pipeline/run_rime_duality.py  writes data/rime_duality.txt
+
+Reuses pipeline/run_duality.classify unchanged: the only difference between the
+two runs is one extra Grain per language, built from data/rime_grain.tsv the way
+model/languages._grain_from_row builds every other computed rung. Nothing is
+written to entropy_table.tsv, so every tracked artefact keeps the ladder.
+
+Also reports, per language, where in the model box the rime rung is the argmin
+(share of a 61 x 41 grid, the grid the dominated_rung figure uses), and the
+same for the English rime rung at a 20,000-word subsample (the other languages'
+lexicon size), since N grows with lexicon size and English's list is 5.7x larger.
+
+H, N, A per rung (A = L / size - 1)
+------------------------------------
+  Danish
+    phoneme   H  0.9798  N    300  A  5.111
+    rime      H  0.8594  N   1408  A  3.782
+    syllable  H  0.9839  N   5367  A  1.635
+    morpheme  H  0.7244  N   6214  A  0.986
+    word      H  0.0000  N  40000  A  0.000
+  Dutch
+    phoneme   H  0.5471  N    151  A  5.528
+    rime      H  0.4125  N   1277  A  3.641
+    syllable  H  0.5274  N   6535  A  1.439
+    morpheme  H  0.4353  N   5574  A  1.120
+    word      H  0.0000  N  40000  A  0.000
+  English
+    phoneme   H  0.9360  N    532  A  5.242
+    rime      H  0.7870  N   4699  A  3.603
+    syllable  H  1.1034  N  27162  A  1.431
+    morpheme  H  0.9415  N  20224  A  1.166
+    word      H  0.0000  N  40000  A  0.000
+  Finnish
+    phoneme   H  0.0292  N     68  A  5.768
+    rime      H  0.0301  N    587  A  4.601
+    syllable  H  0.0388  N   2889  A  1.944
+    morpheme  H  0.0402  N   5856  A  1.053
+    word      H  0.0000  N  40000  A  0.000
+  French
+    phoneme   H  0.4703  N    533  A  4.244
+    rime      H  0.3331  N   2389  A  3.148
+    syllable  H  0.2675  N   8705  A  1.214
+    morpheme  H  0.4402  N   9656  A  0.811
+    word      H  0.0000  N  40000  A  0.000
+  German
+    phoneme   H  0.6044  N    174  A  5.420
+    rime      H  0.4379  N   1491  A  3.637
+    syllable  H  0.5104  N   6252  A  1.455
+    morpheme  H  0.4668  N   5296  A  1.150
+    word      H  0.0000  N  40000  A  0.000
+  Hungarian
+    phoneme   H  0.0465  N     87  A  5.799
+    rime      H  0.0165  N   1081  A  4.225
+    syllable  H  0.0168  N   5227  A  1.763
+    morpheme  H  0.0496  N   4512  A  1.068
+    word      H  0.0000  N  40000  A  0.000
+  Italian
+    phoneme   H  0.4318  N    182  A  5.982
+    rime      H  0.3750  N    771  A  4.909
+    syllable  H  0.5104  N   2690  A  2.127
+    morpheme  H  0.5542  N   3533  A  1.218
+    word      H  0.0000  N  40000  A  0.000
+  Norwegian
+    phoneme   H  0.5993  N     71  A  5.474
+    rime      H  0.5594  N   1022  A  3.708
+    syllable  H  0.7854  N   5245  A  1.491
+    morpheme  H  0.5964  N   5082  A  1.048
+    word      H  0.0000  N  40000  A  0.000
+  Portuguese
+    phoneme   H  0.9851  N    218  A  5.642
+    rime      H  0.5543  N    864  A  4.542
+    syllable  H  0.6991  N   3186  A  1.960
+    morpheme  H  0.8087  N   5233  A  1.090
+    word      H  0.0000  N  40000  A  0.000
+  Spanish
+    phoneme   H  0.3233  N     97  A  5.996
+    rime      H  0.2257  N    715  A  4.553
+    syllable  H  0.2491  N   2965  A  1.953
+    morpheme  H  0.2006  N   4582  A  1.145
+    word      H  0.0000  N  40000  A  0.000
+  Swedish
+    phoneme   H  0.4171  N     94  A  5.387
+    rime      H  0.4569  N   1108  A  3.679
+    syllable  H  0.5782  N   5714  A  1.475
+    morpheme  H  0.3668  N   5302  A  1.063
+    word      H  0.0000  N  40000  A  0.000
+
+VERDICTS, ladder -> ladder + rime
+----------------------------------
+  Danish      phoneme   used         -> used        
+  Danish      rime      (new rung)   -> used           <-- CHANGED
+  Danish      syllable  shadowed     -> shadowed    
+  Danish      morpheme  used         -> used        
+  Danish      word      used         -> used        
+  Dutch       phoneme   used         -> used        
+  Dutch       rime      (new rung)   -> used           <-- CHANGED
+  Dutch       syllable  dominated    -> dominated    dominated by morpheme
+  Dutch       morpheme  used         -> used        
+  Dutch       word      used         -> used        
+  English     phoneme   used         -> used        
+  English     rime      (new rung)   -> used           <-- CHANGED
+  English     syllable  dominated    -> dominated    dominated by morpheme
+  English     morpheme  used         -> used        
+  English     word      used         -> used        
+  Finnish     phoneme   used         -> used        
+  Finnish     rime      (new rung)   -> used           <-- CHANGED
+  Finnish     syllable  used         -> used        
+  Finnish     morpheme  used         -> used        
+  Finnish     word      used         -> used        
+  French      phoneme   used         -> used        
+  French      rime      (new rung)   -> used           <-- CHANGED
+  French      syllable  used         -> used        
+  French      morpheme  used         -> used        
+  French      word      used         -> used        
+  German      phoneme   used         -> used        
+  German      rime      (new rung)   -> used           <-- CHANGED
+  German      syllable  dominated    -> dominated    dominated by morpheme
+  German      morpheme  used         -> used        
+  German      word      used         -> used        
+  Hungarian   phoneme   used         -> used        
+  Hungarian   rime      (new rung)   -> used           <-- CHANGED
+  Hungarian   syllable  box-excluded -> box-excluded
+  Hungarian   morpheme  used         -> used        
+  Hungarian   word      used         -> used        
+  Italian     phoneme   used         -> used        
+  Italian     rime      (new rung)   -> used           <-- CHANGED
+  Italian     syllable  used         -> used        
+  Italian     morpheme  used         -> used        
+  Italian     word      used         -> used        
+  Norwegian   phoneme   used         -> used        
+  Norwegian   rime      (new rung)   -> used           <-- CHANGED
+  Norwegian   syllable  dominated    -> dominated    dominated by morpheme
+  Norwegian   morpheme  used         -> used        
+  Norwegian   word      used         -> used        
+  Portuguese  phoneme   used         -> box-excluded   <-- CHANGED
+  Portuguese  rime      (new rung)   -> used           <-- CHANGED
+  Portuguese  syllable  used         -> used        
+  Portuguese  morpheme  used         -> used        
+  Portuguese  word      used         -> used        
+  Spanish     phoneme   used         -> used        
+  Spanish     rime      (new rung)   -> used           <-- CHANGED
+  Spanish     syllable  used         -> used        
+  Spanish     morpheme  used         -> used        
+  Spanish     word      used         -> used        
+  Swedish     phoneme   used         -> used        
+  Swedish     rime      (new rung)   -> used           <-- CHANGED
+  Swedish     syllable  dominated    -> dominated    dominated by morpheme
+  Swedish     morpheme  used         -> used        
+  Swedish     word      used         -> used        
+
+never selected, ladder (7): Danish/syllable, Dutch/syllable, English/syllable, German/syllable, Hungarian/syllable, Norwegian/syllable, Swedish/syllable
+never selected, ladder + rime (8): Danish/syllable, Dutch/syllable, English/syllable, German/syllable, Hungarian/syllable, Norwegian/syllable, Portuguese/phoneme, Swedish/syllable
+existing-rung verdicts that moved: Portuguese/phoneme: used -> box-excluded
+
+share of the model box (61 x 41 grid) where the rime rung is argmin
+------------------------------------------------------------------
+  Danish      0.070   syllable 0.000
+  Dutch       0.099   syllable 0.000
+  English     0.282   syllable 0.000
+  Finnish     0.026   syllable 0.146
+  French      0.131   syllable 0.134
+  German      0.088   syllable 0.000
+  Hungarian   0.040   syllable 0.000
+  Italian     0.050   syllable 0.014
+  Norwegian   0.071   syllable 0.000
+  Portuguese  0.088   syllable 0.116
+  Spanish     0.057   syllable 0.039
+  Swedish     0.035   syllable 0.000
+
+English rime rung at a 20,000-word subsample (5 seeds)
+------------------------------------------------------
+  seed 0: H 0.7706 N  2481  verdicts {'phoneme': 'used', 'rime': 'used', 'syllable': 'dominated', 'morpheme': 'used', 'word': 'used'}
+  seed 1: H 0.7668 N  2442  verdicts {'phoneme': 'used', 'rime': 'used', 'syllable': 'dominated', 'morpheme': 'used', 'word': 'used'}
+  seed 2: H 0.7669 N  2521  verdicts {'phoneme': 'used', 'rime': 'used', 'syllable': 'dominated', 'morpheme': 'used', 'word': 'used'}
+  seed 3: H 0.7706 N  2466  verdicts {'phoneme': 'used', 'rime': 'used', 'syllable': 'dominated', 'morpheme': 'used', 'word': 'used'}
+  seed 4: H 0.7684 N  2416  verdicts {'phoneme': 'used', 'rime': 'used', 'syllable': 'dominated', 'morpheme': 'used', 'word': 'used'}
+
+DENSE FRONTIER: verdicts that differ with the rime rung added
+-------------------------------------------------------------
+  Danish      rime       (new rung) -> used
+  Dutch       rime       (new rung) -> used
+  English     rime       (new rung) -> used
+  Finnish     rime       (new rung) -> box-excluded
+  French      rime       (new rung) -> used
+  German      rime       (new rung) -> used
+  Hungarian   rime       (new rung) -> used
+  Italian     rime       (new rung) -> used
+  Norwegian   rime       (new rung) -> used
+  Portuguese  phoneme    used -> box-excluded
+  Portuguese  rime       (new rung) -> used
+  Portuguese  syllable   used -> shadowed
+  Spanish     rime       (new rung) -> used
+  Swedish     rime       (new rung) -> used

@@ -1,0 +1,67 @@
+The Germanic prediction
+==========================================================================
+
+Predicted in the project notes and pre-registered in this file's docstring
+BEFORE the three languages were computed. Criteria are in the
+docstring; git log on this path shows whether they moved afterwards.
+
+  prediction: Danish, Swedish and Norwegian never use their syllable
+              rung, as English, German and Dutch do not, AND use their
+              morpheme rung instead.
+
+  language      syllable  morpheme   syllable rung
+  -- predicted
+  Danish            0.0%     13.7%   never used
+  Swedish           0.0%     15.2%   never used
+  Norwegian         0.0%     14.7%   never used
+  -- incumbent
+  English           0.0%      3.3%   never used
+  German            0.0%     14.9%   never used
+  Dutch             0.0%     14.8%   never used
+  -- control
+  Finnish           7.8%     11.5%   used
+  French            3.8%      8.0%   used
+  Hungarian         0.2%     18.3%   used
+  Italian           2.1%     15.2%   used
+  Portuguese        7.3%      9.2%   used
+  Spanish           5.1%     13.8%   used
+
+  VERDICT: PASS -- all three lose the syllable rung
+
+--------------------------------------------------------------------------
+Is the split a property of the lexicons or of one alpha?
+--------------------------------------------------------------------------
+  The verdict above is computed at the ADOPTED alpha = 1.0. Alpha
+  is Morfessor's own lambda, so a result that holds only there is
+  a result about a setting. Per alpha, the set that loses the
+  syllable rung:
+
+    alpha=0.4   English, Finnish, Hungarian                                    
+    alpha=0.6   Danish, English, Hungarian, Norwegian, Spanish, Swedish        
+    alpha=0.8   Danish, Dutch, English, German, Hungarian, Norwegian, Spanish, Swedish 
+    alpha=1.0   Danish, Dutch, English, German, Hungarian, Norwegian, Swedish  
+    alpha=1.5   (nobody)                                                       
+
+  The clean family split occurs at 0 of 5 alphas: [].
+
+  Per language, over the alphas where it HAS a morpheme rung:
+    English     4/4 alphas   0.4, 0.6, 0.8, 1.0
+    Hungarian   4/5 alphas   0.4, 0.6, 0.8, 1.0
+    Danish      3/5 alphas   0.6, 0.8, 1.0
+    Norwegian   3/5 alphas   0.6, 0.8, 1.0
+    Swedish     3/5 alphas   0.6, 0.8, 1.0
+    Dutch       2/5 alphas   0.8, 1.0
+    German      2/5 alphas   0.8, 1.0
+    Spanish     2/5 alphas   0.6, 0.8
+    Finnish     1/5 alphas   0.4
+
+  Loses it at every alpha it could: English.
+
+  So the family-level reading is NOT alpha-robust. It is exact
+  at one setting of somebody else's hyperparameter and ragged
+  either side: coarser and the split loses German and Dutch,
+  finer and it gains Spanish. What survives the whole band is
+  the narrower, older claim -- English, and English alone.
+  the project notes checked alpha-stability for English and did
+  not check it for the family claim built on top.
+

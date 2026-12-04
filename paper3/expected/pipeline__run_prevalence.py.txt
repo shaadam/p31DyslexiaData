@@ -1,0 +1,319 @@
+Cross-linguistic prevalence test
+==========================================================================
+
+One shared lognormal sigma distribution + 5 scored orthographies
+-> 5 predicted prevalence rates. Published rates are HAND-ENTERED
+literature values (see model/prevalence.py); everything else is
+computed from data/entropy_table.tsv.
+
+Caveats, all of which outrank the fit:
+  1. A MATCHING ordering is not evidence -- any monotone sigma
+     distribution reproduces whatever ordering sigma* already has.
+     A MISMATCHING ordering IS evidence against, because no choice of
+     mu, s, lambda or tau can repair it. Read caveat 1 one way only.
+  2. 5 rates, two fitted parameters (mu, s) at fixed lambda/tau/mode
+     -> 2 residual degrees of freedom. Let lambda and tau
+     move too and there are essentially none.
+  3. The rates are not measured the same way across countries. This
+     is no longer a suspicion -- it is sourced for Finnish, and it is
+     large enough to invalidate the comparison. See the criterion
+     section immediately below, which now outranks everything after it.
+
+Published rates used (hand-entered):
+  language      rate         range                       criterion  provenance
+  Finnish       9.0%     6.0-17.0%                         fluency  paper
+  English       7.3%     4.5-12.0%  comprehension + IQ discrepancy  paper
+  Italian       3.6%      3.1-8.5%  comprehension + IQ discrepancy  paper
+  Spanish       3.2%      3.2-8.6%    accuracy or speed percentile  paper
+  Japanese      1.0%      0.0-1.0%    teacher questionnaire report  paper
+
+  English: Lindgren, De Renzi & Richman (1985), 'Cross-National Comparisons of Developmental Dyslexia in Italy and the United States', Child Development 56(6):1404-1417, Table 1 p1411. US grade-5 sample, Cedar Rapids IA, N=1278. 7.3% is the Dyslexia-2 definition; the same table gives 12% (Dyslexia-1) and 4.5% (Dyslexia-3), which set the range. The table's fourth row, 16% 'poor readers', is the SAMPLING FRAME and not a criterion -- see the note above.
+  Finnish: Lyytinen, Erskine, Hamalainen, Torppa & Ronimus (2015), 'Dyslexia -- Early Identification and Prevention: Highlights from the Jyvaskyla Longitudinal Study of Dyslexia', Curr Dev Disord Rep 2(4):330-338, doi:10.1007/s40474-015-0067-1. 9% of non-risk JLD children met dyslexia criteria by end of grade 2 (p332). NOT a population sample -- see comment. A literature search (paper unread) puts the matched JLD figure at 9.8% for controls / 35.8% at-risk under a combined accuracy-or-fluency 10th-centile rule, and fluency-based Finnish rates at ~6-17% depending on cutoff severity; the range above reflects that, the point estimate stays at the figure actually read off a page.
+  Italian: Lindgren et al. (1985) Table 1 p1411, Modena grade-5 sample, N=448: 3.6% under Dyslexia-2, the definition matched to the English entry above. Barbiero et al. (2012), PLoS ONE 7(10):e48082, independently give 3.1-3.2% (95% CI 2.2-4.3) for N=1357 grade-4 children in Friuli Venezia Giulia using speed AND accuracy cutoffs on the DDE-2 battery -- a different criterion reaching a similar number.
+  Japanese: Makita, K. (1968), 'The rarity of reading disability in Japanese children', American Journal of Orthopsychiatry 38(4):599-614, Table 1 p601. N=9,195 primary-school children, metropolitan Tokyo, sampled randomly across urban and rural areas; 247 of 323 teachers (73%) replied. 89 children reported with reading difficulty = 0.98%. Falls by grade: 1.2%, 1.1%, 0.8%, 0.4% (grade 4+). Makita states the real rate was 'somewhat less than the figure of 0.98%' because some of the 89 were judged generally retarded, so the range is entered as an UPPER BOUND with zero at the bottom -- the point estimate is the ceiling, not the middle.
+  Spanish: Jimenez, Guzman, Rodriguez & Artiles (2009), 'Prevalencia de las dificultades especificas de aprendizaje: la dislexia en espanol', Anales de Psicologia 25(1):78-85. N=1050, Canary Islands. 3.2% dyslexic under the psychometric criterion (pseudoword accuracy <25th centile OR word/pseudoword reading time >=75th centile, with IQ>=75 exclusion). Teacher identification alone gives 27.9%, falling to 8.6% once the psychometric criterion is added.
+
+CRITERION MISMATCH -- read this before the fit
+--------------------------------------------------------------------------
+  accuracy or speed percentile Spanish
+  comprehension + IQ discrepancy English, Italian
+  fluency          Finnish
+  teacher questionnaire report Japanese
+
+  The rates being compared were not measured the same way.
+  Lyytinen et al. (2015) state that in a transparent orthography
+  reading accuracy 'soon hits ceiling', so dyslexia there is
+  identified by FLUENCY rather than accuracy. English rates are
+  accuracy-based. Finnish rates are fluency-based by construction.
+
+  This is not a caveat the model can absorb. It means the test
+  cannot discriminate in EITHER direction: a Finnish rate above
+  the model's prediction is equally consistent with 'transparency
+  does not protect readers' and with 'Finland counts a different
+  construct'. The overview previously offered the second reading
+  as the model's defence; sourced, it removes the test instead of
+  winning it.
+
+  The experiment that would settle it has now been part-answered,
+  from a literature search (search, papers unread -- treat as a lead):
+    * the JLD dropped accuracy measures ENTIRELY from grade 8,
+      because Finnish readers including dyslexic ones hit ceiling;
+      identification past that point is purely fluency-based
+    * an accuracy-only criterion in later grades identifies almost
+      nobody
+  So the prediction holds, and in the strong direction: Finnish
+  accuracy-based identification does not fall to Spanish/Italian
+  levels, it collapses toward zero.
+
+  Be careful what that is evidence FOR. It does not repair the
+  prevalence test. It supports LAYER 2, which says that when H is
+  near zero accuracy becomes nearly immune to sigma while decode
+  time does not. A ceiling effect on accuracy in the most
+  transparent alphabetic orthography, with speed deficits
+  persisting for years, is that claim observed -- and layer 2
+  derived it from the additive (H + h0) split rather than being
+  fitted to it.
+
+  Which is the real outcome of this driver: the best empirical
+  support the project has found is not the prevalence test, it is
+  the reason the prevalence test cannot be run.
+
+THE OBSERVED TARGET IS ITSELF A FREE PARAMETER
+--------------------------------------------------------------------------
+  Lindgren, De Renzi & Richman (1985), Child Development 56(6):1404-1417, Table 1 p1411
+  The only within-study cross-national comparison available: same
+  instruments, same design, same year, Modena (N=448) and Cedar Rapids
+  (N=1278). It does not report a prevalence. It reports four.
+
+  definition                                        Italy     US   US/IT
+  poor readers (Reading SS<85)                      16.0%  16.0%   1.00x
+  dyslexia 1 (SS<85, VIQ or PIQ>=90)                 8.5%  12.0%   1.41x
+  dyslexia 2 (SS<85, FSIQ>=85, 15pt discrepancy)     3.6%   7.3%   2.03x
+  dyslexia 3 (SS<85, FSIQ>=85, 2SE below predicted)   3.6%   4.5%   1.25x
+
+  model's predicted English/Italian ratio: 1.78x
+  observed English/Italian ratio: anywhere in [1.00x, 2.03x]
+
+  Read the first row again. Under the simplest definition -- how many
+  children read badly -- Italy and the United States are IDENTICAL,
+  16% and 16%. The cross-national difference this project exists to
+  explain appears only once an IQ-discrepancy criterion is layered on
+  top, and its size depends on which one is chosen.
+
+  So the quantity the model is being fitted to is not a measurement.
+  It is a measurement plus a definitional choice worth a factor of two,
+  made by the epidemiologist, on one set of children. the project notes
+  says a conclusion holding at only one lambda is not a conclusion;
+  the same applies on the data side, and had not been applied there.
+  The model's predicted ratio sits inside the observed interval, which
+  means only that the interval is too wide to say anything.
+
+The ordering test (independent of the fitted distribution)
+--------------------------------------------------------------------------
+  sigma* at lambda=0.0002, tau=2.0, per_unit:
+    English    0.183
+    Danish     0.188
+    French     0.335
+    Portuguese 0.339
+    Norwegian  0.369
+    Dutch      0.402
+    German     0.412
+    Swedish    0.539
+    Italian    0.607
+    Finnish    0.749
+    Spanish    0.771
+    Hungarian  0.981
+
+  predicted prevalence order: English > Italian > Finnish > Spanish
+  observed prevalence order:  Finnish > English > Italian > Spanish
+  match: False
+
+  THE ORDERING DOES NOT MATCH, and by caveat 1 that is real evidence
+  against the model as it stands. Worst-placed is Finnish, 2 rank(s) out:
+  predicted 3 of 4, observed 1. The model reads it as one
+  of the SAFEST orthographies and the rates make it one of the
+  worst affected.
+
+  That gap has NARROWED, and not because anything was tuned to
+  narrow it. Adding the morpheme rung raised every language's
+  sigma* by a different factor, and Finnish -- whose phoneme
+  grain is already nearly free -- gained least, so languages
+  that gained more moved past it. Finnish was last in the
+  predicted order before the rung and is not now. It is still
+  at the wrong end,
+  and one rank is not a rescue.
+
+  That gap widened when the Finnish entry was checked against its
+  source. It previously read 5.5%, recalled rather than sourced;
+  Lyytinen et al. (2015) supports 9%, and does so from the control
+  arm of a family-risk study screened to EXCLUDE familial risk --
+  so if anything 9% understates the population rate. Checking the
+  number moved it away from the model.
+
+  But see the criterion section above before scoring this against
+  the model. The same source establishes that Finnish identification
+  is fluency-based because accuracy is at ceiling, so the Finnish
+  9% and the English 8.5% are rates of different constructs. That
+  does not rescue the model -- it means this comparison cannot
+  score it either way. The honest verdict is that the test as
+  designed does not work, not that the model passed or failed it.
+
+Fit at the defaults (lambda=0.0002, tau=2.0, per_unit ambiguity)
+--------------------------------------------------------------------------
+  sigma ~ LogNormal(mu=-7.252, s=4.069);  median sigma = 0.0007
+  RMS log error 0.427;  3/4 predictions inside the published range
+  ** boundary solution: s@max -- search box was mu in (-10.0, 4.0), s in (0.02, 4.0).
+     A fit sitting on the edge of its box is not a converged fit.
+     It means the objective wanted to keep going in that direction,
+     and the number quoted is where the box stopped it.
+
+  language     sigma*  predicted  published  in range
+  English       0.183      8.62%      7.30%       yes
+  Italian       0.607      4.85%      3.60%       yes
+  Finnish       0.749      4.35%      9.00%        NO
+  Spanish       0.771      4.28%      3.20%       yes
+
+  NOTE: every sigma* below is computed on the named grain ladder.
+  data/bpe_test.txt section D5 shows what a denser sub-word competitor
+  set does to them: ten of twelve rise, and Finnish's rises past
+  Spanish's. Not adopted here; recorded so the ladder is visible as a
+  choice.
+
+  Spread -- the part of this test that is not free:
+    sigma* spread (max/min across languages):  5.37x
+    predicted prevalence spread:               2.29x
+    observed prevalence spread:                9.18x
+    The orthographies differ by a factor the reader distribution can
+    rescale but never reorder. s controls the rescaling: a narrow sigma
+    distribution turns the sigma* gaps into huge prevalence gaps, a wide
+    one compresses them toward 1x. So the fitted s is a readout of how
+    much compression the data demand, and it is large.
+
+  What the morpheme rung itself contributed:
+    language    sigma* now  without morph   change
+    Hungarian        0.981          0.532    1.84x
+    Spanish          0.771          0.593    1.30x
+    Finnish          0.749          0.712    1.05x
+    Italian          0.607          0.447    1.36x
+    Swedish          0.539          0.290    1.85x
+    German           0.412          0.251    1.64x
+    Dutch            0.402          0.257    1.56x
+    Norwegian        0.369          0.253    1.46x
+    Portuguese       0.339          0.339    1.00x
+    French           0.335          0.335    1.00x
+    Danish           0.188          0.188    1.00x
+    English          0.183          0.183    1.00x
+    sigma* spread 3.90x without the morpheme rung, 5.37x with it.
+    The rest of the movement in this file since it was last
+    regenerated is the parse fix, not the new rung.
+
+Leave-one-out: which language is the fit fighting?
+--------------------------------------------------------------------------
+  dropped         mu      s  RMSlogerr   spread  bnd
+  (none)       -7.25   4.07      0.427    2.29x  s@max
+  English      -7.05   4.00      0.482    2.27x  s@max
+  Italian      -7.05   4.07      0.451    2.24x  s@max
+  Spanish      -7.04   4.07      0.452    2.24x  s@max
+  Finnish      -6.90   3.58      0.013    2.69x  -
+
+  Dropping Finnish is what makes the fit converge inside the search
+  box; every other leave-one-out still rails against s@max. So the
+  boundary solution above is not a search artefact and not a
+  general misfit -- it is one language, and it is the same language
+  the ordering test flagged.
+
+  Even with that language removed the fitted s is around 3, meaning a
+  sigma distribution whose 84th centile is ~20x its median. Population
+  measures of phonological skill are not distributed anything like
+  that. So the model reproduces the observed prevalence rates only by
+  assuming a severity distribution far broader than the phonological
+  measures it is supposed to describe. That is a quantitative,
+  checkable strain on the model and it is independent of the Finnish
+  problem.
+
+Sweep over the free parameters
+--------------------------------------------------------------------------
+Rule 3: a conclusion that holds at one lambda is not a conclusion.
+'bnd' flags fits that stopped at the edge of the search box rather than
+converging inside it; those rows are not fits and are not counted.
+
+  mode         lambda   tau      mu      s  RMSlogerr   range   spread  bnd
+  per_unit      2e-05   1.5 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      2e-05   2.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      2e-05   3.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      2e-05   4.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      5e-05   1.5  -7.16  4.07      0.537     3/4    3.16x  s@max
+  per_unit      5e-05   2.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      5e-05   3.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      5e-05   4.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      1e-04   1.5  -7.40  4.07      0.512     3/4    2.97x  s@max
+  per_unit      1e-04   2.0  -6.86  4.07      0.481     3/4    2.60x  s@max
+  per_unit      1e-04   3.0  -6.16  4.00      0.465     3/4    2.42x  s@max
+  per_unit      1e-04   4.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_unit      2e-04   1.5  -8.01  4.07      0.519     3/4    2.45x  s@max
+  per_unit      2e-04   2.0  -7.25  4.07      0.427     3/4    2.29x  s@max
+  per_unit      2e-04   3.0  -6.46  4.07      0.435     3/4    2.22x  s@max
+  per_unit      2e-04   4.0  -5.91  4.00      0.439     3/4    2.22x  s@max
+  per_unit      4e-04   1.5  -8.45  4.07      0.472     3/4    1.91x  s@max
+  per_unit      4e-04   2.0  -7.80  4.00      0.493     3/4    1.61x  s@max
+  per_unit      4e-04   3.0  -6.84  4.00      0.420     3/4    1.75x  s@max
+  per_unit      4e-04   4.0  -6.36  4.07      0.382     3/4    1.90x  s@max
+  per_unit      8e-04   1.5  -8.66  4.07      0.526     3/4    2.91x  s@max
+  per_unit      8e-04   2.0  -8.07  4.07      0.457     3/4    1.64x  s@max
+  per_unit      8e-04   3.0  -7.49  4.07      0.453     3/4    1.27x  s@max
+  per_unit      8e-04   4.0  -6.90  4.00      0.463     3/4    1.30x  s@max
+  per_word      2e-05   1.5 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      2e-05   2.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      2e-05   3.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      2e-05   4.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      5e-05   1.5  -7.49  4.07      1.523     1/4   32.11x  s@max
+  per_word      5e-05   2.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      5e-05   3.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      5e-05   4.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      1e-04   1.5  -6.85  4.00      2.160     1/4   21.56x  s@max
+  per_word      1e-04   2.0  -7.03  4.07      1.431     2/4   27.90x  s@max
+  per_word      1e-04   3.0  -6.16  4.00      1.397     2/4   24.71x  s@max
+  per_word      1e-04   4.0 -10.00  0.02     10.877     0/4      --   mu@min,s@min
+  per_word      2e-04   1.5  -7.88  4.07      2.189     1/4   24.90x  s@max
+  per_word      2e-04   2.0  -7.84  4.07      1.519     1/4   35.58x  s@max
+  per_word      2e-04   3.0  -6.54  4.07      1.395     2/4   25.59x  s@max
+  per_word      2e-04   4.0  -5.91  4.00      1.386     2/4   24.16x  s@max
+  per_word      4e-04   1.5  -5.84  3.23      2.727     1/4   11.11x  -
+  per_word      4e-04   2.0  -8.33  4.07      2.245     0/4   28.21x  s@max
+  per_word      4e-04   3.0  -7.35  4.07      1.422     2/4   28.55x  s@max
+  per_word      4e-04   4.0  -6.39  4.00      1.377     2/4   25.71x  s@max
+  per_word      8e-04   1.5  -6.23  3.51      2.727     1/4   11.11x  -
+  per_word      8e-04   2.0  -4.91  2.77      2.727     1/4   11.11x  -
+  per_word      8e-04   3.0  -7.86  4.07      2.205     1/4   24.96x  s@max
+  per_word      8e-04   4.0  -7.67  4.07      1.466     2/4   30.03x  s@max
+
+  3 of 48 settings produced a fit inside the search box
+  0 of those put ALL 5 predictions inside their published ranges
+  best converged fit: per_word, lambda=0.0004, tau=1.5, RMS log error 2.727, 1/4 in range
+  per_unit  no converged fit anywhere in the sweep
+  per_word  best RMS log error 2.727 over 3 converged settings, predicted spread 11.1x-11.1x
+
+Reading. Two things this sweep decides and one it does not:
+  * per_word ambiguity fits markedly worse than per_unit everywhere it
+    converges. The dimensional tidy-up flagged in cost.py is the
+    variant the prevalence data likes LESS, which is worth knowing
+    before anyone adopts it on aesthetic grounds.
+  * The admissible region is small, so the test does have bite -- but
+    what it bites is the Finnish rate, and it bites in the direction of
+    the ordering failure above, not in favour of a tidy fit.
+  * It does not decide lambda or tau. Nothing here should be quoted as
+    a calibration of either.
+
+--------------------------------------------------------------------------
+PREDICTIONS THIS TEST DOES NOT SCORE
+--------------------------------------------------------------------------
+  Portuguese: sigma* = 0.3387, no published rate to score it against.
+  Danish: sigma* = 0.1879, no published rate to score it against.
+  German: sigma* = 0.4121, no published rate to score it against.
+  Norwegian: sigma* = 0.3694, no published rate to score it against.
+  Dutch: sigma* = 0.4019, no published rate to score it against.
+  French: sigma* = 0.3353, no published rate to score it against.
+  Swedish: sigma* = 0.5386, no published rate to score it against.
+  Hungarian: sigma* = 0.9813, no published rate to score it against.
+
+wrote ./data/prevalence_fit.txt
