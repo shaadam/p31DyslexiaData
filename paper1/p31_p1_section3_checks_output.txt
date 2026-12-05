@@ -1,0 +1,16 @@
+[PASS] full-sample z = 2.03, 2.76 (2.766), 0.84  | negative control: control fired
+    z = 2.030, 2.766, 0.838; control US dyslexia-1 rate 10%: 0.927
+[PASS] evaluated share 69%, none-met bound 8.3%  | negative control: control fired
+    shares 0.6912, 0.6860; 106/1278 = 8.29%
+[PASS] evaluated z = 1.96, 2.67, 0.80 at D = 0.69 x 1278  | negative control: control fired
+    z = 1.963, 2.672, 0.799; controls: D = 883 gives 1.955; a whole count of 40 for row 3 gives 0.827
+[PASS] evaluated 95% ratio intervals 0.996-2.02, 1.19-3.47, 0.71-2.23  | negative control: control fired
+    intervals 0.996-2.016, 1.189-3.473, 0.713-2.226; control D = 883: upper end 2.014
+[PASS] norm scatter about 4.0 pp separate, 3.4 pp overlapping, 1.7 pp counting alone  | negative control: control fired
+    separate norm 3.97 pp; overlapping norm 3.41 pp; binomial 1.73 pp; control fixed cutoff 1.73 pp
+[PASS] model ratios 1.37, 1.68, 1.21; model rates 36-66% of observed  | negative control: control fired
+    ratios 1.374, 1.677, 1.208; model/observed 0.363 to 0.656; control equal correlations: ratios 1
+[PASS] correlation difference z = 1.28  | negative control: control fired
+    z = 1.279; control .66: 1.177
+
+7 checks, 0 failing or non-discriminating

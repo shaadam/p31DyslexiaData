@@ -20,12 +20,19 @@ Repository: https://github.com/shaadam/p31DyslexiaData (this folder, paper1/).
 - `p31_p1_math_wolfram.wl` checks the beta-binomial variance and the tie-break identity of Lemma 4
   symbolically, with controls; `p31_p1_math_wolfram_output.txt` is its output.
 
+- `p31_p1_section3_checks.py` recomputes the numbers derived in section 3 from the rates and counts
+  Lindgren, De Renzi and Richman (1985) print: the z tests on all children and on the children
+  evaluated, the three 95% intervals, the scatter a 70-child norm adds (simulated, seed 1985), the
+  bivariate normal ratios, and the test of the two correlations. Each check has a negative control.
+  `p31_p1_section3_checks_output.txt` is its output.
+
 The rates in the table of section 3 are transcribed from Lindgren, De Renzi and Richman (1985,
-Table 1, p. 1411); no script recomputes them.
+Table 1, p. 1411), and no script recomputes them.
 
 ## Running
 
     python3 p31_p1_math_checks.py
+    python3 p31_p1_section3_checks.py
 
 Needs Python 3 with the mpmath and numpy packages; it ran in about 40 seconds on a 2026 laptop. The Wolfram file runs
 with `wolframscript -file p31_p1_math_wolfram.wl`.
