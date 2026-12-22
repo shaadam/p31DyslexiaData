@@ -1,0 +1,21 @@
+P1 exp(log_time) == latency on kept rows: True rows 23617
+P2 log-scale length betas 0.0928 0.0389 reproduce 0.0928 0.0389: True
+
+Raw latency per grade (covariate-adjusted, length in letters, shortest length 3):
+  grade 2: n  8,748  ms/letter    203.3   latency at shortest length   1867.3 ms   mean  2335.6 ms
+  grade 3: n  8,921  ms/letter     88.8   latency at shortest length   1477.1 ms   mean  1682.9 ms
+  grade 4: n  5,948  ms/letter     64.4   latency at shortest length   1322.6 ms   mean  1471.5 ms
+
+  m4 - m2 = -139.0 ms/letter;  m4/m2 = 0.317;  c4/c2 = 0.708;  R = 0.447;  Brinley slope (G4 item means on G2) 0.352, intercept +647.8 ms
+  bootstrap m4 - m2 (ms/letter)    mean -139.940  95% CI [-187.483, -88.024]
+  bootstrap R = (m4/m2)/(c4/c2)    mean +0.442  95% CI [+0.230, +0.617]
+  bootstrap Brinley slope          mean +0.352  95% CI [+0.303, +0.401]
+
+  raw length slope falls (CI of m4 - m2 below 0): True
+  length component shrinks more than general slowing (CI of R below 1): True
+
+N1 shuffled length: slopes [-12.3, 6.2, -8.6] near 0: True
+N2 pure general slowing: R = 1.000000000000, equals 1: True
+N3 length component cut by half: R = 0.500 < 0.75: FIRES
+
+ALL CONTROLS HOLD/FIRE

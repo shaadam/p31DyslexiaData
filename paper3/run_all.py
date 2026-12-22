@@ -1,7 +1,7 @@
 """Run every script behind the numbers of Paper 3 and check that they come out.
 
-    python3 run_all.py                    # the core run: no network, about 5 minutes
-    python3 run_all.py --with-downloads   # also the five checks that need third-party files
+    python3 run_all.py                    # the core run: no network, under 15 minutes
+    python3 run_all.py --with-downloads   # also the eight checks that need third-party files
     python3 run_all.py --record           # maintainer: record the expected outputs
 
 The core run executes each script in SCRIPTS from this folder, then checks three
@@ -55,15 +55,24 @@ SCRIPTS = [
     ("verification/p31_derive_wave12_2026-09-17.py", []),
     ("verification/p31_paper3_review_triage_2026-09-24.py", []),
     ("verification/p31_ordering_certificate_2026-09-25.py", []),
-    ("verification/p31_29a_p1_leftovers_verify_2026-11-28.py", []),
-    ("verification/p31_x4-cycles-repairs_2026-10-09/p31_x4_response_rederive.py", []),
+    ("verification/p31_mixture_example_2026-11-28.py", []),
+    ("verification/p31_coupling_rederive_2026-10-09/p31_response_rederive.py", []),
     ("verification/p31_p3_appendix_searches.py", []),
     ("verification/p31_rime_english_subsample.py", []),
-    ("verification/p31_02l_return-verify_2026-12-02/cert.py", ["{root}"]),
-    ("verification/p31_02l_return-verify_2026-12-02/p2ray.py", ["{root}"]),
-    ("verification/p31_02l_return-verify_2026-12-02/p2ray_control.py", ["{root}"]),
+    ("verification/p31_appendix_checks_2026-12-02/cert.py", ["{root}"]),
+    ("verification/p31_appendix_checks_2026-12-02/p2ray.py", ["{root}"]),
+    ("verification/p31_appendix_checks_2026-12-02/p2ray_control.py", ["{root}"]),
     ("analysis/p4-lemma1_2026-12-04a/p31_p4_lemma1_count.py", []),
     ("analysis/p4-lemma1_2026-12-04a/p31_p4_lemma1_matched.py", []),
+    ("verification/p31_paper3_appendix_tables_2026-12-04.py", []),
+    ("verification/p31_paper3_step_test_2026-12-18.py", []),
+    ("verification/p31_paper3_slope_vs_ziegler_2026-12-18.py", []),   # reads the line above's printed output
+    ("verification/p31_paper3_floor_slopes_2026-12-18.py", []),
+    ("verification/p31_paper3_c3_controls_2026-12-19/acquisition_monotone.py", []),
+    ("verification/p31_paper3_c3_controls_2026-12-19/alpha_count_control.py", []),
+    ("verification/p31_paper3_c3_controls_2026-12-19/hungarian_threshold.py", []),
+    ("verification/p31_paper3_c3_controls_2026-12-19/slope_sign_control.py", []),
+    ("verification/p31_paper3_supporting_numbers_2026-12-22.py", []),
 ]
 
 # Each needs a third-party file in data/raw/ (see README.md, "Optional checks").
@@ -73,6 +82,9 @@ OPTIONAL = [
     ("pipeline/run_length.py", [], ["lexops.rda"]),
     ("verification/p31_japanese_check.py", [], ["JmdictFurigana.txt"]),
     ("pipeline/run_development.py", [], ["data_study1_long.sav"]),
+    ("verification/p31_paper3_raw_latency_2026-12-18/raw_latency_slopes.py", [], ["data_study1_long.sav"]),
+    ("verification/p31_paper3_c3_controls_2026-12-19/hess_interval_control.py", [], ["data_study1_long.sav"]),
+    ("verification/p31_verify_rows_1_23_1_24_2026-09-08.py", [], ["de_50k.txt", "es_50k.txt", "fi_50k.txt"]),
 ]
 
 WATCH = ("data", "verification", "analysis")
@@ -156,7 +168,9 @@ def main():
                 ref = os.path.join(expected_dir, name)
                 same = ("same" if os.path.exists(ref)
                         and open(ref, encoding="utf-8").read() == out else "DIFFERS")
-            ok = code == 0 and same in ("same", "recorded")
+                if (script, args) not in SCRIPTS and not os.path.exists(ref):
+                    same = "not held"        # an optional check: no printed output is included for it
+            ok = code == 0 and same in ("same", "recorded", "not held")
             bad += not ok
             rows.append((script + (" " + " ".join(a for a in args if a != "{root}") if args else ""),
                          code, secs, same))

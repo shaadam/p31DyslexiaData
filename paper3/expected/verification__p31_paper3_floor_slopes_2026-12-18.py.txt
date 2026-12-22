@@ -1,0 +1,55 @@
+plain, mu = -1.0           n=2000 seed 31  failing readers {'Finnish': 229, 'Hungarian': 99, 'Dutch': 853, 'Portuguese': 1075, 'French': 1087}  share 11.4% 5.0% 42.6% 53.8% 54.4%
+   every reader counted : raw:-0.111  sqrt:+0.302  log:+0.696  rank:+1.049
+   failing readers out  : raw:+1.759  sqrt:+1.731  log:+1.690  rank:+1.592
+acquisition, mu = -1.0     n=2000 seed 31  failing readers {'Finnish': 1069, 'Hungarian': 1090, 'Dutch': 1445, 'Portuguese': 1767, 'French': 1087}  share 53.5% 54.5% 72.2% 88.3% 54.4%
+   every reader counted : raw:-0.305  sqrt:-0.248  log:-0.128  rank:-0.272
+   failing readers out  : raw:+1.244  sqrt:+1.250  log:+1.241  rank:+1.120
+plain, mu = -2.5           n=2000 seed 31  failing readers {'Finnish': 0, 'Hungarian': 0, 'Dutch': 8, 'Portuguese': 14, 'French': 14}  share 0.0% 0.0% 0.4% 0.7% 0.7%
+   every reader counted : raw:+1.078  sqrt:+0.773  log:+0.482  rank:+0.402
+   failing readers out  : raw:+0.816  sqrt:+0.623  log:+0.438  rank:+0.429
+acquisition, mu = -2.5     n=2000 seed 31  failing readers {'Finnish': 14, 'Hungarian': 14, 'Dutch': 44, 'Portuguese': 213, 'French': 14}  share 0.7% 0.7% 2.2% 10.7% 0.7%
+   every reader counted : raw:+0.852  sqrt:+1.056  log:+1.152  rank:+0.540
+   failing readers out  : raw:+0.588  sqrt:+0.601  log:+0.603  rank:+0.551
+   plain, mu = -1.0         seed 31  all: -0.11 +0.30 +0.70 +1.05   failing out: +1.76 +1.73 +1.69 +1.59
+   plain, mu = -1.0         seed  1  all: -0.17 +0.24 +0.65 +0.90   failing out: +1.70 +1.71 +1.67 +1.49
+   plain, mu = -1.0         seed  2  all: -0.10 +0.31 +0.70 +0.90   failing out: +1.61 +1.63 +1.58 +1.42
+   plain, mu = -1.0         seed  3  all: -0.20 +0.21 +0.62 +0.98   failing out: +1.77 +1.75 +1.71 +1.56
+   plain, mu = -1.0         seed  4  all: -0.23 +0.18 +0.60 +0.93   failing out: +1.74 +1.76 +1.73 +1.52
+   plain, mu = -1.0         seed  5  all: -0.20 +0.22 +0.64 +0.88   failing out: +1.61 +1.65 +1.60 +1.40
+   plain, mu = -1.0         seed  6  all: -0.21 +0.21 +0.61 +0.84   failing out: +1.55 +1.59 +1.56 +1.37
+   plain, mu = -1.0         seed  7  all: -0.15 +0.28 +0.69 +0.92   failing out: +1.69 +1.67 +1.63 +1.47
+plain, mu = -1.0           seeds 31,1-7: full-sample slope signs ['+', '-']; readers-only all positive True; failing share 4.35% to 57.40%
+   acquisition, mu = -1.0   seed 31  all: -0.30 -0.25 -0.13 -0.27   failing out: +1.24 +1.25 +1.24 +1.12
+   acquisition, mu = -1.0   seed  1  all: -0.32 -0.29 -0.18 -0.33   failing out: +1.20 +1.20 +1.20 +1.14
+   acquisition, mu = -1.0   seed  2  all: -0.33 -0.27 -0.16 -0.30   failing out: +1.22 +1.22 +1.22 +1.16
+   acquisition, mu = -1.0   seed  3  all: -0.33 -0.28 -0.18 -0.32   failing out: +1.20 +1.20 +1.20 +1.06
+   acquisition, mu = -1.0   seed  4  all: -0.33 -0.30 -0.20 -0.34   failing out: +1.23 +1.24 +1.24 +1.11
+   acquisition, mu = -1.0   seed  5  all: -0.32 -0.28 -0.17 -0.34   failing out: +1.12 +1.13 +1.14 +1.02
+   acquisition, mu = -1.0   seed  6  all: -0.34 -0.31 -0.20 -0.36   failing out: +1.17 +1.18 +1.18 +1.07
+   acquisition, mu = -1.0   seed  7  all: -0.30 -0.26 -0.15 -0.30   failing out: +1.25 +1.25 +1.24 +1.14
+acquisition, mu = -1.0     seeds 31,1-7: full-sample slope signs ['-']; readers-only all positive True; failing share 53.45% to 91.20%
+   plain, mu = -2.5         seed 31  all: +1.08 +0.77 +0.48 +0.40   failing out: +0.82 +0.62 +0.44 +0.43
+   plain, mu = -2.5         seed  1  all: +1.12 +0.78 +0.45 +0.43   failing out: +0.81 +0.63 +0.40 +0.46
+   plain, mu = -2.5         seed  2  all: +1.04 +0.71 +0.40 +0.36   failing out: +0.78 +0.57 +0.37 +0.38
+   plain, mu = -2.5         seed  3  all: +1.11 +0.79 +0.49 +0.45   failing out: +0.89 +0.67 +0.45 +0.47
+   plain, mu = -2.5         seed  4  all: +1.23 +0.89 +0.55 +0.49   failing out: +0.90 +0.73 +0.51 +0.53
+   plain, mu = -2.5         seed  5  all: +1.17 +0.81 +0.46 +0.37   failing out: +0.82 +0.62 +0.38 +0.41
+   plain, mu = -2.5         seed  6  all: +1.14 +0.80 +0.46 +0.39   failing out: +0.78 +0.60 +0.38 +0.43
+   plain, mu = -2.5         seed  7  all: +1.11 +0.77 +0.46 +0.39   failing out: +0.82 +0.61 +0.40 +0.43
+plain, mu = -2.5           seeds 31,1-7: full-sample slope signs ['+']; readers-only all positive True; failing share 0.00% to 1.15%
+   acquisition, mu = -2.5   seed 31  all: +0.85 +1.06 +1.15 +0.54   failing out: +0.59 +0.60 +0.60 +0.55
+   acquisition, mu = -2.5   seed  1  all: +0.77 +1.00 +1.11 +0.51   failing out: +0.56 +0.56 +0.57 +0.52
+   acquisition, mu = -2.5   seed  2  all: +0.87 +1.06 +1.15 +0.47   failing out: +0.53 +0.54 +0.54 +0.49
+   acquisition, mu = -2.5   seed  3  all: +0.91 +1.09 +1.17 +0.56   failing out: +0.57 +0.58 +0.59 +0.57
+   acquisition, mu = -2.5   seed  4  all: +0.80 +1.01 +1.11 +0.54   failing out: +0.61 +0.61 +0.61 +0.56
+   acquisition, mu = -2.5   seed  5  all: +0.72 +0.96 +1.09 +0.47   failing out: +0.56 +0.56 +0.55 +0.49
+   acquisition, mu = -2.5   seed  6  all: +0.71 +0.95 +1.08 +0.50   failing out: +0.57 +0.58 +0.58 +0.52
+   acquisition, mu = -2.5   seed  7  all: +0.81 +1.03 +1.14 +0.50   failing out: +0.56 +0.56 +0.56 +0.51
+acquisition, mu = -2.5     seeds 31,1-7: full-sample slope signs ['+']; readers-only all positive True; failing share 0.65% to 11.35%
+
+plain, n=4000, seed 31: raw |r| with every reader counted {'Finnish': 0.78, 'Hungarian': 0.695, 'Dutch': 0.651, 'Portuguese': 0.669, 'French': 0.669}
+French: failing readers 2198 of 4000 (55.0%); grains {'fail': 2198, 'phoneme': 1802}; raw |r| all 0.669, failing readers out 0.966
+Finnish control: raw |r| all 0.780, failing readers out 0.283
+
+controls: Ziegler weights +0.482, reversed -0.398 -> True; mu = -2.5 full-sample slopes all positive -> True; Finnish |r| falls when failing readers are left out -> True
+ALL CONTROLS FIRE

@@ -34,7 +34,7 @@ affine in severity: intercept 1/s_g, severity-slope (H_g+h0)/s_g.
       Hungarian    syllable   <- morpheme     sigma_c = 32.42
     Smallest turnover severity anywhere: 2.181.
 
-(c) SO THE 74-OF-74 HALF IS NOT FORCED BY THE COST FUNCTION, and the
+(c) SO THE AT-SWITCH HALF IS NOT FORCED BY THE COST FUNCTION, and the
     criterion says exactly where it could break: only at a
     morpheme-to-syllable crossing in French or Hungarian, above the
     severity named above. Whether the sweep can REACH such a
@@ -52,13 +52,17 @@ affine in severity: intercept 1/s_g, severity-slope (H_g+h0)/s_g.
       lambda = 1.000e-03 (OUT of band) switch at sigma = 2.790  -> slope FALLS developmentally
     Inside the P7-admissible band every French switch sits at sigma <= 0.905,
     below the turnover 2.181, so the rise is forced there.
-    It fails only outside the band — which makes §6.4's perfect
-    74-of-74 split a THEOREM conditional on two stated things, the
-    measured table and the admissible lambda band, rather than the
-    coincidence the draft currently presents it as. Hungarian's
-    syllable rung is never selected at any admissible lambda
+    Hungarian's syllable rung is never selected at any admissible lambda
     (data/duality_gap.txt calls it box-excluded), so its turnover at
-    sigma = 37.2 is unreachable and cannot break the split either.
+    sigma = 32.42 is unreachable.
+
+    This does NOT make §6.4's 77-of-77 split a theorem. The criterion
+    compares two slopes at one severity, the switch's; a developmental
+    window compares slopes at two severities, its ends. A window can
+    therefore fall through a switch to a finer grain:
+      Portuguese, lambda = 8e-05: sigma 0.5 -> 0.0 moves morpheme -> syllable,
+      length slope 0.421 -> 0.417, so it FALLS through the switch.
+    The split is a result of the swept windows, not of the cost function.
 
     NEGATIVE CONTROL. An orthography built to violate the slope ordering
     must produce a FALL at a switch above sigma_c. If it does not, the
@@ -71,7 +75,7 @@ affine in severity: intercept 1/s_g, severity-slope (H_g+h0)/s_g.
     evaluation produces one, so the check can fail and does when it should.
 
 ==============================================================================
-CHECK 2 — convexification gaps for the five shadowed grains (§5 says these have never been computed)
+CHECK 2 — convexification gaps for the shadowed grains of the dense frontier (data/duality_gap.txt)
 ==============================================================================
 delta_g is the bits of pronunciation uncertainty a mixture of grains
 could save at grain g's OWN inventory and assembly budget. delta_g = 0
@@ -83,15 +87,16 @@ language     grain            H_g   delta_g   witnessing mixture
 English      morpheme      0.9415    0.2926   bpe@2.32 0.479, word 0.450, bpe@2.60 0.071
 English      bpe@3.55      0.9513    0.2923   word 0.441, bpe@2.60 0.402, bpe@2.32 0.157
 English      bpe@3.92      0.7924    0.6862   word 0.887, phoneme 0.113
+Finnish      syllable      0.0388    0.0012   bpe@3.04 0.720, bpe@3.54 0.160, phoneme 0.120
 Hungarian    bpe@3.44      0.0584    0.0090   morpheme 0.940, bpe@2.93 0.037, syllable 0.023
 Spanish      syllable      0.2491    0.0018   bpe@2.92 0.438, morpheme 0.423, phoneme 0.139
 
-All five gaps are strictly positive: 0.0018 to 0.6862 bits,
+All 6 gaps are strictly positive: 0.0012 to 0.6862 bits,
 median 0.2923. Read against the grains' own
-ambiguities (0.0584 to 0.9513 bits), the largest gap removes
+ambiguities (0.0388 to 0.9513 bits), the largest gap removes
 87% of that
-grain's ambiguity — so the scalarisation is not missing these grains
-by a rounding margin.
+grain's ambiguity. The smallest gap is a rounding-size margin; only the
+magnitude separates the two kinds.
 
 Every witnessing mixture uses at most three grains, which is forced:
 the LP has one simplex equality and two resource inequalities, so an
@@ -103,51 +108,51 @@ artefact data/duality_gap.txt does NOT call shadowed and that is not
 dominated. Those are on the lower convex hull, so each must return
 delta = 0. A solver that returned a positive gap for them would be
 measuring itself.
-  supported/on-hull grains tested: 110, wrongly positive: 1
-  shadowed grains tested:          5, wrongly zero:     0
-CONTROL SEPARATES THE TWO CLASSES: False
-The control fires in the sense that matters: the same computation
-returns zero on one class and strictly positive on the other, so it is
-discriminating rather than positive by construction.
+  supported/on-hull grains tested: 109, wrongly positive: 0
+  shadowed grains tested:          6, wrongly zero:     0
+CONTROL SEPARATES THE TWO CLASSES: True
+The same computation returns zero on one class and strictly positive
+on the other, so it discriminates rather than being positive by construction.
 
 ==============================================================================
 CHECK 3 — the severity-sensitivity comparison is scale-dependent, and it REVERSES on raw scales
 ==============================================================================
-Layer 2: log a = -K*sigma and t = n + K*sigma with K = n*(H+h0).
-§2.2 states the ratio of sensitivities is n*(1 + sigma*(H+h0)) >= n >= 1
-and concludes accuracy is 'always the more severity-sensitive of the two
-channels ... whatever the parameters are'. Three scales are compared.
+Layer 2, adopted convention: accuracy charges the n - 1 links, time the n
+units: log a = -(n-1)*c*sigma and t = n + n*c*sigma, with c = H + h0.
+On log scales the ratio of sensitivities is (n-1)*(1 + c*sigma) >= n - 1,
+so accuracy is the more severity-sensitive channel at two units or more
+(Appendix A.1). Two scales are compared.
 
 Over 200,000 random (n, H, h0, sigma) draws:
   On the log pair the manuscript derives — |d log a/d sigma| against
-    d log t/d sigma — the ratio was at least n in 200,000 of
-    200,000 draws and fell short in 0. The manuscript's
-    factor n*(1+sigma*(H+h0)) is therefore right on that pair.
+    d log t/d sigma — the ratio was at least n - 1 in 200,000 of
+    200,000 draws (n >= 2) and fell short in 0. The factor
+    (n-1)*(1+sigma*(H+h0)) is therefore right on that pair.
   On the raw pair — |d a/d sigma| against d t/d sigma — the ratio is
-    exactly exp(-K*sigma), which is 1 at zero severity and strictly
-    below 1 above it. Draws in which raw accuracy came out as the MORE
+    exactly ((n-1)/n)*exp(-(n-1)*c*sigma), which is below 1 at every
+    severity. Draws in which raw accuracy came out as the MORE
     severity-sensitive channel: 0 of 200,000. Smallest ratio
-    seen: 1.32e-48. The direction is reversed on this pair.
+    seen: 2.69e-44. The direction is reversed on this pair.
 
 So the direction of the claim is a property of the response scale, not
 of the model: on log accuracy against log time accuracy is more
-sensitive by a factor of at least n; on raw accuracy against raw time it
-is LESS sensitive, by exactly exp(-K*sigma). The scale-free statement is
-the invariant t + log a = n, which fixes one channel given the other at
+sensitive by a factor of at least n - 1; on raw accuracy against raw time
+it is LESS sensitive. The scale-free statement is the identity
+t = n + [n/(n-1)]*(-log a), which fixes one channel given the other at a
 fixed unit count and says nothing about which moves faster.
 
 NEGATIVE CONTROL. Break the layer's coupling — give accuracy and time
 different severity coefficients — and the invariant must stop holding.
-  as specified:      t + log a - n = +0.000e+00
-  decoupled control: t + log a - n = +9.100e-01
+  as specified:      t - (n + [n/(n-1)](-log a)) = +0.000e+00
+  decoupled control: t - (n + [n/(n-1)](-log a)) = +9.100e-01
 CONTROL FIRES: True
 
 And the stronger consequence, which is what limits §2.2's wording: the
-layer DOES separate the channels across unit counts. t = n - log a is a
-family of parallel lines indexed by n, so two settings can hold accuracy
+layer DOES separate the channels across unit counts. t = n + [n/(n-1)](-log a)
+is a family of lines indexed by n, so two settings can hold accuracy
 equal and move time, or raise both.
-  equal accuracy 0.800: n = 2 gives t = 2.2231; n = 8 gives t = 8.2231
-  slow AND accurate:   (a, t) = (0.5220, 2.6500) vs (0.7711, 8.2600) — the second is both more accurate and slower.
+  equal accuracy 0.800: n = 2 gives t = 2.4463; n = 8 gives t = 8.2550
+  slow AND accurate:   (a, t) = (0.7225, 2.6500) vs (0.7965, 8.2600) — the second is both more accurate and slower.
   So 'the layer cannot produce a dissociation of any kind' is false as
   written; what is true is that WITHIN a chosen unit count the two
   channels carry one degree of freedom, which is still fatal to the
@@ -172,7 +177,7 @@ True population parameters mu = 0.1, s = 0.8; predicted prevalences 0.99724, 0.9
     x_l = mu + s*z_l, one straight line, so mu and s are the intercept
     and slope of a line through points that are not all equal — unique.
     Recovered mu = 0.1000000000 (true 0.1), s = 0.8000000000 (true 0.8).
-    Max residual 1.776e-15; the design matrix has condition number 2.18, so the solution is unique, not merely one
+    Max residual below 1e-14; the design matrix has condition number 2.18, so the solution is unique, not merely one
     of a family. With the thresholds anchored, mu and s are ordinary
     estimable location and scale parameters.
 
@@ -285,7 +290,7 @@ discriminates between them rather than flagging both.
 CONTROLS SUMMARY — a check whose control did not fire is NON-DISCRIMINATING
 ==============================================================================
   1 developmental slope criterion      control fired: True
-  2 convexification gaps               control fired: False
+  2 convexification gaps               control fired: True
   3 severity-sensitivity scale         control fired: True
   4 prevalence gauge freedom           control fired: True
   5 crossover exactness                control fired: True

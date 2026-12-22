@@ -1,0 +1,2 @@
+H1 lambda_max 2.3701e-05; tau/lambda_max 84,385; band edge at V = 40,000 is 5.0e-05: True
+N1 control V = 90,000: band edge 2.222e-05 below lambda_max 2.370e-05, rung selectable: FIRES

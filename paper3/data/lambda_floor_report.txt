@@ -75,7 +75,7 @@ Evidence-registry facts, lambda replaced by the floor value 5e-5
   l2-pointed-zero                            fail       fail       PASS        PASS
   l2-unpointed-cost                          fail       fail       PASS        PASS
   pa-irrelevant-fluency                      fail       fail       fail        fail
-  growth-slower-in-deeper                    PASS       PASS       PASS        PASS
+  growth-slower-in-deeper                     n/a        n/a        n/a         n/a
   predictor-weights-invariant                 n/a        n/a        n/a         n/a
   pa-weight-rises-with-depth                 fail       fail       fail        fail
   pa-dominates-accuracy                      PASS       fail       PASS        PASS  <- moves

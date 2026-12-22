@@ -20,6 +20,7 @@ sys.path.insert(0, ROOT)
 from model.cost import (TAU_DEFAULT, best_affordable_grain,
                         best_affordable_grain_reach)
 from model.evidence import CONFIGS, FACTS, compare
+from pipeline.run_evidence import _cell
 from model.languages import all_languages
 from model.population import predictor_weights, sample_readers
 
@@ -151,7 +152,7 @@ def report():
     add(f"  {'fact':<24}{'prov':<8}" + "".join(f"{n[:16]:>18}" for n in names))
     for fid, res in table.items():
         add(f"  {fid:<24}{by_id[fid]['provenance']:<8}"
-            + "".join(f"{('PASS' if res[n] else 'fail'):>18}" for n in names))
+            + "".join(f"{_cell(res[n]):>18}" for n in names))
     add("")
     add("Reading this: compare reach@old-lambda with reach@sane-pop. They differ")
     add("only in the reader population, and the one fact that separates them is")

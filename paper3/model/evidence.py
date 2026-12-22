@@ -13,7 +13,7 @@ parameter or switching a modelling option immediately reports which facts flip.
 
     fact  =  (statement, provenance, citation, predicate(config) -> bool)
 
-FOUR TAGS, AND THE DISTINCTIONS MATTER.
+FIVE TAGS, AND THE DISTINCTIONS MATTER.
 
   discriminating   the configurations disagree about this fact, so it can be
                    used to choose between them
@@ -24,6 +24,8 @@ FOUR TAGS, AND THE DISTINCTIONS MATTER.
                    satisfy both, so whether it "passes" is a choice about which
                    literature to believe, not a result. Recorded with the
                    `conflicts_with` field naming the fact it fights.
+  not-scored       the finding is on record, but no check here runs the model on
+                   it, so every configuration reads n/a
 
 THE `contested` TAG EXISTS BECAUSE OF A SPECIFIC EVENT. Two facts here were
 sourced from Lyytinen et al. (2015) and used to choose a configuration. Ziegler
@@ -334,24 +336,15 @@ def f_growth_slower_in_deeper(cfg):
 
     Caravolas et al. (2013)'s headline, and the first LONGITUDINAL evidence for
     the amplifier claim this project rests on -- everything else in the repo is
-    cross-sectional. Their three languages are English, Spanish and Czech; we
-    compute two of them, so the test is the ordering on those two.
+    cross-sectional. Their three languages are English, Spanish and Czech.
 
-    RETRODICTION: published 2013, before this model. And a weak test by
-    construction -- two languages give one comparison, which the model gets right
-    for the same reason any depth account does. It is recorded because it is
-    POSITIVE evidence on the trajectory, which the project has almost none of,
-    not because it discriminates.
+    NOT SCORED (since 2026-12-22). Until then this function returned whether
+    English's measured H exceeds Spanish's. That compares two measured inputs
+    and never reads `cfg`, so no setting could make it fail and it tested
+    neither version. The model states no growth curve, so it makes no
+    prediction here: None, in every configuration.
     """
-    def h(lg):
-        g = [x for x in lg.grains if x.name == "phoneme"]
-        return g[0].H if g else None
-
-    en, es = _by_name(cfg, "English"), _by_name(cfg, "Spanish")
-    a, b = h(en), h(es)
-    if a is None or b is None:
-        return None
-    return a > b
+    return None
 
 
 def f_predictor_weights_invariant(cfg):
@@ -477,8 +470,13 @@ def f_ran_not_modulated_by_depth(cfg):
     0.341, 0.087). The negation of `ran-advantage-graded`.
 
     Implemented as a spread test rather than a monotonicity test, because "no
-    systematic variation" is not the same statement as "not monotone": the ratio
-    must stay inside a narrow band across the five languages.
+    systematic variation" is not the same statement as "not monotone": the
+    naming weight must stay inside a narrow band across the five languages.
+
+    The band is on the naming weight itself (corrected 2026-12-22). Until then
+    it was on the ratio of the naming weight to the phonological weight, which
+    stayed inside the band in `baseline@sane-pop` only because both weights
+    moved together: there the naming weight runs from 0.175 to 0.524.
     """
     langs = _ziegler_langs(cfg)
     if not langs:
@@ -486,9 +484,9 @@ def f_ran_not_modulated_by_depth(cfg):
     rr = []
     for lang in langs:
         w = _weights(lang, cfg)
-        if not w["time_p"]:
+        if not w["time_r"]:
             return False
-        rr.append(abs(w["time_r"]) / abs(w["time_p"]))
+        rr.append(abs(w["time_r"]))
     return max(rr) <= 1.5 * min(rr)
 
 
@@ -654,23 +652,29 @@ FACTS = [
                   "comes from, so its passing is not evidence.",
          fn=f_japanese_escape_is_kanji),
     dict(id="english-no-lexicon", tag="guard", provenance="paper",
-         statement="An impaired English reader cannot escape by memorising the "
-                   "whole lexicon.",
+         statement="An impaired English reader cannot read by a memorised "
+                   "sight vocabulary alone.",
          citation="Wydell & Butterworth (1999) framing; universally assumed.",
          fn=f_english_cannot_memorise_lexicon),
     dict(id="l2-pointed-zero", tag="discriminating", provenance="search",
          statement="An L2 reader lacking Hebrew morphology is unpenalised on "
                    "pointed text.",
-         citation="PREDICTION, not yet observed. Section 8.1. Listed so the "
-                  "configurations can be compared on whether they can even "
-                  "express it.",
+         citation="OBSERVED AGAINST (an internal note, 2026-12-14). Shahar-Yames & Prior "
+                  "(2017), Reading and Writing 30(5):1065-1087, Table 2 p. "
+                  "1075 (page image read): language-minority fifth graders "
+                  "read vowelized text less accurately than native readers, "
+                  "92.3% against 94.4% (p < .05). A penalty on pointed text, "
+                  "not the zero this predicate asserts; the printed Table B1 "
+                  "row states the observed penalty.",
          fn=f_l2_pointed_penalty_zero),
     dict(id="l2-unpointed-cost", tag="discriminating", provenance="search",
          statement="The same L2 reader is penalised on unpointed text, where "
                    "morphology carries the reading.",
-         citation="Hebrew pointed/unpointed comparisons: morphological "
-                  "knowledge is the dominant predictor of fluency in both "
-                  "scripts (search summary, papers unread).",
+         citation="Shahar-Yames & Prior (2017), Reading and Writing "
+                  "30(5):1065-1087, Table 2 p. 1075 (page image read): "
+                  "language-minority fifth graders read unvowelized text less "
+                  "accurately than native readers, 87.8% against 91.6% "
+                  "(p < .01); about 4%, against the 28% the model predicts.",
          fn=f_l2_unpointed_penalty_positive),
     dict(id="pa-irrelevant-fluency", tag="known-failure", provenance="paper",
          statement="Phonological awareness contributes essentially nothing to "
@@ -693,7 +697,7 @@ FACTS = [
                   "open under the project notes -- it is a different "
                   "language and a different, still-unread source.",
          fn=f_pa_irrelevant_for_fluency_shallow),
-    dict(id="growth-slower-in-deeper", tag="discriminating", provenance="paper",
+    dict(id="growth-slower-in-deeper", tag="not-scored", provenance="paper",
          statement="Reading skill grows more slowly, and on a different "
                    "trajectory, in a deeper orthography.",
          citation="Caravolas, Lervag, Defior, Seidlova Malkova & Hulme (2013), "
@@ -703,8 +707,9 @@ FACTS = [
                   "in English than in two much more consistent orthographies "
                   "(Spanish and Czech)'. 28 months from kindergarten. FIRST "
                   "LONGITUDINAL evidence for the amplifier claim; everything "
-                  "else in this repo is cross-sectional. Czech is not computed "
-                  "here, so the test runs on two languages and is weak.",
+                  "else in this repo is cross-sectional. Not scored: the model "
+                  "states no growth curve, and the check used until 2026-12-22 "
+                  "compared only the measured ambiguity of English and Spanish.",
          fn=f_growth_slower_in_deeper),
     dict(id="predictor-weights-invariant", tag="contested", provenance="paper",
          conflicts_with="pa-weight-rises-with-depth",

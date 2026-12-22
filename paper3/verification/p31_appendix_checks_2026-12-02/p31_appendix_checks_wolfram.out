@@ -1,5 +1,5 @@
 Wolfram Language, via the Wolfram MCP evaluator (wolframscript CLI refused in the headless sandbox: exit 69, licence machine-ID hidden), 2026-12-02, an earlier run.
-Input: p31_02l_return_checks.wls (Get[] of this file) plus a follow-up cell for F02 peak and F05 equivalence.
+Input: p31_appendix_checks.wls (Get[] of this file) plus a follow-up cell for F02 peak and F05 equivalence.
 
 F01 derivative identity: True
 F01 positive for s>0, 0<=d<=n0-1, n0>1, q>0: True

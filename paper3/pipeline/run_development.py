@@ -57,7 +57,7 @@ WHAT THIS DRIVER IS CAREFUL ABOUT, because the first pass got it wrong.
      models properly, so no p-value here is trustworthy on its own. The
      bootstrap resamples ITEMS, which is the clustering that matters for an
      item-property predictor, and is the only inferential claim made.
-  3. n is 82 items after joining, not a megastudy. The pre-registered
+  3. n after joining is the item count the output prints, not a megastudy. The pre-registered
      0.005/0.001 delta-R^2 bars of run_lexicon.py were calibrated on ~31,000
      English items and are NOT applied here. Reusing them at this n would be a
      bar doing different work under the same name.
@@ -165,7 +165,8 @@ def run():
     A("commits the model to. Falling sigma and rising g (P2) push both down.")
     A("")
     A(f"  items in their real-word set      {total_items}")
-    A(f"  items we have alignments for      {df['key'].nunique()}")
+    n_items = df["key"].nunique()
+    A(f"  items we have alignments for      {n_items}")
     A(f"  usable responses                  {len(df):,}")
     A("")
     A("-" * 74)
@@ -182,7 +183,7 @@ def run():
     A("  The length column falls monotonically, reproducing the paper's own")
     A("  0.09 -> 0.07 -> 0.05 on the full item set. The ambiguity column does")
     A("  not fall. READ THE INTERVAL BELOW BEFORE CONCLUDING ANYTHING FROM")
-    A("  THAT -- these are point estimates on 82 items.")
+    A(f"  THAT -- these are point estimates on {n_items} items.")
     A("")
 
     # Cluster bootstrap over ITEMS -- the clustering that matters when the
@@ -252,8 +253,8 @@ def run():
     A("")
     A("  So: one half of a two-part prediction confirmed, the other half not")
     A("  testable at this n. What would settle it is the same design with")
-    A("  more items, since the binding constraint is 82 items and not the")
-    A("  25,000 responses.")
+    A(f"  more items, since the binding constraint is {n_items} items and not the")
+    A(f"  {len(df):,} responses.")
     A("")
     A("WHAT THIS DOES NOT SHOW. It does not show the reader switched grain --")
     A("no grain is observed here, only its consequences. A falling length slope")

@@ -45,11 +45,11 @@ def head(n, title):
 
 
 # ---------------------------------------------------------------------------
-# CHECK 1.  The developmental word-length slope: which half of §6.4's 74/114
+# CHECK 1.  The developmental word-length slope: which half of §6.4's 77/114
 #           split is a theorem, and what the exact switch criterion is.
 #
 # §6.4 reports that the net developmental slope "rises in every case where a
-# grain switch falls inside the window (74 of them, 0 exceptions) and in none
+# grain switch falls inside the window (77 of them, 0 exceptions) and in none
 # where no switch does (0 of 114)", and calls the split exact without saying
 # whether either half is forced. Review item M7 says neither is a theorem and
 # gives a pointwise inequality. Both are checked here.
@@ -128,7 +128,7 @@ def check1():
         worst = min(r[3] for r in conditional_rows)
         say(f"    Smallest turnover severity anywhere: {worst:.4g}.")
         say()
-        say("(c) SO THE 74-OF-74 HALF IS NOT FORCED BY THE COST FUNCTION, and the")
+        say("(c) SO THE AT-SWITCH HALF IS NOT FORCED BY THE COST FUNCTION, and the")
         say("    criterion says exactly where it could break: only at a")
         say("    morpheme-to-syllable crossing in French or Hungarian, above the")
         say("    severity named above. Whether the sweep can REACH such a")
@@ -168,13 +168,26 @@ def check1():
         say(f"    Inside the P7-admissible band every French switch sits at "
             f"sigma <= {max(inband):.3f},")
         say(f"    below the turnover {fr_sc:.3f}, so the rise is forced there.")
-        say("    It fails only outside the band — which makes §6.4's perfect")
-        say("    74-of-74 split a THEOREM conditional on two stated things, the")
-        say("    measured table and the admissible lambda band, rather than the")
-        say("    coincidence the draft currently presents it as. Hungarian's")
-        say("    syllable rung is never selected at any admissible lambda")
+        hu_sc = [r[3] for r in conditional_rows if r[0] == "Hungarian"][0]
+        say("    Hungarian's syllable rung is never selected at any admissible lambda")
         say("    (data/duality_gap.txt calls it box-excluded), so its turnover at")
-        say("    sigma = 37.2 is unreachable and cannot break the split either.")
+        say(f"    sigma = {hu_sc:.4g} is unreachable.")
+        say()
+        say("    This does NOT make §6.4's 77-of-77 split a theorem. The criterion")
+        say("    compares two slopes at one severity, the switch's; a developmental")
+        say("    window compares slopes at two severities, its ends. A window can")
+        say("    therefore fall through a switch to a finer grain:")
+        pt = L["Portuguese"]
+        lam_pt, s_hi, s_lo = 8e-5, 0.5, 0.0
+        g_hi = costmod.best_grain(pt, s_hi, lam_pt)[0]
+        g_lo = costmod.best_grain(pt, s_lo, lam_pt)[0]
+        S_hi = (1.0 / g_hi.size) * (1.0 + s_hi * (g_hi.H + H0))
+        S_lo = (1.0 / g_lo.size) * (1.0 + s_lo * (g_lo.H + H0))
+        say(f"      Portuguese, lambda = {lam_pt:g}: sigma {s_hi} -> {s_lo} moves "
+            f"{g_hi.name} -> {g_lo.name},")
+        say(f"      length slope {S_hi:.3f} -> {S_lo:.3f}, so it "
+            f"{'FALLS' if S_lo < S_hi else 'RISES'} through the switch.")
+        say("    The split is a result of the swept windows, not of the cost function.")
 
     say()
     say("    NEGATIVE CONTROL. An orthography built to violate the slope ordering")
@@ -268,14 +281,32 @@ def dominated_by(gr, i):
     return out
 
 
-SHADOWED = {"English": ["bpe@3.55", "bpe@3.92", "morpheme"],
-            "Hungarian": ["bpe@3.44"],
-            "Spanish": ["syllable"]}
+def shadowed_from_artefact(path="data/duality_gap.txt"):
+    """The dense-frontier section's 'shadowed:' lines, read from the tracked artefact
+    rather than typed in, so the list cannot go stale against it."""
+    out, lang, on = {}, None, False
+    for line in open(path):
+        if line.startswith("DENSE BPE FRONTIER"):
+            on = True
+            continue
+        if not on:
+            continue
+        parts = line.split()
+        if parts and parts[0] not in ("shadowed:", "dominated:", "box-excluded:", "totals") \
+                and len(parts) > 1 and parts[1] == "used":
+            lang = parts[0]
+        elif parts and parts[0] == "shadowed:":
+            out[lang] = [x.strip() for x in line.split(":", 1)[1].split(",")]
+    return out
+
+
+SHADOWED = shadowed_from_artefact()
+N_SHADOWED = sum(len(v) for v in SHADOWED.values())
 
 
 def check2():
-    head(2, "convexification gaps for the five shadowed grains "
-            "(§5 says these have never been computed)")
+    head(2, "convexification gaps for the shadowed grains of the dense "
+            "frontier (data/duality_gap.txt)")
     say("delta_g is the bits of pronunciation uncertainty a mixture of grains")
     say("could save at grain g's OWN inventory and assembly budget. delta_g = 0")
     say("means some non-negative price pair selects g; delta_g > 0 means no pair")
@@ -316,13 +347,13 @@ def check2():
     say()
     if results:
         ds = [r[3] for r in results]
-        say(f"All five gaps are strictly positive: {min(ds):.4f} to {max(ds):.4f} bits,")
+        say(f"All {len(ds)} gaps are strictly positive: {min(ds):.4f} to {max(ds):.4f} bits,")
         say(f"median {sorted(ds)[len(ds)//2]:.4f}. Read against the grains' own")
         say(f"ambiguities ({min(r[2] for r in results):.4f} to "
             f"{max(r[2] for r in results):.4f} bits), the largest gap removes")
         say(f"{100*max(ds)/[r[2] for r in results][ds.index(max(ds))]:.0f}% of that")
-        say("grain's ambiguity — so the scalarisation is not missing these grains")
-        say("by a rounding margin.")
+        say("grain's ambiguity. The smallest gap is a rounding-size margin; only the")
+        say("magnitude separates the two kinds.")
         say()
         say("Every witnessing mixture uses at most three grains, which is forced:")
         say("the LP has one simplex equality and two resource inequalities, so an")
@@ -338,11 +369,13 @@ def check2():
     say("measuring itself.")
     say(f"  supported/on-hull grains tested: {n_sup}, wrongly positive: {sup_bad}")
     say(f"  shadowed grains tested:          {n_shad}, wrongly zero:     {shad_bad}")
-    ok = (sup_bad == 0 and shad_bad == 0 and n_sup > 0 and n_shad == 5)
+    ok = (sup_bad == 0 and shad_bad == 0 and n_sup > 0 and n_shad == N_SHADOWED > 0)
     say(f"CONTROL SEPARATES THE TWO CLASSES: {ok}")
-    say("The control fires in the sense that matters: the same computation")
-    say("returns zero on one class and strictly positive on the other, so it is")
-    say("discriminating rather than positive by construction.")
+    if ok:
+        say("The same computation returns zero on one class and strictly positive")
+        say("on the other, so it discriminates rather than being positive by construction.")
+    else:
+        say("The control does NOT separate the classes: the list and the LP disagree.")
     return ok
 
 
@@ -353,79 +386,81 @@ def check2():
 def check3():
     head(3, "the severity-sensitivity comparison is scale-dependent, and it "
             "REVERSES on raw scales")
-    say("Layer 2: log a = -K*sigma and t = n + K*sigma with K = n*(H+h0).")
-    say("§2.2 states the ratio of sensitivities is n*(1 + sigma*(H+h0)) >= n >= 1")
-    say("and concludes accuracy is 'always the more severity-sensitive of the two")
-    say("channels ... whatever the parameters are'. Three scales are compared.")
+    say("Layer 2, adopted convention: accuracy charges the n - 1 links, time the n")
+    say("units: log a = -(n-1)*c*sigma and t = n + n*c*sigma, with c = H + h0.")
+    say("On log scales the ratio of sensitivities is (n-1)*(1 + c*sigma) >= n - 1,")
+    say("so accuracy is the more severity-sensitive channel at two units or more")
+    say("(Appendix A.1). Two scales are compared.")
     say()
     rng = np.random.default_rng(31_0924)
     bad_log = bad_raw = 0
     trials = 200_000
     worst_raw = 1.0
     for _ in range(trials):
-        n = float(rng.integers(1, 12))
+        n = float(rng.integers(2, 12))
         H = float(rng.uniform(0.0, 1.2))
         h0 = float(rng.uniform(1e-3, 0.5))
         sg = float(rng.uniform(0.0, 6.0))
-        K = n * (H + h0)
+        c = H + h0
         # semi-log scale, the one the manuscript's algebra actually uses
-        d_loga = K
-        d_logt = K / (n + K * sg)
-        if not d_loga / d_logt >= n - 1e-9:
+        d_loga = (n - 1) * c
+        d_logt = n * c / (n + n * c * sg)
+        if not d_loga / d_logt >= (n - 1) - 1e-9:
             bad_log += 1
         # raw scale
-        d_a_raw = K * math.exp(-K * sg)
-        d_t_raw = K
+        d_a_raw = (n - 1) * c * math.exp(-(n - 1) * c * sg)
+        d_t_raw = n * c
         r = d_a_raw / d_t_raw
         worst_raw = min(worst_raw, r) if sg > 0 else worst_raw
         if sg > 0 and r >= 1.0:
             bad_raw += 1
     say(f"Over {trials:,} random (n, H, h0, sigma) draws:")
     say(f"  On the log pair the manuscript derives — |d log a/d sigma| against")
-    say(f"    d log t/d sigma — the ratio was at least n in {trials-bad_log:,} of")
-    say(f"    {trials:,} draws and fell short in {bad_log}. The manuscript's")
-    say(f"    factor n*(1+sigma*(H+h0)) is therefore right on that pair.")
+    say(f"    d log t/d sigma — the ratio was at least n - 1 in {trials-bad_log:,} of")
+    say(f"    {trials:,} draws (n >= 2) and fell short in {bad_log}. The factor")
+    say(f"    (n-1)*(1+sigma*(H+h0)) is therefore right on that pair.")
     say(f"  On the raw pair — |d a/d sigma| against d t/d sigma — the ratio is")
-    say(f"    exactly exp(-K*sigma), which is 1 at zero severity and strictly")
-    say(f"    below 1 above it. Draws in which raw accuracy came out as the MORE")
+    say(f"    exactly ((n-1)/n)*exp(-(n-1)*c*sigma), which is below 1 at every")
+    say(f"    severity. Draws in which raw accuracy came out as the MORE")
     say(f"    severity-sensitive channel: {bad_raw} of {trials:,}. Smallest ratio")
     say(f"    seen: {worst_raw:.3g}. The direction is reversed on this pair.")
     say()
     say("So the direction of the claim is a property of the response scale, not")
     say("of the model: on log accuracy against log time accuracy is more")
-    say("sensitive by a factor of at least n; on raw accuracy against raw time it")
-    say("is LESS sensitive, by exactly exp(-K*sigma). The scale-free statement is")
-    say("the invariant t + log a = n, which fixes one channel given the other at")
+    say("sensitive by a factor of at least n - 1; on raw accuracy against raw time")
+    say("it is LESS sensitive. The scale-free statement is the identity")
+    say("t = n + [n/(n-1)]*(-log a), which fixes one channel given the other at a")
     say("fixed unit count and says nothing about which moves faster.")
     say()
     say("NEGATIVE CONTROL. Break the layer's coupling — give accuracy and time")
     say("different severity coefficients — and the invariant must stop holding.")
     n, H, h0, sg = 5.0, 0.6, 0.05, 0.4
-    K = n * (H + h0)
-    resid_true = (n + K * sg) + (-K * sg) - n
-    resid_ctrl = (n + 1.7 * K * sg) + (-K * sg) - n
-    say(f"  as specified:      t + log a - n = {resid_true:+.3e}")
-    say(f"  decoupled control: t + log a - n = {resid_ctrl:+.3e}")
+    c = H + h0
+    loga = -(n - 1) * c * sg
+    resid_true = (n + n * c * sg) - (n + (n / (n - 1)) * (-loga))
+    resid_ctrl = (n + 1.7 * n * c * sg) - (n + (n / (n - 1)) * (-loga))
+    say(f"  as specified:      t - (n + [n/(n-1)](-log a)) = {resid_true:+.3e}")
+    say(f"  decoupled control: t - (n + [n/(n-1)](-log a)) = {resid_ctrl:+.3e}")
     ok = abs(resid_true) < 1e-12 < abs(resid_ctrl)
     say(f"CONTROL FIRES: {ok}")
     say()
     say("And the stronger consequence, which is what limits §2.2's wording: the")
-    say("layer DOES separate the channels across unit counts. t = n - log a is a")
-    say("family of parallel lines indexed by n, so two settings can hold accuracy")
+    say("layer DOES separate the channels across unit counts. t = n + [n/(n-1)](-log a)")
+    say("is a family of lines indexed by n, so two settings can hold accuracy")
     say("equal and move time, or raise both.")
     # equal accuracy, different time
     n1, n2 = 2.0, 8.0
     target = math.log(0.8)
-    s1 = -target / (n1 * (H + h0))
-    s2 = -target / (n2 * (H + h0))
+    s1 = -target / ((n1 - 1) * (H + h0))
+    s2 = -target / ((n2 - 1) * (H + h0))
     t1 = n1 + n1 * (H + h0) * s1
     t2 = n2 + n2 * (H + h0) * s2
     say(f"  equal accuracy 0.800: n = {n1:.0f} gives t = {t1:.4f}; "
         f"n = {n2:.0f} gives t = {t2:.4f}")
     # both higher
-    a1 = math.exp(-n1 * (H + h0) * 0.5)
+    a1 = math.exp(-(n1 - 1) * (H + h0) * 0.5)
     tt1 = n1 * (1 + (H + h0) * 0.5)
-    a2 = math.exp(-n2 * (H + h0) * 0.05)
+    a2 = math.exp(-(n2 - 1) * (H + h0) * 0.05)
     tt2 = n2 * (1 + (H + h0) * 0.05)
     say(f"  slow AND accurate:   (a, t) = ({a1:.4f}, {tt1:.4f}) vs "
         f"({a2:.4f}, {tt2:.4f}) — the second is both more accurate and slower.")
@@ -477,7 +512,10 @@ def check4():
     say(f"    Recovered mu = {est[0]:.10f} (true {mu0}), s = {est[1]:.10f} "
         f"(true {s0}).")
     resid = float(np.max(np.abs(Amat @ est - x)))
-    say(f"    Max residual {resid:.3e}; the design matrix has condition number "
+    # printed as a bound, not a raw float: the last digit moves with the numpy/BLAS build
+    # (1.776e-15 recorded, 1.998e-15 on anaconda numpy 1.20.1; run 2026-12-18x x1, B-5117)
+    rtxt = "below 1e-14" if resid < 1e-14 else f"{resid:.3e}, NOT below 1e-14"
+    say(f"    Max residual {rtxt}; the design matrix has condition number "
         f"{np.linalg.cond(Amat):.3g}, so the solution is unique, not merely one")
     say("    of a family. With the thresholds anchored, mu and s are ordinary")
     say("    estimable location and scale parameters.")

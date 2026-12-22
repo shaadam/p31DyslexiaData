@@ -109,11 +109,26 @@ content). The script that measured the mora row is not included, and no check he
   source keeps its own licence, listed in that repository's `inst/extdata/data-licenses/`.
 - `JmdictFurigana.txt`, release 2.3.1+2026-07-25 of JmdictFurigana (Doublevil, MIT), built from
   JMdict and KANJIDIC of the Electronic Dictionary Research and Development Group (CC BY-SA 4.0).
-- `fr_50k.txt`, the 2018 French FrequencyWords list (CC BY-SA 4.0 content).
+- `fr_50k.txt`, `de_50k.txt`, `es_50k.txt` and `fi_50k.txt`, the 2018 French, German, Spanish and Finnish
+  FrequencyWords lists (CC BY-SA 4.0 content).
 
 Two files must be downloaded by hand; `fetch_sources.py` checks them when present:
 
 - `FLP.words.csv`, the French Lexicon Project item file (Ferrand et al., 2010), from Open Lexicon,
   http://www.lexique.org (CC BY-SA 4.0).
 - `data_study1_long.sav`, from the deposit of Hess et al. (2026), https://osf.io/3tcu8/, file
-  `study_data_and_script_revised.zip` (CC BY 4.0).
+  `study_data_and_script_revised.zip`. The article is published under CC BY 4.0; the deposit's own
+  licence is the one its OSF page states.
+
+## Published values transcribed into the code
+
+Some scripts compare the model with published results, and the values they compare against are typed
+into the code from the publications, with the source named beside each value. No dataset comes with
+them:
+
+- `model/ziegler.py`: the regression weights and the hierarchical-model coefficients of Ziegler et al.
+  (2010), their Tables 2 and 3, and the onset-entropy depth index they use (Borgwaldt et al., 2005).
+- `model/evidence.py` and `data/evidence_scorecard.txt`: the published findings the scorecard tests
+  (the paper's Table B1), each with its source.
+- `pipeline/run_development.py` and the raw-latency check compare with the coefficients that
+  Hess et al. (2026) report.

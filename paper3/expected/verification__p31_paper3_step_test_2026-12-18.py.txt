@@ -1,0 +1,49 @@
+H_phoneme order: [('Finnish', 0.0292), ('Hungarian', 0.0465), ('French', 0.4703), ('Dutch', 0.5471), ('Portuguese', 0.9851)]
+P1 raw n=4000: {'Finnish': 0.78, 'Hungarian': 0.695, 'Dutch': 0.651, 'Portuguese': 0.669, 'French': 0.669} PASS
+   n=4000 sqrt  {'Finnish': 0.731, 'Hungarian': 0.595, 'Dutch': 0.696, 'Portuguese': 0.771, 'French': 0.78} A=True B=False C=+0.70
+   n=4000 log   {'Finnish': 0.635, 'Hungarian': 0.47, 'Dutch': 0.687, 'Portuguese': 0.827, 'French': 0.85} A=True B=False C=+0.90
+   n=4000 rank  {'Finnish': 0.583, 'Hungarian': 0.295, 'Dutch': 0.692, 'Portuguese': 0.907, 'French': 0.91} A=True B=False C=+0.90
+
+baseline           raw   {'Finnish': 0.774, 'Hungarian': 0.654, 'Dutch': 0.669, 'Portuguese': 0.695, 'French': 0.696} A(Fr>Fi)=False B(monotone)=False C=+0.00
+baseline           sqrt  {'Finnish': 0.715, 'Hungarian': 0.549, 'Dutch': 0.703, 'Portuguese': 0.786, 'French': 0.797} A(Fr>Fi)=True B(monotone)=False C=+0.70
+baseline           log   {'Finnish': 0.617, 'Hungarian': 0.427, 'Dutch': 0.685, 'Portuguese': 0.833, 'French': 0.857} A(Fr>Fi)=True B(monotone)=False C=+0.90
+baseline           rank  {'Finnish': 0.569, 'Hungarian': 0.264, 'Dutch': 0.686, 'Portuguese': 0.91, 'French': 0.912} A(Fr>Fi)=True B(monotone)=False C=+0.90
+   readers at accuracy 0: {'Finnish': 229, 'Hungarian': 99, 'Dutch': 853, 'Portuguese': 1075, 'French': 1087}
+   rank among readers: {'Finnish': 0.381, 'Hungarian': 0.143, 'Dutch': 0.399, 'Portuguese': 0.915, 'French': 0.963} A=True
+reach@old-lambda   raw   {'Finnish': 0.686, 'Hungarian': 0.681, 'Dutch': 0.564, 'Portuguese': 0.388, 'French': 0.696} A(Fr>Fi)=True B(monotone)=False C=+0.00
+reach@old-lambda   sqrt  {'Finnish': 0.77, 'Hungarian': 0.768, 'Dutch': 0.685, 'Portuguese': 0.506, 'French': 0.797} A(Fr>Fi)=True B(monotone)=False C=+0.00
+reach@old-lambda   log   {'Finnish': 0.807, 'Hungarian': 0.809, 'Dutch': 0.786, 'Portuguese': 0.632, 'French': 0.857} A(Fr>Fi)=True B(monotone)=False C=+0.10
+reach@old-lambda   rank  {'Finnish': 0.863, 'Hungarian': 0.87, 'Dutch': 0.788, 'Portuguese': 0.557, 'French': 0.912} A(Fr>Fi)=True B(monotone)=False C=+0.10
+   readers at accuracy 0: {'Finnish': 1069, 'Hungarian': 1090, 'Dutch': 1445, 'Portuguese': 1767, 'French': 1087}
+   rank among readers: {'Finnish': 0.472, 'Hungarian': 0.561, 'Dutch': 0.953, 'Portuguese': 0.954, 'French': 0.963} A=True
+reachability       raw   {'Finnish': 0.71, 'Hungarian': 0.686, 'Dutch': 0.593, 'Portuguese': 0.548, 'French': 0.739} A(Fr>Fi)=True B(monotone)=False C=+0.00
+reachability       sqrt  {'Finnish': 0.786, 'Hungarian': 0.773, 'Dutch': 0.714, 'Portuguese': 0.675, 'French': 0.833} A(Fr>Fi)=True B(monotone)=False C=+0.00
+reachability       log   {'Finnish': 0.814, 'Hungarian': 0.814, 'Dutch': 0.811, 'Portuguese': 0.789, 'French': 0.882} A(Fr>Fi)=True B(monotone)=False C=+0.10
+reachability       rank  {'Finnish': 0.885, 'Hungarian': 0.886, 'Dutch': 0.823, 'Portuguese': 0.778, 'French': 0.94} A(Fr>Fi)=True B(monotone)=False C=+0.10
+   readers at accuracy 0: {'Finnish': 990, 'Hungarian': 1080, 'Dutch': 1370, 'Portuguese': 1466, 'French': 954}
+   rank among readers: {'Finnish': 0.617, 'Hungarian': 0.696, 'Dutch': 0.972, 'Portuguese': 0.988, 'French': 0.973} A=True
+reach@sane-pop     raw   {'Finnish': 0.588, 'Hungarian': 0.637, 'Dutch': 0.966, 'Portuguese': 0.938, 'French': 0.969} A(Fr>Fi)=True B(monotone)=False C=+0.90
+reach@sane-pop     sqrt  {'Finnish': 0.492, 'Hungarian': 0.544, 'Dutch': 0.944, 'Portuguese': 0.95, 'French': 0.939} A(Fr>Fi)=True B(monotone)=True C=+0.70
+reach@sane-pop     log   {'Finnish': 0.402, 'Hungarian': 0.454, 'Dutch': 0.886, 'Portuguese': 0.913, 'French': 0.877} A(Fr>Fi)=True B(monotone)=True C=+0.70
+reach@sane-pop     rank  {'Finnish': 0.752, 'Hungarian': 0.827, 'Dutch': 0.995, 'Portuguese': 0.998, 'French': 0.993} A(Fr>Fi)=True B(monotone)=True C=+0.70
+   readers at accuracy 0: {'Finnish': 14, 'Hungarian': 14, 'Dutch': 44, 'Portuguese': 213, 'French': 14}
+   rank among readers: {'Finnish': 0.747, 'Hungarian': 0.823, 'Dutch': 0.994, 'Portuguese': 0.998, 'French': 0.993} A=True
+baseline@sane-pop  raw   {'Finnish': 0.209, 'Hungarian': 0.214, 'Dutch': 0.66, 'Portuguese': 0.272, 'French': 0.969} A(Fr>Fi)=True B(monotone)=False C=+0.90
+baseline@sane-pop  sqrt  {'Finnish': 0.27, 'Hungarian': 0.314, 'Dutch': 0.721, 'Portuguese': 0.202, 'French': 0.939} A(Fr>Fi)=True B(monotone)=False C=+0.40
+baseline@sane-pop  log   {'Finnish': 0.327, 'Hungarian': 0.395, 'Dutch': 0.75, 'Portuguese': 0.163, 'French': 0.877} A(Fr>Fi)=True B(monotone)=False C=+0.40
+baseline@sane-pop  rank  {'Finnish': 0.381, 'Hungarian': 0.449, 'Dutch': 0.808, 'Portuguese': 0.072, 'French': 0.993} A(Fr>Fi)=True B(monotone)=False C=+0.40
+   readers at accuracy 0: {'Finnish': 0, 'Hungarian': 0, 'Dutch': 8, 'Portuguese': 14, 'French': 14}
+   rank among readers: {'Finnish': 0.381, 'Hungarian': 0.449, 'Dutch': 0.805, 'Portuguese': 0.095, 'French': 0.993} A=True
+
+P2 raw predicate B fails in all five configurations (scorecard 'fail' x5): PASS
+N1 rank unchanged under exp: HOLDS
+N2 non-monotone map moves rank assoc by 0.619 FIRES
+N3 reversed-order predicate flips a verdict: FIRES
+
+SUMMARY per configuration (A = French above Finnish; B = Table B1 monotone predicate):
+  baseline           raw:A=n,B=n  sqrt:A=Y,B=n  log:A=Y,B=n  rank:A=Y,B=n
+  reach@old-lambda   raw:A=Y,B=n  sqrt:A=Y,B=n  log:A=Y,B=n  rank:A=Y,B=n
+  reachability       raw:A=Y,B=n  sqrt:A=Y,B=n  log:A=Y,B=n  rank:A=Y,B=n
+  reach@sane-pop     raw:A=Y,B=n  sqrt:A=Y,B=Y  log:A=Y,B=Y  rank:A=Y,B=Y
+  baseline@sane-pop  raw:A=Y,B=n  sqrt:A=Y,B=n  log:A=Y,B=n  rank:A=Y,B=n
+ALL CONTROLS HOLD/FIRE

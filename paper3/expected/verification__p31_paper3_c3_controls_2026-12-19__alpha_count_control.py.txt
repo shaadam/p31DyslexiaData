@@ -1,0 +1,11 @@
+R1 admissible band: 5 alpha values, route A vs route B mismatching cells: [(1.5, ['English'])]; LP/grid disagreements inside route B: 0
+     English at alpha=1.5: collapsed morpheme rung (N = 40307), row outside route B
+R2 admissible band, route B: Germanic-only split at 0 of 5; losing the rung at every alpha: none
+R2 admissible band, route A: Germanic-only split at 0 of 5; losing the rung at every alpha: ['English']
+R1 wide box: 5 alpha values, route A vs route B mismatching cells: [(0.4, ['Finnish']), (1.5, ['English'])]; LP/grid disagreements inside route B: 0
+     Finnish at alpha=0.4: grid miss in route A (route B's LP finds a selecting point)
+     English at alpha=1.5: collapsed morpheme rung (N = 40307), row outside route B
+R2 wide box, route B: Germanic-only split at 1 of 5; losing the rung at every alpha: none
+R2 wide box, route A: Germanic-only split at 1 of 5; losing the rung at every alpha: ['English']
+N1 planted useless Danish morpheme rung at alpha=1.0 (1 row): wide-box split now 0 of 5: FIRES
+ALL CHECKS HOLD AND THE CONTROL FIRES

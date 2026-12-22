@@ -1,0 +1,41 @@
+English phoneme grain used here: H 0.9254 N 331
+
+A. Raw decode time per letter, German, equal severities, tau = 2, lambda = 2e-4, kappa = 2e-3
+  acquisition  severities at which the reader can read: 2511; never falls with severity: True; largest fall 14.11%
+  plain        severities at which the reader can read: 4122; never falls with severity: False; largest fall 11.96%
+  control (plain version differs): FIRES
+
+B. Critical severity, tau = 2, lambda = 2e-4: four-grain ladder -> byte-pair set
+  Portuguese 0.339 -> 0.438
+  Danish     0.188 -> 0.291
+  English    0.193 -> 0.216
+  German     0.412 -> 0.553
+  Norwegian  0.369 -> 0.569
+  Dutch      0.402 -> 0.547
+  French     0.335 -> 0.452
+  Italian    0.607 -> 0.652
+  Swedish    0.539 -> 0.646
+  Spanish    0.771 -> 0.873
+  Hungarian  0.981 -> 0.983
+  Finnish    0.749 -> 0.931
+  moved: 12 of 12
+  control (byte-pair rows removed, no value moves): FIRES
+
+C. Sweep of the acquisition rate kappa
+     kappa  Japanese fails  syllable grains never selected  orderings reversed
+    0.0002  yes, at 0.698                                6        12 of 66
+    0.0005  yes, at 0.698                                7        13 of 66
+    0.0010  yes, at 0.698                                8        17 of 66
+    0.0020  yes, at 0.698                                8        17 of 66
+    0.0050  yes, at 0.698                               10        17 of 66
+    0.0200  yes, at 0.698                               11        17 of 66
+    0.0500  yes, at 0.698                               11        17 of 66
+    0.2000  yes, at 0.698                               11        17 of 66
+  control (kappa = 0): 0 of 66 reversed: FIRES
+
+D. Storage cost above which the smallest grain has the lowest cost at every severity (Appendix A.7's exact test)
+  kappa = 2e-3: 1.680e-04, set by Portuguese's syllable grain
+  grid check, severities 0.001 to 3: 2% below the edge the grain changes in ['Portuguese']; 2% above in []
+  control (a change just below the edge, none just above): FIRES
+
+ALL CONTROLS FIRE

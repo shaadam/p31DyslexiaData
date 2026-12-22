@@ -2,7 +2,7 @@
 
     python3 fetch_sources.py
 
-Writes into data/raw/. Nothing here is redistributed in this folder. Three files
+Writes into data/raw/. Nothing here is redistributed in this folder. Six files
 download automatically; two have to be downloaded by hand (their hosts do not serve
 a stable direct link), and this script checks them if they are present.
 
@@ -28,6 +28,18 @@ AUTO = {
         "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fr/"
         "fr_50k.txt",
         "f81f7c570b6433764da99aa30f4dfb08d81c5926301377b709af23a13b1f9596"),
+    "de_50k.txt": (
+        "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/"
+        "de_50k.txt",
+        "d9e50546fd7e8b6fe6542a2b33c51d1331092b2a3916ec09f80d97856068705b"),
+    "es_50k.txt": (
+        "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/"
+        "es_50k.txt",
+        "dcff3ad4316192f4dc4ff7d26e637c6ff314ef1ca0f3f720c5649018a71056c0"),
+    "fi_50k.txt": (
+        "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fi/"
+        "fi_50k.txt",
+        "8bc1d43dd54ea0c4432b1f6ae497759a332e984224819cf8a4f2337681c803b4"),
 }
 
 BY_HAND = {

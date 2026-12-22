@@ -10,7 +10,7 @@ run_germanic_test -- every driver that segments. It survived the commit because
 not see it, and nothing else run that day touched a segmenter.
 
     from pipeline.numbers import VALUES
-    VALUES["schmalz.ratio.de"]()   -> "1.41"
+    VALUES["schmalz.ratio.de"]()   -> "1.38"
 
 WHY THIS EXISTS, AND WHY IT IS NOT "EVERY NUMBER IN THE MANUSCRIPT". Twelve
 stale captions have been found by hand, one at a time. The obvious fix -- move

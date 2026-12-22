@@ -4,7 +4,7 @@ X4 re-derivation: paper 3's response layer under the ADOPTED convention
 implements it (word_accuracy, decode_time). Every claim carries a control that
 can fail. Also re-checks R2's link-form crossing identity (cycles return, A.3).
 
-Run: python3 verification/p31_x4-cycles-repairs_2026-10-09/p31_x4_response_rederive.py
+Run: python3 verification/p31_coupling_rederive_2026-10-09/p31_response_rederive.py
 """
 import sys, math, random
 import sympy as sp

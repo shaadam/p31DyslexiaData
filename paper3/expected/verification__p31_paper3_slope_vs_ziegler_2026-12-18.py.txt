@@ -1,0 +1,14 @@
+onset entropy: {'fi': 0.0, 'hu': 0.17, 'nl': 0.23, 'pt': 0.42, 'fr': 0.46}
+Ziegler et al. Table 2 PA weights on reading accuracy: {'fi': 0.27, 'hu': 0.45, 'nl': 0.39, 'pt': 0.49, 'fr': 0.52}
+  step-wise test on their own weights: FAILS; OLS slope on onset entropy: +0.482
+controls: own slope +0.482 > 0, reversed -0.398 < 0, rising passes, reversed fails -> fire
+
+model slope of |r| on onset entropy (positive = Ziegler et al.'s direction)
+  baseline           raw:-0.11  sqrt:+0.30  log:+0.70  rank:+1.05
+  reach@old-lambda   raw:-0.30  sqrt:-0.25  log:-0.13  rank:-0.27
+  reachability       raw:-0.11  sqrt:-0.04  log:+0.07  rank:-0.03
+  reach@sane-pop     raw:+0.85  sqrt:+1.06  log:+1.15  rank:+0.54
+  baseline@sane-pop  raw:+1.08  sqrt:+0.77  log:+0.48  rank:+0.40
+
+20 cells read
+ALL CONTROLS FIRE

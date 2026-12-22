@@ -25,12 +25,12 @@ Configurations:
   l2-pointed-zero                     discriminating  search                  fail                fail                PASS                PASS                fail
   l2-unpointed-cost                   discriminating  search                  fail                PASS                PASS                PASS                fail
   pa-irrelevant-fluency               known-failure   paper                   fail                fail                fail                fail                fail
-  growth-slower-in-deeper             discriminating  paper                   PASS                PASS                PASS                PASS                PASS
+  growth-slower-in-deeper             not-scored      paper                    n/a                 n/a                 n/a                 n/a                 n/a
   predictor-weights-invariant         contested       paper                    n/a                 n/a                 n/a                 n/a                 n/a
   pa-weight-rises-with-depth          discriminating  paper                   fail                fail                fail                fail                fail
   pa-dominates-accuracy               discriminating  paper                   PASS                PASS                PASS                PASS                fail
   pa-beats-ran-speed-finnish          contested       paper                   PASS                PASS                fail                fail                PASS
-  ran-not-modulated                   contested       paper                   fail                PASS                fail                fail                PASS
+  ran-not-modulated                   contested       paper                   fail                PASS                fail                fail                fail
   pa-weight-rises-with-depth-fluency  discriminating  paper                   fail                fail                fail                PASS                fail
 
 The fork
@@ -52,7 +52,7 @@ The fork
     pa-weight-rises-with-depth-fluency   -> reach@sane-pop   [paper]
 
   Facts NO configuration explains: ran-advantage-graded, pa-irrelevant-fluency, pa-weight-rises-with-depth
-  Facts NOT EVALUABLE by any configuration (n/a, NOT failures): predictor-weights-invariant
+  Facts NOT EVALUABLE by any configuration (n/a, NOT failures): growth-slower-in-deeper, predictor-weights-invariant
    A predicate returning None means the model makes no crisp
    prediction about that finding -- a statement about the model's
    REACH rather than about its accuracy.
@@ -81,20 +81,20 @@ Statements and citations
       Above a severity, Japanese protection runs through the kanji-word route rather than kana -- the recombination argument that fixes lambda. At the adopted lambda that severity is 0.438, so the route serves the more impaired half of the range.
       DERIVED, not observed. Internal to the model (cost.py lambda derivation); the empirical case does not distinguish the routes. A derived fact cannot fail against the model it comes from, so its passing is not evidence.
   [english-no-lexicon] (paper)
-      An impaired English reader cannot escape by memorising the whole lexicon.
+      An impaired English reader cannot read by a memorised sight vocabulary alone.
       Wydell & Butterworth (1999) framing; universally assumed.
   [l2-pointed-zero] (search)
       An L2 reader lacking Hebrew morphology is unpenalised on pointed text.
-      PREDICTION, not yet observed. Section 8.1. Listed so the configurations can be compared on whether they can even express it.
+      OBSERVED AGAINST (an internal note, 2026-12-14). Shahar-Yames & Prior (2017), Reading and Writing 30(5):1065-1087, Table 2 p. 1075 (page image read): language-minority fifth graders read vowelized text less accurately than native readers, 92.3% against 94.4% (p < .05). A penalty on pointed text, not the zero this predicate asserts; the printed Table B1 row states the observed penalty.
   [l2-unpointed-cost] (search)
       The same L2 reader is penalised on unpointed text, where morphology carries the reading.
-      Hebrew pointed/unpointed comparisons: morphological knowledge is the dominant predictor of fluency in both scripts (search summary, papers unread).
+      Shahar-Yames & Prior (2017), Reading and Writing 30(5):1065-1087, Table 2 p. 1075 (page image read): language-minority fifth graders read unvowelized text less accurately than native readers, 87.8% against 91.6% (p < .01); about 4%, against the 28% the model predicts.
   [pa-irrelevant-fluency] (paper)
       Phonological awareness contributes essentially nothing to reading fluency in a transparent orthography.
       CORRECTED 2026-08-18 -- the predicate below tests Finnish, and the citation was Hebrew (search summary, paper unread) the whole time; that mismatch is fixed, not just noted. Khanolainen, Psyridou, Eklund, Aro & Torppa (2024), Scientific Studies of Reading 28(5):485-509, doi:10.1080/10888438.2024.2346323, read via open-access PMC (PMC11346386, no page numbers in that format -- cited by table). 200 Finnish children, growth-curve models of reading fluency from Grade 2 to age 23: RAN (ages 5-6) is a significant predictor at every modelled interval (beta -.374, -.316, -.173, -.348, all p<.01 or better); phonological awareness (age 5) is non-significant at every one (-.073, -.014, -.013, -.117, -.119, .203, none p<.05). The Hebrew pointed/unpointed claim this citation used to make is UNTOUCHED by this correction and stays open under the project notes -- it is a different language and a different, still-unread source.
   [growth-slower-in-deeper] (paper)
       Reading skill grows more slowly, and on a different trajectory, in a deeper orthography.
-      Caravolas, Lervag, Defior, Seidlova Malkova & Hulme (2013), Psychological Science 24(8):1398-1407, doi:10.1177/0956797612473122, abstract: 'the growth of reading skills is slower and follows a different trajectory in English than in two much more consistent orthographies (Spanish and Czech)'. 28 months from kindergarten. FIRST LONGITUDINAL evidence for the amplifier claim; everything else in this repo is cross-sectional. Czech is not computed here, so the test runs on two languages and is weak.
+      Caravolas, Lervag, Defior, Seidlova Malkova & Hulme (2013), Psychological Science 24(8):1398-1407, doi:10.1177/0956797612473122, abstract: 'the growth of reading skills is slower and follows a different trajectory in English than in two much more consistent orthographies (Spanish and Czech)'. 28 months from kindergarten. FIRST LONGITUDINAL evidence for the amplifier claim; everything else in this repo is cross-sectional. Not scored: the model states no growth curve, and the check used until 2026-12-22 compared only the measured ambiguity of English and Spanish.
   [predictor-weights-invariant] (paper)
       The cognitive predictors of reading do NOT differ in importance across orthographies of differing consistency.
       Caravolas et al. (2013) PS 24(8):1398-1407 abstract: 'phoneme awareness, letter-sound knowledge, and rapid automatized naming measured at the onset of literacy instruction did not differ in importance as predictors of variations in reading development among the three languages'; and Caravolas et al. (2012) PS 23(6):678-686, doi:10.1177/0956797611434536, same result over four languages. DIRECTLY CONTRADICTS Ziegler et al. (2010)'s gamma_11. Both are sourced; the literature disagrees.

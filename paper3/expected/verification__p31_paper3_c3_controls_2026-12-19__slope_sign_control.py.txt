@@ -1,0 +1,33 @@
+onset entropy: {'Finnish': 0.0, 'Hungarian': 0.17, 'Dutch': 0.23, 'Portuguese': 0.42, 'French': 0.46}
+
+P1 printed table, 2,000 readers, seed 31, mu = -1.0 (slope, sign, printed sign)
+  plain        every        raw   -0.1110  falls  printed falls  ok
+  plain        failing out  raw   +1.7589  rises  printed rises  ok
+  plain        every        sqrt  +0.3019  rises  printed rises  ok
+  plain        failing out  sqrt  +1.7314  rises  printed rises  ok
+  plain        every        log   +0.6958  rises  printed rises  ok
+  plain        failing out  log   +1.6900  rises  printed rises  ok
+  plain        every        rank  +1.0489  rises  printed rises  ok
+  plain        failing out  rank  +1.5922  rises  printed rises  ok
+  acquisition  every        raw   -0.3049  falls  printed falls  ok
+  acquisition  failing out  raw   +1.2440  rises  printed rises  ok
+  acquisition  every        sqrt  -0.2483  falls  printed falls  ok
+  acquisition  failing out  sqrt  +1.2501  rises  printed rises  ok
+  acquisition  every        log   -0.1281  falls  printed falls  ok
+  acquisition  failing out  log   +1.2408  rises  printed rises  ok
+  acquisition  every        rank  -0.2722  falls  printed falls  ok
+  acquisition  failing out  rank  +1.1202  rises  printed rises  ok
+P1 12 cells reproduce the printed pattern: True (cells: 16)
+
+N1 planted (seed 20261219): rising |corr| -> ['rises'] ; reversed -> ['falls']
+  rising slopes +1.072 +1.243 +1.317 +1.332 +1.072 +1.243 +1.317 +1.332
+  falling slopes -1.133 -1.256 -1.286 -1.282 -1.133 -1.256 -1.286 -1.282
+N1 rising reports rises: True; reversed reports falls: True -> fire
+
+N2 descriptive: share of the 120 entropy-to-language assignments with the same sign as the true assignment
+  plain        every        raw falls 60/120 (50%); sqrt rises 59/120 (49%); log rises 57/120 (48%); rank rises 59/120 (49%)
+  plain        failing out  raw rises 58/120 (48%); sqrt rises 60/120 (50%); log rises 59/120 (49%); rank rises 62/120 (52%)
+  acquisition  every        raw falls 63/120 (52%); sqrt falls 62/120 (52%); log falls 62/120 (52%); rank falls 59/120 (49%)
+  acquisition  failing out  raw rises 60/120 (50%); sqrt rises 60/120 (50%); log rises 60/120 (50%); rank rises 60/120 (50%)
+
+ALL CONTROLS FIRE

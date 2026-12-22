@@ -1,0 +1,5 @@
+matched English: letters/word 7.3450, phonemes 6.2223, syllables 2.4229
+POSITIVE matched rerun vs registry: PASS
+POSITIVE closed form = bisection at tau 2 (max diff 2.67e-12); NEGATIVE fires (diff 0.0018)
+wrote ./checks/p31_paper3_appendix-B_2026-12-04/tables.md
+wrote ./data/p31_paper3_appendix_tables.tsv: box 35, wedge 32, both versions 31 / 28; 18 scorecard facts

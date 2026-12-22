@@ -1,0 +1,14 @@
+  Portuguese  largest rise 0
+  Danish      largest rise 0
+  English     largest rise 0
+  German      largest rise 0
+  Norwegian   largest rise 0
+  Dutch       largest rise 0
+  French      largest rise 0
+  Italian     largest rise 0
+  Swedish     largest rise 0
+  Spanish     largest rise 0
+  Hungarian   largest rise 0
+  Finnish     largest rise 0
+  Japanese    largest rise 4.25e-05
+M1 twelve alphabetic orthographies never rise: True; N1 planted rising accuracy detected: FIRES

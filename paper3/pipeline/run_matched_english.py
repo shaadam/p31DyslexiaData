@@ -15,8 +15,9 @@ serves as the `m.` keys.
 
 WHAT "MATCHED" MEANS HERE. English H and N at all three rungs from the control
 table; letters per word and units per word measured on the same seed-31
-20,000-word sample run_control.py draws (morpheme units per word kept, because
-Morfessor is not installed; an earlier run bracketed it and nothing printed moves);
+20,000-word sample run_control.py draws (morpheme units per word kept at the
+full lexicon's 2.17; segmenting the matched sample gives 2.35, and the paper
+states which printed values that would change);
 English's byte-pair frontier rows re-trained on that sample. The other eleven
 languages are unchanged: their control-table phoneme and syllable rows equal the
 main table's. Their morpheme rows differ in the third decimal and are NOT

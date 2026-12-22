@@ -68,12 +68,12 @@ evidence scorecard
   l2-pointed-zero         search                fail              fail              PASS              PASS              fail
   l2-unpointed-cost       search                fail              PASS              PASS              PASS              fail
   pa-irrelevant-fluency   paper                 fail              fail              fail              fail              fail
-  growth-slower-in-deeper paper                 PASS              PASS              PASS              PASS              PASS
-  predictor-weights-invariantpaper                 fail              fail              fail              fail              fail
+  growth-slower-in-deeper paper                  n/a               n/a               n/a               n/a               n/a
+  predictor-weights-invariantpaper                  n/a               n/a               n/a               n/a               n/a
   pa-weight-rises-with-depthpaper                 fail              fail              fail              fail              fail
   pa-dominates-accuracy   paper                 PASS              PASS              PASS              PASS              fail
   pa-beats-ran-speed-finnishpaper                 PASS              PASS              fail              fail              PASS
-  ran-not-modulated       paper                 fail              PASS              fail              fail              PASS
+  ran-not-modulated       paper                 fail              PASS              fail              fail              fail
   pa-weight-rises-with-depth-fluencypaper                 fail              fail              fail              PASS              fail
 
 Reading this: compare reach@old-lambda with reach@sane-pop. They differ
