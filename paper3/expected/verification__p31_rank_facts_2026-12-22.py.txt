@@ -1,0 +1,4 @@
+fact 1 (share): 912 cases, 0 mismatches; CONTROL without the no-tie condition: 372 failures
+fact 2 (same readers at one cutoff): 119232 cases, 0 mismatches; CONTROL weak inequality: 26688 mismatches
+fact 3 (every cutoff <=> same strict order, no ties): 69888 pairs, 0 mismatches
+PASS

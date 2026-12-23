@@ -1,0 +1,21 @@
+1. Japanese with two counts of units per word (cost at zero severity: mora 0.131, kanji word 1.304)
+    written characters  n 3.678  leaves the mora at 0.438, fails on the mora at 0.698
+    ok   control: 0.44 and 0.698
+    kana units          n 5.516  leaves the mora at 0.260, fails on the mora at 0.414
+    ok   0.26 and 0.41
+2. Finnish, acquisition version: correlation of accuracy with each severity
+    all 4000 readers: phonological -0.66, naming -0.38
+    the 1837 who can read: phonological -0.43, naming -0.98
+    ok   the order reverses
+    ok   control: shuffled severity -0.00
+3. Is decode time monotone in severity in every orthography?
+    kappa 0.0002: no
+    kappa 0.001: no
+    kappa 0.002: yes
+    kappa 0.2: yes
+    ok   no at 1e-3 and below, yes at the adopted 2e-3
+4. German's length slope on the phoneme grain
+    from severity 0.2077 to zero the slope falls by 12.0%
+    ok   at most 12%
+    ok   control: from the morpheme grain at 0.35 the slope rises
+ALL PASS

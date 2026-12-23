@@ -245,15 +245,14 @@ LABELS = {
 ROLE = {"discriminating": "compares", "guard": "check", "known-failure": "known failure",
         "contested": "contested", "not-scored": "not scored"}
 MARK = {"PASS": "yes", "fail": "no", "n/a": "n/a"}
-# an internal note (Adam 2026-12-13, option A): the registry predicate "l2-pointed-zero"
+# The registry predicate "l2-pointed-zero"
 # asserts a ZERO penalty on pointed text, but the held source (Shahar-Yames &
 # Prior 2017, Table 2, p. 1075) observes a penalty. The printed row states the
 # observed finding, so its cells are the negation of the predicate's verdict
 # in the three reachability configurations (checked: the penalty is nonzero
 # whenever the predicate fails there, and the grain is never None). The two
 # plain columns read "n/a": the plain version has no second-language reader,
-# and the caption defines "n/a" as no prediction (G01 round 5 F04, run
-# 2026-12-18f f1; until then they read "no"). This applies to every
+# and the caption defines "n/a" as no prediction. This applies to every
 # search-provenance row, i.e. both Hebrew rows.
 FLIP_ROWS = ("l2-pointed-zero",)
 PLAIN_COLS = ("baseline", "baseline@sane-pop")

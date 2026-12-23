@@ -1,7 +1,7 @@
 """Run every script behind the numbers of Paper 3 and check that they come out.
 
     python3 run_all.py                    # the core run: no network, under 15 minutes
-    python3 run_all.py --with-downloads   # also the eight checks that need third-party files
+    python3 run_all.py --with-downloads   # also the ten checks that need third-party files
     python3 run_all.py --record           # maintainer: record the expected outputs
 
 The core run executes each script in SCRIPTS from this folder, then checks three
@@ -73,6 +73,9 @@ SCRIPTS = [
     ("verification/p31_paper3_c3_controls_2026-12-19/hungarian_threshold.py", []),
     ("verification/p31_paper3_c3_controls_2026-12-19/slope_sign_control.py", []),
     ("verification/p31_paper3_supporting_numbers_2026-12-22.py", []),
+    ("verification/p31_paper3_worked_examples_2026-12-22.py", []),
+    ("verification/p31_rank_facts_2026-12-22.py", []),
+    ("verification/p31_paper3_premise_checks_2026-12-22.py", []),
 ]
 
 # Each needs a third-party file in data/raw/ (see README.md, "Optional checks").
@@ -84,6 +87,8 @@ OPTIONAL = [
     ("pipeline/run_development.py", [], ["data_study1_long.sav"]),
     ("verification/p31_paper3_raw_latency_2026-12-18/raw_latency_slopes.py", [], ["data_study1_long.sav"]),
     ("verification/p31_paper3_c3_controls_2026-12-19/hess_interval_control.py", [], ["data_study1_long.sav"]),
+    ("verification/p31_paper3_premise_checks_2026-12-22.py", ["kana"], ["JmdictFurigana.txt"]),
+    ("verification/p31_paper3_premise_checks_2026-12-22.py", ["latency"], ["data_study1_long.sav"]),
     ("verification/p31_verify_rows_1_23_1_24_2026-09-08.py", [], ["de_50k.txt", "es_50k.txt", "fi_50k.txt"]),
 ]
 

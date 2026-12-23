@@ -659,7 +659,7 @@ FACTS = [
     dict(id="l2-pointed-zero", tag="discriminating", provenance="search",
          statement="An L2 reader lacking Hebrew morphology is unpenalised on "
                    "pointed text.",
-         citation="OBSERVED AGAINST (an internal note, 2026-12-14). Shahar-Yames & Prior "
+         citation="OBSERVED AGAINST. Shahar-Yames & Prior "
                   "(2017), Reading and Writing 30(5):1065-1087, Table 2 p. "
                   "1075 (page image read): language-minority fifth graders "
                   "read vowelized text less accurately than native readers, "

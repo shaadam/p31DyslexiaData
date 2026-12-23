@@ -1,0 +1,52 @@
+A. Worked examples, lambda = 2e-4, tau = 2
+  English   fails past 0.193; switches below it: none
+            cost at zero severity: phoneme 0.992, syllable 2.907, morpheme 2.209, word 8.000
+  German    fails past 0.412; switches below it: phoneme to morpheme at 0.2077
+            cost at zero severity: phoneme 0.639, syllable 1.761, morpheme 1.526, word 8.000
+  Japanese  fails past no severity; switches below it: mora to kanji-word at 0.4381
+            cost at zero severity: mora 0.131, kanji-char 2.233, kanji-word 1.304
+  Finnish   fails past 0.749; switches below it: phoneme to syllable at 0.1501; syllable to morpheme at 0.6679
+            cost at zero severity: phoneme 0.043, syllable 0.617, morpheme 1.211, word 8.000
+  German with the phoneme grain alone fails past 0.251
+  German at the switch, equal severities: accuracy 0.479 before, 0.884 after
+  control (lambda = 4e-4 moves the switch, to 0.448): FIRES
+  Japanese kanji word minus mora, smallest difference over severities 0 to 20: acquisition version 1.089 bits
+  control (plain version, -52.383, the kanji word becomes the cheaper): FIRES
+
+B. Measured inputs (Table B5): H, N, units per word; then cost at zero severity
+  Portuguese  phoneme 0.9851 218 6.64 (1.029) | syllable 0.6991 3,186 2.96 (1.336) | morpheme 0.8087 5,233 2.09 (1.855) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.339
+  Danish      phoneme 0.9798 300 6.11 (1.040) | syllable 0.9839 5,367 2.63 (2.057) | morpheme 0.7244 6,214 1.99 (1.967) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.188
+  English     phoneme 0.9254 331 6.22 (0.992) | syllable 1.0051 9,508 2.42 (2.907) | morpheme 0.9520 6,287 2.17 (2.209) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.193
+  German      phoneme 0.6044 174 6.42 (0.639) | syllable 0.5104 6,252 2.45 (1.761) | morpheme 0.4668 5,296 2.15 (1.526) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.412
+  Norwegian   phoneme 0.5993 71 6.47 (0.614) | syllable 0.7854 5,245 2.49 (1.834) | morpheme 0.5964 5,082 2.05 (1.613) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.369
+  Dutch       phoneme 0.5471 151 6.53 (0.577) | syllable 0.5274 6,535 2.44 (1.834) | morpheme 0.4353 5,574 2.12 (1.550) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.402
+  French      phoneme 0.4703 533 5.24 (0.577) | syllable 0.2675 8,705 2.21 (2.009) | morpheme 0.4402 9,656 1.81 (2.371) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.335
+  Italian     phoneme 0.4318 182 6.98 (0.468) | syllable 0.5104 2,690 3.13 (1.048) | morpheme 0.5542 3,533 2.22 (1.261) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.607
+  Swedish     phoneme 0.4171 94 6.39 (0.436) | syllable 0.5782 5,714 2.47 (1.721) | morpheme 0.3668 5,302 2.06 (1.427) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.539
+  Spanish     phoneme 0.3233 97 7.00 (0.343) | syllable 0.2491 2,965 2.95 (0.842) | morpheme 0.2006 4,582 2.14 (1.117) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.771
+  Hungarian   phoneme 0.0465 87 6.80 (0.064) | syllable 0.0168 5,227 2.76 (1.062) | morpheme 0.0496 4,512 2.07 (0.952) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.981
+  Finnish     phoneme 0.0292 68 6.77 (0.043) | syllable 0.0388 2,889 2.94 (0.617) | morpheme 0.0402 5,856 2.05 (1.211) | word 0.0000 40,000 1.00 (8.000) | critical severity 0.749
+  Japanese    mora 0.1119 94 3.68 (0.131) | kanji-char 1.0704 5,814 3.68 (2.233) | kanji-word 0.1327 5,855 1.00 (1.304) | critical severity none
+  control (full-lexicon English phoneme row is 0.9360, 532): FIRES
+
+C. Danish syllable grain against a mixture of phoneme and morpheme grains with the same inventory
+  weight on the phoneme grain 0.1432 (one part to 5.98); mixture H 0.7610 against 0.9839, gap 0.2229
+  links per word: phoneme 5.11, syllable 1.635, morpheme 0.99, mixture 1.576
+  control (6,300 unit types make it dominated, 5,367 do not): FIRES
+
+D. Status of each syllable grain over the admissible band: four-grain ladder, byte-pair set
+  Portuguese used          used
+  Danish     shadowed      dominated
+  English    dominated     dominated
+  German     dominated     dominated
+  Norwegian  dominated     dominated
+  Dutch      dominated     dominated
+  French     used          used
+  Italian    used          used
+  Swedish    dominated     dominated
+  Spanish    used          shadowed
+  Hungarian  box-excluded  box-excluded
+  Finnish    used          shadowed
+  control (wide sweep 1e-6 to 100 lets Hungarian's be selected): FIRES
+
+ALL CONTROLS FIRE

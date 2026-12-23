@@ -14,44 +14,48 @@ This runs every script listed below from this folder and checks three things: ea
 exits without error, every file it writes is byte for byte the file included here, and every
 number the paper prints from the project's registry comes out of the code (`check_numbers.py`
 against `numbers.tsv`, which lists each such number with its section). It needs no network.
-It takes under 15 minutes on a 2026 laptop. Three timed runs, all while other jobs were running, took 407 and 467 seconds (all 44 scripts) and 709 seconds (43 scripts, before the last one was added), with Python 3.11.3, numpy 2.4.6, scipy 1.17.1 and sympy
+It takes under 15 minutes on a 2026 laptop. Five timed runs, all while other jobs were running, took between 321 seconds (46 scripts) and 709 seconds (43 scripts); the last one, with all 47 scripts, took 346 seconds, with Python 3.11.3, numpy 2.4.6, scipy 1.17.1 and sympy
 1.14.0, and prints `ALL CHECKS PASS` at the end. Each script also runs on its own, for example
 `python3 pipeline/run_duality.py`.
 
-cold-run: 7 min (407 s for 44 scripts in a fresh copy under `env -i`, Python 3.11.3, other jobs running, 2026-12-22)
+cold-run: 6 min (346 s for all 47 scripts in a fresh copy under `env -i`, Python 3.11.3, other jobs running, 2026-12-22)
 cold-run-reason: `pipeline/run_rime.py` recomputes the onset-rime grain for every language and takes about half of the time
 
 ## What each script reproduces
 
 The model is in `model/` (`cost.py` is the cost function and the response layer, `languages.py`
 reads the measured tables into orthographies, `theory.py` holds the propositions' checks,
-`partition.py` the per-word model of §2.3, `prevalence.py` and `population.py` the prevalence
+`partition.py` the partition version of Appendix C, `prevalence.py` and `population.py` the prevalence
 fit of §6.2, `evidence.py` and `ziegler.py` the published findings the model is scored against).
 `pipeline/canonical.py` computes every registry number from the files in `data/`.
 
 The measured tables are `data/entropy_table.tsv` (twelve alphabetic orthographies, four grains
 each, §3), `data/lexicon_size_control.tsv` (English on 20,000-word samples, §3),
 `data/japanese_grains.tsv` (§3, §6.1), `data/bpe_frontier.tsv` and `data/morph_sensitivity.tsv`
-(the denser grain sets of §5), and `data/rime_grain.tsv` (§8.1). The alphabetic tables are computed
+(the byte-pair set of §5 and the morpheme sensitivity rows), and `data/rime_grain.tsv` (§8.1). The alphabetic tables are computed
 from the aligned word lists in `data/align_<lang>.txt`. The aligner and the entropy measurement
 of `data/entropy_table.tsv` are in the deposit of Shavit (2026), the companion paper.
 `pipeline/run_morphs.py` and `pipeline/run_rime.py` here recompute the morpheme and rime rows.
 `NOTICES.md` says where the Japanese rows come from.
 
-The first table lists the scripts the paper names, with the sections that name them. The
+The first table lists the scripts the paper names, with the sections whose numbers they
+produce; the paper's Appendix D names them section by section. The
 second lists scripts that write files the registry or the first table's scripts read, or that
 recompute published comparisons the paper discusses; the paper does not name them.
 
-| Script | Named in | Computes |
+| Script | Sections it supports | Computes |
 |---|---|---|
 | `pipeline/run_convexification_gap.py` | §5 | the size of each shadowed grain's gap (`data/convexification_gap.txt`) |
 | `pipeline/run_matched_english.py` | §4, §6.1, Appendix A | the model's outputs on English's matched 20,000-word rows, which every comparison of English with another orthography uses (`data/matched_english_values.tsv`) |
 | `pipeline/run_kanji_route.py` | §6.1 | the Japanese reading routes, the severity at which Japanese moves to the kanji-word grain, and the storage price each route needs |
 | `verification/p31_paper3_supporting_numbers_2026-12-22.py` | §6.5, §8.1 | Table 3's 14% fall, the acquisition version's counts in Table 4, the storage cost of 1.7e-4, and the critical severities on the two sets of grains |
+| `verification/p31_paper3_worked_examples_2026-12-22.py` | §2.1, §5, §6.3, Appendix B | the severities and accuracies of the worked examples, every value of Table B5, the mixture that shadows Danish's syllable grain, and the statuses in Figure 2 |
+| `verification/p31_rank_facts_2026-12-22.py` | §4, Appendix A.8 | the three facts about ranks, by exhaustive enumeration, with two controls |
+| `verification/p31_paper3_premise_checks_2026-12-22.py` | §3, §6.4, §6.5 | what the assumed units per word do to Japanese, the predictor finding among readers who can read, the acquisition rate below which the term fails, and the 12% bound, each with a control |
 | `pipeline/run_evidence.py` | §6.5 (`data/evidence_scorecard.txt`) | the scorecard of the two model versions against published findings |
 | `verification/p31_paper3_review_triage_2026-09-24.py` | §2.1, §2.2, §6.2, §6.4, Appendix A | checks of the response layer, the prevalence fit's identification, the slope split and the turnover severities |
 | `verification/p31_coupling_rederive_2026-10-09/p31_response_rederive.py` | §2.2, Appendix A.1 | the response-layer identity on all 51 rungs, with its control |
-| `verification/p31_prevalence_gauge_2026-09-25.py` | §6.2 | the conditions under which the prevalence fit recovers the thresholds |
+| `verification/p31_prevalence_gauge_2026-09-25.py` | §6.2, Appendix A.9 | the conditions under which the prevalence fit recovers the thresholds |
 | `verification/p31_p5_floor_truncation_2026-09-25.py` | §6.3 | the grain-switch simulation (+0.311 against −0.820, 11 of 20 settings positive) |
 | `verification/p31_ordering_certificate_2026-09-25.py` | §7 | the exact certificate for the quotable orderings |
 | `verification/p31_derive_wave12_2026-09-17.py` | §6.1, §6.5, Appendix A | the counterexample searches for the appendix statements, the 4,000-orthography search of §6.5, and §6.1's 3.81 |
@@ -89,13 +93,13 @@ derivations in the paper's Appendix A are the proofs.
 
 ## Optional checks that need third-party files
 
-Eight checks read data that this folder does not redistribute. `python3 fetch_sources.py`
+Ten checks read data that this folder does not redistribute. `python3 fetch_sources.py`
 downloads six of the files into `data/raw/` and checks each one's SHA-256; two have to be
 downloaded by hand (see `NOTICES.md`). Then
 
     python3 run_all.py --with-downloads
 
-also runs the eight checks below:
+also runs the ten checks below:
 
 | Script | Reproduces | Needs |
 |---|---|---|
@@ -105,7 +109,8 @@ also runs the eight checks below:
 | `pipeline/run_development.py` | the German developmental test of §6.4 (−0.054 and +0.009, 75 items) | `data_study1_long.sav`, and the Python package pyreadstat (1.3.8 used) |
 | `verification/p31_paper3_raw_latency_2026-12-18/` | the raw-latency test of §6.4 (203 to 64 ms per letter; ratio 0.45) | `data_study1_long.sav`, read by the included standard-library reader, so pyreadstat is not needed |
 | `verification/p31_paper3_c3_controls_2026-12-19/hess_interval_control.py` | the shuffled and planted controls on §6.4's intervals | `data_study1_long.sav`, and the Python package pandas |
-| `verification/p31_verify_rows_1_23_1_24_2026-09-08.py` | the stored-word share of the per-word model, with its control (§2) | `de_50k.txt`, `es_50k.txt`, `fi_50k.txt` |
+| `verification/p31_paper3_premise_checks_2026-12-22.py kana` and `latency` | the written characters, kana units and kanji per spelling (§3); the raw length slope on correct responses alone (§6.4) | `JmdictFurigana.txt`; `data_study1_long.sav`, and the Python package pandas |
+| `verification/p31_verify_rows_1_23_1_24_2026-09-08.py` | the stored-word share of the partition version, with its control (Appendix C) | `de_50k.txt`, `es_50k.txt`, `fi_50k.txt` |
 
 The Dutch row of §8.1 (0.0017 over 7,111 items) is read from `data/item_level.tsv`. It was
 computed from the Dutch Lexicon Project's item file, which came with no licence for passing it on,

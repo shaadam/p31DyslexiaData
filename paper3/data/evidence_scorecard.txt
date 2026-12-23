@@ -85,7 +85,7 @@ Statements and citations
       Wydell & Butterworth (1999) framing; universally assumed.
   [l2-pointed-zero] (search)
       An L2 reader lacking Hebrew morphology is unpenalised on pointed text.
-      OBSERVED AGAINST (an internal note, 2026-12-14). Shahar-Yames & Prior (2017), Reading and Writing 30(5):1065-1087, Table 2 p. 1075 (page image read): language-minority fifth graders read vowelized text less accurately than native readers, 92.3% against 94.4% (p < .05). A penalty on pointed text, not the zero this predicate asserts; the printed Table B1 row states the observed penalty.
+      OBSERVED AGAINST. Shahar-Yames & Prior (2017), Reading and Writing 30(5):1065-1087, Table 2 p. 1075 (page image read): language-minority fifth graders read vowelized text less accurately than native readers, 92.3% against 94.4% (p < .05). A penalty on pointed text, not the zero this predicate asserts; the printed Table B1 row states the observed penalty.
   [l2-unpointed-cost] (search)
       The same L2 reader is penalised on unpointed text, where morphology carries the reading.
       Shahar-Yames & Prior (2017), Reading and Writing 30(5):1065-1087, Table 2 p. 1075 (page image read): language-minority fifth graders read unvowelized text less accurately than native readers, 87.8% against 91.6% (p < .01); about 4%, against the 28% the model predicts.

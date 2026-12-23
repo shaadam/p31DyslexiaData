@@ -3,11 +3,10 @@ Paper 3's model outputs on MATCHED English rows -> data/matched_english_values.t
 
     python3 pipeline/run_matched_english.py        (about two minutes)
 
-WHY. the project notes: a claim that compares N_g across languages must quote
+WHY. A claim that compares N_g across languages must quote
 data/lexicon_size_control.tsv, because English enters data/entropy_table.tsv at
 113,724 words and the other eleven at about 20,000. Paper 3 compares inventory
-counts across languages almost everywhere, so from an earlier run (an internal note, option B,
-2026-11-28) it quotes its model outputs on matched English rows. The tracked
+counts across languages almost everywhere, so it quotes its model outputs on matched English rows. The tracked
 artefacts stay full-lexicon, because Paper 2 (posted) and every other caller
 read them; this driver reruns the Paper 3 drivers in throwaway copies of the
 repository and writes the matched values to one table, which pipeline/canonical.py

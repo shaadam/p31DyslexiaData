@@ -56,7 +56,6 @@ m.gap.max	0.0146	5. Two reasons a grain is never chosen, and only one comes from
 m.gap.spread	12	5. Two reasons a grain is never chosen, and only one comes from the writing system
 m.gap.min_share	0.7	5. Two reasons a grain is never chosen, and only one comes from the writing system
 m.gap.max_share	15	5. Two reasons a grain is never chosen, and only one comes from the writing system
-m.gap.min	0.0012	5. Two reasons a grain is never chosen, and only one comes from the writing system
 m.duality.ladder.never	7	5. Two reasons a grain is never chosen, and only one comes from the writing system
 m.duality.ladder.dominated	5	5. Two reasons a grain is never chosen, and only one comes from the writing system
 m.duality.ladder.boxonly	1	5. Two reasons a grain is never chosen, and only one comes from the writing system
@@ -67,33 +66,34 @@ m.duality.frontier.shadowed	4	5. Two reasons a grain is never chosen, and only o
 m.duality.frontier.boxonly	7	5. Two reasons a grain is never chosen, and only one comes from the writing system
 m.pinned.en_sigma	0.166	6.1 The plain model predicts no Japanese dyslexia, at any severity
 m.pinned.moved	8	6.1 The plain model predicts no Japanese dyslexia, at any severity
-m.slope.cases	191	6.4 The plain model has developmental grain migration backwards
-m.slope.rise	77	6.4 The plain model has developmental grain migration backwards
-m.slope.fall	114	6.4 The plain model has developmental grain migration backwards
-m.slope.switch_rise	77	6.4 The plain model has developmental grain migration backwards
-m.slope.switch_fall	0	6.4 The plain model has developmental grain migration backwards
-m.slope.nosw_rise	0	6.4 The plain model has developmental grain migration backwards
-m.slope.nosw_fall	114	6.4 The plain model has developmental grain migration backwards
-m.slope.nosw_fall	114	6.4 The plain model has developmental grain migration backwards
-m.ordering.stable	45	7. The cost of the free parameters, measured
-m.ordering.total	66	7. The cost of the free parameters, measured
-m.ordering.unstable	21	7. The cost of the free parameters, measured
-m.ordering.bsweep_unstable	5	7. The cost of the free parameters, measured
-m.ordering.quotable	37	7. The cost of the free parameters, measured
-m.ordering.quotable_total	66	7. The cost of the free parameters, measured
-m.ordering.notquotable	29	7. The cost of the free parameters, measured
-m.ordering.certified_quotable	35	7. The cost of the free parameters, measured
-m.ordering.certified_quotable_total	66	7. The cost of the free parameters, measured
-m.ordering.certified_refuted_pairs	Danish/Dutch and Portuguese/Swedish	7. The cost of the free parameters, measured
-m.ordering.certified_wedge	32	7. The cost of the free parameters, measured
+m.slope.cases	191	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.rise	77	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.fall	114	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.switch_rise	77	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.switch_fall	0	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.nosw_rise	0	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.nosw_fall	114	6.4 The plain model reverses the developmental order of grain sizes
+m.slope.nosw_fall	114	6.4 The plain model reverses the developmental order of grain sizes
+m.ordering.stable	45	7. Sensitivity to the free parameters
+m.ordering.total	66	7. Sensitivity to the free parameters
+m.ordering.unstable	21	7. Sensitivity to the free parameters
+m.ordering.bsweep_unstable	5	7. Sensitivity to the free parameters
+m.ordering.quotable	37	7. Sensitivity to the free parameters
+m.ordering.quotable_total	66	7. Sensitivity to the free parameters
+m.ordering.notquotable	29	7. Sensitivity to the free parameters
+m.ordering.certified_quotable	35	7. Sensitivity to the free parameters
+m.ordering.certified_quotable_total	66	7. Sensitivity to the free parameters
+m.ordering.certified_refuted_pairs	Danish/Dutch and Portuguese/Swedish	7. Sensitivity to the free parameters
+m.ordering.certified_wedge	32	7. Sensitivity to the free parameters
 item.en.d	0.0038	8.1 Limitations
 item.en.n	31,513	8.1 Limitations
 item.nl.d	0.0017	8.1 Limitations
 item.nl.n	7,111	8.1 Limitations
 item.fr.d	0.0001	8.1 Limitations
 item.fr.n	15,429	8.1 Limitations
-m.p3.setwise	1	A.5 P3's exact hypothesis is a mixture condition, and it is §5's convexification
-m.p3.mixture	3	A.5 P3's exact hypothesis is a mixture condition, and it is §5's convexification
-m.pinned.en_sigma	0.166	A.6 The zero-assembly reserve is a singular limit, and layer 2 pins the perturbation
-m.pinned.ratio	22.9	A.6 The zero-assembly reserve is a singular limit, and layer 2 pins the perturbation
-m.pinned.moved	8	A.6 The zero-assembly reserve is a singular limit, and layer 2 pins the perturbation
+m.p3.setwise	1	A.5 Proposition 2's exact hypothesis is a mixture condition, and it is §5's convexification
+m.p3.mixture	3	A.5 Proposition 2's exact hypothesis is a mixture condition, and it is §5's convexification
+m.gap.min	0.0012	A.5 Proposition 2's exact hypothesis is a mixture condition, and it is §5's convexification
+m.pinned.en_sigma	0.166	A.6 The zero-assembly reserve is a singular limit, and layer 2 fixes the perturbation
+m.pinned.ratio	22.9	A.6 The zero-assembly reserve is a singular limit, and layer 2 fixes the perturbation
+m.pinned.moved	8	A.6 The zero-assembly reserve is a singular limit, and layer 2 fixes the perturbation
