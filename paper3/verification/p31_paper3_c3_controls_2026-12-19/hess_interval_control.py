@@ -12,7 +12,7 @@ alone cannot show that the procedure would return zero when there is no change, 
       c = -0.05, and separately c * (z-scored ambiguity). The interval must exclude zero and contain c.
       If the procedure cannot find a planted change of the printed size, the printed interval means nothing.
 
-Data: data/raw/data_study1_long.sav (Hess et al., 2026, OSF, CC BY 4.0; gitignored). Read through the stdlib SPSS reader
+Data: data/raw/data_study1_long.sav (Hess et al., 2026, OSF; the article is CC BY 4.0, the deposit names no licence; gitignored). Read through the stdlib SPSS reader
 shim of verification/p31_paper3_raw_latency_2026-12-18/, so pyreadstat is not needed.
 """
 import os, sys

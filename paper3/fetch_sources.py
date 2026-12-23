@@ -49,7 +49,7 @@ BY_HAND = {
         "ce88249324b495804e5e94a82b22a8ada5742f48d1a7a9de0a1cbb7092c3e4e6"),
     "data_study1_long.sav": (
         "Hess et al. (2026), OSF project https://osf.io/3tcu8/, file "
-        "study_data_and_script_revised.zip (CC BY 4.0); unzip and keep data_study1_long.sav",
+        "study_data_and_script_revised.zip (the article is CC BY 4.0; the deposit names no licence); unzip and keep data_study1_long.sav",
         "538e15500aa557fea5591d8865997641af760999ec9cbb421b226427f564a0dc"),
 }
 
