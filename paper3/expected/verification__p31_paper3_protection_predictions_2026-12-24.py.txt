@@ -1,0 +1,34 @@
+A. Readers of Japanese and of English at one severity, lambda = 2e-4, tau = 2
+  English cost at zero severity: phoneme 0.992, syllable 2.907, morpheme 2.209. Only the phoneme grain is affordable, and both versions charge
+  the smallest grain the same cost, so English reading fails past 0.193 in both versions
+  Japanese: the plain reader changes from the mora to the kanji word at 0.4381; the acquisition reader fails past 0.6981
+  severity  plain: grain, accuracy, time      acquisition: grain, accuracy, time
+       0.2  mora, 0.917, 3.797                mora, 0.917, 3.797
+      0.43  mora, 0.830, 3.934                mora, 0.830, 3.934
+      0.45  kanji-word, 1.000, 1.082          mora, 0.823, 3.946
+      0.55  kanji-word, 1.000, 1.100          mora, 0.788, 4.005
+      0.69  kanji-word, 1.000, 1.126          mora, 0.742, 4.089
+      0.71  kanji-word, 1.000, 1.130          fails
+       1.5  kanji-word, 1.000, 1.274          fails
+  between the two severities, plain accuracy is 1: True
+  between the two severities, the acquisition reader stays on the mora: True
+  between the two severities, acquisition accuracy falls: True
+  between the two severities, reading time rises in both: True
+  acquisition accuracy 0.827 at the change and 0.739 at the failure
+  control (below the change the two versions give the same accuracy): FIRES
+
+B. Sets of unambiguous whole-word symbols for words that can also be read by the mora, severity 0.44 against 0
+  added cost in bits, set size                    50     200     500    1000
+  acquisition, symbols read as wholes          0.051   0.190   0.419   0.690
+  acquisition, reader free to choose           0.051   0.190   0.419   0.759
+  pinned, symbols read as wholes               0.022   0.022   0.022   0.022
+  pinned, reader free to choose                0.022   0.022   0.022   0.091
+  read as wholes, the harm rises with set size in the acquisition version: True; it is the same at every size in the pinned variant: True
+  with a free choice of grain the pinned variant's harm can rise too: True
+  control (acquisition rate 0 makes the harm the same at every size): FIRES
+
+C. Japanese kanji word with a cost per unit that grows with severity
+  pinned variant: 1.304 bits plus 0.1827 bits for each unit of severity, so the kanji word is unaffordable past 3.81
+  control (0.3 bits at every severity leaves it affordable at severity 1000): FIRES
+
+ALL CHECKS HOLD

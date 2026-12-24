@@ -78,13 +78,15 @@ def build_vocab(freq_table, alignments_len, top=None):
     freq_table: {word: raw_count}
     alignments_len: {word: n_chunks}
     Words missing from either are dropped rather than guessed.
+    A word of n chunks has n - 1 links, so a one-chunk word has none, costs
+    nothing to assemble and is never stored.
     """
     words = [w for w in freq_table if w in alignments_len]
     words.sort(key=lambda w: -freq_table[w])
     if top:
         words = words[:top]
     total = sum(freq_table[w] for w in words)
-    return [(w, freq_table[w] / total, max(1, alignments_len[w] - 1))
+    return [(w, freq_table[w] / total, alignments_len[w] - 1)
             for w in words]
 
 

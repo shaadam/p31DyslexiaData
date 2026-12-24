@@ -111,13 +111,14 @@ def load(code, name):
 # =============================================================================
 def stored(vocab, H, sigma, size=None, h0=H0_DEFAULT, lam=LAM_STORE):
     """
-    The stored set. `size` None means the word's own chunk count is the link
-    count, which is what partition.py's callers pass; a number re-expresses the
-    word at a grain of that many graphemes per unit.
+    The stored set. A word of n units has n - 1 links. `size` None counts the
+    units of the word's own alignment; a number re-expresses the word at a grain
+    of that many graphemes per unit. A word with no link costs nothing to
+    assemble, so it is never stored.
     """
     out = set()
     for w, p, n_chunks in vocab:
-        n = n_chunks if size is None else max(0.0, n_chunks / size - 1.0)
+        n = max(0.0, (n_chunks if size is None else n_chunks / size) - 1.0)
         if memorise(p, n, H, sigma, lam, h0):
             out.add(w)
     return out
@@ -220,7 +221,7 @@ def part_c(data):
     out = {}
     for name, vocab, H in data:
         v = sorted(vocab, key=lambda t: -t[1])
-        prod = [p * n for _w, p, n in v]
+        prod = [p * (n - 1) for _w, p, n in v]     # links, one fewer than units
         # rank-compress the products, then count pairs i<j with prod_i < prod_j
         order = sorted(range(len(prod)), key=lambda i: prod[i])
         rank = [0] * len(prod)
@@ -321,14 +322,16 @@ def part_d(data):
     print("  something other than the ordering condition -- which is how the")
     print("  first version's error was caught.")
     for name, vocab, H in data[:1]:
-        flat = [(w, p, 5) for w, p, _n in vocab]
+        flat = [(w, p, 6) for w, p, _n in vocab]      # six units, five links
         P = {w: p for w, p, _n in flat}
         S = stored(flat, H, 0.15)
         outs = [P[w] for w, _p, _n in flat if w not in S]
         top_out = max(outs) if outs else 0.0
         bad = sum(1 for w in S if P[w] < top_out - 1e-18)
+        top = set(w for w, _p, _n in sorted(flat, key=lambda t: -t[1])[:len(S)])
         print(f"  {name}, constant link count: |S| = {len(S):,}, violating "
-              f"members: {bad}  -> "
+              f"members: {bad}, not among the |S| most frequent: "
+              f"{100 * len(S - top) / len(S):.1f}%  -> "
               f"{'exact prefix, as required' if bad == 0 else 'CONTROL FAILED'}")
     return worst
 

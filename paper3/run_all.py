@@ -76,6 +76,8 @@ SCRIPTS = [
     ("verification/p31_paper3_worked_examples_2026-12-22.py", []),
     ("verification/p31_rank_facts_2026-12-22.py", []),
     ("verification/p31_paper3_premise_checks_2026-12-22.py", []),
+    ("verification/p31_paper3_protection_predictions_2026-12-24.py", []),
+    ("verification/p31_paper3_protection_sample_size_2026-12-24.py", []),
 ]
 
 # Each needs a third-party file in data/raw/ (see README.md, "Optional checks").

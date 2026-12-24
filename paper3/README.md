@@ -14,11 +14,11 @@ This runs every script listed below from this folder and checks three things: ea
 exits without error, every file it writes is byte for byte the file included here, and every
 number the paper prints from the project's registry comes out of the code (`check_numbers.py`
 against `numbers.tsv`, which lists each such number with its section). It needs no network.
-It takes under 15 minutes on a 2026 laptop. Five timed runs, all while other jobs were running, took between 321 seconds (46 scripts) and 709 seconds (43 scripts); the last one, with all 47 scripts, took 346 seconds, with Python 3.11.3, numpy 2.4.6, scipy 1.17.1 and sympy
+It takes under 15 minutes on a 2026 laptop. Six timed runs, all while other jobs were running, took between 321 seconds (46 scripts) and 709 seconds (43 scripts); the last one, with all 49 scripts, took 421 seconds, with Python 3.11.3, numpy 2.4.6, scipy 1.17.1 and sympy
 1.14.0, and prints `ALL CHECKS PASS` at the end. Each script also runs on its own, for example
 `python3 pipeline/run_duality.py`.
 
-cold-run: 6 min (346 s for all 47 scripts in a fresh copy under `env -i`, Python 3.11.3, other jobs running, 2026-12-22)
+cold-run: 7 min (421 s for all 49 scripts in a fresh copy under `env -i`, Python 3.11.3, other jobs running, 2026-12-24)
 cold-run-reason: `pipeline/run_rime.py` recomputes the onset-rime grain for every language and takes about half of the time
 
 ## What each script reproduces
@@ -52,6 +52,8 @@ recompute published comparisons the paper discusses; the paper does not name the
 | `verification/p31_paper3_worked_examples_2026-12-22.py` | §2.1, §5, §6.3, Appendix B | the severities and accuracies of the worked examples, every value of Table B5, the mixture that shadows Danish's syllable grain, and the statuses in Figure 2 |
 | `verification/p31_rank_facts_2026-12-22.py` | §4, Appendix A.8 | the three facts about ranks, by exhaustive enumeration, with two controls |
 | `verification/p31_paper3_premise_checks_2026-12-22.py` | §3, §6.4, §6.5 | what the assumed units per word do to Japanese, the predictor finding among readers who can read, the acquisition rate below which the term fails, and the 12% bound, each with a control |
+| `verification/p31_paper3_protection_predictions_2026-12-24.py` | §8.3 | what the plain and acquisition versions, and the pinned variant, predict for the two proposed tests of protection: accuracy and reading time past the severity at which the plain version's reader changes to the kanji word, and the cost a deficit adds in sets of 50 to 1,000 symbols |
+| `verification/p31_paper3_protection_sample_size_2026-12-24.py` | §8.3 | the correlation of 0.126 left in the lowest quarter of the phonological scores, and the power at 490 readers |
 | `pipeline/run_evidence.py` | §6.5 (`data/evidence_scorecard.txt`) | the scorecard of the two model versions against published findings |
 | `verification/p31_paper3_review_triage_2026-09-24.py` | §2.1, §2.2, §6.2, §6.4, Appendix A | checks of the response layer, the prevalence fit's identification, the slope split and the turnover severities |
 | `verification/p31_coupling_rederive_2026-10-09/p31_response_rederive.py` | §2.2, Appendix A.1 | the response-layer identity on all 51 rungs, with its control |
@@ -110,7 +112,7 @@ also runs the ten checks below:
 | `verification/p31_paper3_raw_latency_2026-12-18/` | the raw-latency test of §6.4 (203 to 64 ms per letter; ratio 0.45) | `data_study1_long.sav`, read by the included standard-library reader, so pyreadstat is not needed |
 | `verification/p31_paper3_c3_controls_2026-12-19/hess_interval_control.py` | the shuffled and planted controls on §6.4's intervals | `data_study1_long.sav`, and the Python package pandas |
 | `verification/p31_paper3_premise_checks_2026-12-22.py kana` and `latency` | the written characters, kana units and kanji per spelling (§3); the raw length slope on correct responses alone (§6.4) | `JmdictFurigana.txt`; `data_study1_long.sav`, and the Python package pandas |
-| `verification/p31_verify_rows_1_23_1_24_2026-09-08.py` | the stored-word share of the partition version, with its control (Appendix C) | `de_50k.txt`, `es_50k.txt`, `fi_50k.txt` |
+| `verification/p31_verify_rows_1_23_1_24_2026-09-08.py` | the share of stored words that are not among the most frequent (Appendix C: one in six or seven), with a control. The script counts a word's links, one fewer than its units, and a word with no link is never stored | `de_50k.txt`, `es_50k.txt`, `fi_50k.txt` |
 
 The Dutch row of §8.1 (0.0017 over 7,111 items) is read from `data/item_level.tsv`. It was
 computed from the Dutch Lexicon Project's item file, which came with no licence for passing it on,

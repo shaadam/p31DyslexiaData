@@ -1,0 +1,17 @@
+A. Correlation in the lowest quarter of the phonological scores
+  by the moments 0.1259, by integration 0.1259
+  the two routes agree: holds
+  control, no selection gives 0.25 back: holds
+
+B. Readers for 80% power
+  lowest quarter 493; no selection 124
+
+C. Simulated power, 20,000 samples each (simulation error about 0.003)
+  490 readers from the lowest quarter 0.79
+  within 0.015 of 0.80: holds
+  control, 124 readers with no selection 0.81
+  within 0.015 of 0.80: holds
+  control, no true correlation, 490 readers 0.05
+  within 0.01 of 0.05: holds
+
+ALL CHECKS HOLD
