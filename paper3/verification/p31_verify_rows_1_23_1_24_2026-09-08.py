@@ -203,7 +203,7 @@ def part_b(data, langs):
 # =============================================================================
 def part_c(data):
     rule("C. ROW 1.24 -- 'SWEEPS DOWN THE FREQUENCY RANK' NEEDS A CONDITION")
-    print("  The condition, from :")
+    print("  The condition:")
     print("      P(w_i) >= P(w_j)  =>  P_i*C_asm(w_i,s) >= P_j*C_asm(w_j,s).")
     print("  Because C_asm factorises as n(w)*k(s), this reduces to")
     print("      P_i >= P_j  =>  P_i*n_i >= P_j*n_j,")
@@ -315,6 +315,18 @@ def part_d(data):
             print(f"  {name:<10}{s:>7.2f}{len(S):>9,}{bad:>19,}"
                   f"{100 * bad / len(S):>7.1f}%{swap:>10,}"
                   f"{100 * swap / len(S):>7.1f}%")
+    print()
+    print("  RANGE. The same share, words of S outside the |S| most frequent, at")
+    print("  every severity from 0.05 to 0.35 in steps of 0.01.")
+    for name, vocab, H in data:
+        ranked = [w for w, _p, _n in sorted(vocab, key=lambda t: -t[1])]
+        shares = []
+        for i in range(5, 36):
+            S = stored(vocab, H, i / 100)
+            shares.append((len(S - set(ranked[:len(S)])) / len(S), i / 100))
+        lo, hi = min(shares), max(shares)
+        print(f"  {name:<10} {100 * lo[0]:.1f}% (severity {lo[1]:.2f}) to "
+              f"{100 * hi[0]:.1f}% (severity {hi[1]:.2f})")
     print()
     print("  CONTROL. Replace every word's link count by a constant, which is")
     print("  the only thing making the product differ from frequency. The")

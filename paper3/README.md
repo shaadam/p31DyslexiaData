@@ -112,7 +112,7 @@ also runs the ten checks below:
 | `verification/p31_paper3_raw_latency_2026-12-18/` | the raw-latency test of §6.4 (203 to 64 ms per letter; ratio 0.45) | `data_study1_long.sav`, read by the included standard-library reader, so pyreadstat is not needed |
 | `verification/p31_paper3_c3_controls_2026-12-19/hess_interval_control.py` | the shuffled and planted controls on §6.4's intervals | `data_study1_long.sav`, and the Python package pandas |
 | `verification/p31_paper3_premise_checks_2026-12-22.py kana` and `latency` | the written characters, kana units and kanji per spelling (§3); the raw length slope on correct responses alone (§6.4) | `JmdictFurigana.txt`; `data_study1_long.sav`, and the Python package pandas |
-| `verification/p31_verify_rows_1_23_1_24_2026-09-08.py` | the share of stored words that are not among the most frequent (Appendix C: one in six or seven), with a control. The script counts a word's links, one fewer than its units, and a word with no link is never stored | `de_50k.txt`, `es_50k.txt`, `fi_50k.txt` |
+| `verification/p31_verify_rows_1_23_1_24_2026-09-08.py` | the share of stored words that are not among the most frequent (Appendix C: 12% to 20% over the three languages and severities 0.05 to 0.35), with a control. The script counts a word's links, one fewer than its units, and a word with no link is never stored | `de_50k.txt`, `es_50k.txt`, `fi_50k.txt` |
 
 The Dutch row of §8.1 (0.0017 over 7,111 items) is read from `data/item_level.tsv`. It was
 computed from the Dutch Lexicon Project's item file, which came with no licence for passing it on,
